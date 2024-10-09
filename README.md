@@ -110,3 +110,7 @@ Las variables que necesitaremos para configurar la bas de datos y a las que nece
 `$ php artisan config:clear && php artisan cache:clear`
 
  `$ php artisan migrate`
+
+ Para iniciar o correr el proyecto ejecutamos:
+
+ > php artisan serve
