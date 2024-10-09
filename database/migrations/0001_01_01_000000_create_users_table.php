@@ -35,6 +35,7 @@ return new class extends Migration
             $table->longText('payload');
             $table->integer('last_activity')->index();
         });
+    }
 
         /* 
             Schema::create('posts', function (Blueprint $table) {
@@ -49,7 +50,6 @@ return new class extends Migration
             $table->timestamps(); // Campos created_at y updated_at
         
         */
-    }
 
     /**
      * Reverse the migrations.
