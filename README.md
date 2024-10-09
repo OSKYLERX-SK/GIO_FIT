@@ -25,7 +25,7 @@ Luego de clonar el respectivo proyecto necesitaremos una nueva key, en la termin
 También necesitamos conectarnos a una base de datos, asegurarnos que ya levantamos la base de datos y tenemos apache corriendo, previamente ya hecho eso creamos un archivo **.env** en nuestro directorio del proyecto, en este caso sería en *SI-Gimnasio/.env*  una vez hecho eso copiamos esto:
 
 **SI-Gimnasio**
-`
+```
 APP_NAME=Laravel
 APP_ENV=local
 APP_KEY=base64:L17ZDhvFYew84zQk7dwU63+5q0DsSRu7759njzJ3QNQ=
@@ -90,15 +90,15 @@ AWS_BUCKET=
 AWS_USE_PATH_STYLE_ENDPOINT=false
 
 VITE_APP_NAME="${APP_NAME}"
-`
+```
 
 Las variables que necesitaremos para configurar la bas de datos y a las que necesitamos quitarle el HASH (#) son estas:
-
+```
  50 DB_CONNECTION=mysql                                                       51 # DB_HOST=127.0.0.1
  52 # DB_PORT=3306
  53 # DB_DATABASE=laravel
  54 # DB_USERNAME=root                                                        55 # #DB_PASSWORD=
-
+```
  Por ultimo ejecutamos: 
 
  `$ composer update`
