@@ -9,19 +9,19 @@
 
 <script>
     function irAbeforeLogin() {
-        window.location.href = "beforeLogin.blade.php"; // Cambia "login.html" por el nombre de tu archivo de inicio de sesión
+        window.location.href = "beforeLogin"; // Cambia "login.html" por el nombre de tu archivo de inicio de sesión
     }
 </script>
 
 <script>
     function irALogin() {
-        window.location.href = "login.blade.php"; // Cambia "login.html" por el nombre de tu archivo de inicio de sesión
+        window.location.href = "login"; // Cambia "login.html" por el nombre de tu archivo de inicio de sesión
     }
 </script>
 
 <script>
     function irARegister() {
-        window.location.href = "register.blade.php"; // Cambia "login.html" por el nombre de tu archivo de inicio de sesión
+        window.location.href = "register"; // Cambia "login.html" por el nombre de tu archivo de inicio de sesión
     }
 </script>
 
@@ -41,10 +41,10 @@
 
     <div class="container">
         <section class="banner">
-            <img src="banner.jpg.png" alt="Banner NOVA FIT">
+            <img src="{{asset('images/banner.jpg.png')}}" alt="Banner NOVA FIT">
                 
-            </div>
         </section>
+    </div>
 
 
     
