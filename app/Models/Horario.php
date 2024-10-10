@@ -12,4 +12,12 @@ class Horario extends Model
     protected $table = 'HORARIO';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID',
+        'Dia',
+        'Hora_Inicial',
+        'Hora_Final',
+        'GrupoID'
+    ];
+
 }

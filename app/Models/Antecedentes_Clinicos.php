@@ -12,4 +12,14 @@ class Antecedentes_Clinicos extends Model
     protected $table = 'ANTECEDENTES_CLINICOS';
 
     public $timestamps = false;
+
+    protected $fillable = [
+        'ID',
+        'Fecha',
+        'Historial_medico',
+        'Observaciones',
+        'Recomendaciones',
+        'ClienteID',
+        'NutricionistaID'
+    ];
 }

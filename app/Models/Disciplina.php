@@ -12,4 +12,9 @@ class Disciplina extends Model
     protected $table = 'DISCIPLINA';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID',
+        'Nombre',
+        'SalaID'
+    ];
 }

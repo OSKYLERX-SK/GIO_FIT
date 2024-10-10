@@ -12,4 +12,9 @@ class Ejercicios extends Model
     protected $table = 'EJERCICIOS';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID', 
+        'Nombre',
+        'Descripcion'
+    ];
 }

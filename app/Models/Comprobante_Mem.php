@@ -12,4 +12,15 @@ class Comprobante_Mem extends Model
     protected $table = 'COMPROBANTE_MEM';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID',
+        'Monto',
+        'Cantidad',
+        'Fecha_ini',
+        'Fecha_fin',
+        'Mem_planID',
+        'PagoID',
+        'ClienteID'
+    ];
+
 }

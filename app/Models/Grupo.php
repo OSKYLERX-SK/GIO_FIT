@@ -12,4 +12,10 @@ class Grupo extends Model
     protected $table = 'GRUPO';
     public $timestamps = false;
 
+    public $fillable = [
+        'ID',
+        'Nombre',
+        'DisciplinaID',
+        'InstructorID'
+    ];
 }

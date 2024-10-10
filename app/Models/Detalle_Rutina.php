@@ -12,4 +12,13 @@ class Detalle_Rutina extends Model
     protected $table = 'DETALLE_RUTINA';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID', true,
+        'Dia',
+        'Repeticiones',
+        'Serie',
+        'Peso',
+        'RutinaID',
+        'EjerciciosID'
+    ];
 }

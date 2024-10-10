@@ -12,4 +12,18 @@ class Cliente_Seguimiento extends Model
     protected $table = 'CLIENTE_SEGUIMIENTO';
     
     public $timestamps = false;
+
+    protected $fillable = [
+        'ID',
+        'Fecha',
+        'Peso',
+        'Altura',
+        'IMC',
+        'GC',
+        'MM',
+        'ClienteID',
+        'InstructorID',
+        'RutinaID'
+    ];
+
 }
