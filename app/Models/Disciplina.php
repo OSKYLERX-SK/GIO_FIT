@@ -10,5 +10,6 @@ class Disciplina extends Model
     use HasFactory;
 
     protected $table = 'DISCIPLINA';
+    public $timestamps = false;
 
 }

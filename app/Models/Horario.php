@@ -10,5 +10,6 @@ class Horario extends Model
     use HasFactory;
 
     protected $table = 'HORARIO';
+    public $timestamps = false;
 
 }

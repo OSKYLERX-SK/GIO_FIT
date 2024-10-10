@@ -10,5 +10,6 @@ class Rutina extends Model
     use HasFactory;
 
     protected $table = 'RUTINA';
+    public $timestamps = false;
 
 }

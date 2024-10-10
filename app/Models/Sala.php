@@ -10,5 +10,6 @@ class Sala extends Model
     use HasFactory;
 
     protected $table = 'SALA';
+    public $timestamps = false;
 
 }

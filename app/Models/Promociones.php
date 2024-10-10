@@ -10,5 +10,6 @@ class Promociones extends Model
     use HasFactory;
 
     protected $table = 'PROMOCIONES';
+    public $timestamps = false;
 
 }

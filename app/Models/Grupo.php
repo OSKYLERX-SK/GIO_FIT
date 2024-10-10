@@ -10,5 +10,6 @@ class Grupo extends Model
     use HasFactory;
 
     protected $table = 'GRUPO';
+    public $timestamps = false;
 
 }

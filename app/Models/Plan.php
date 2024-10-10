@@ -10,5 +10,6 @@ class Plan extends Model
     use HasFactory;
 
     protected $table = 'PLAN';
+    public $timestamps = false;
 
 }

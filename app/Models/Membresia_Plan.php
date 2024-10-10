@@ -10,5 +10,6 @@ class Membresia_Plan extends Model
     use HasFactory;
 
     protected $table = 'MEMBRESIA_PLAN';
+    public $timestamps = false;
 
 }

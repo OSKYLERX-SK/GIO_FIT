@@ -10,5 +10,6 @@ class Detalle_Rutina extends Model
     use HasFactory;
 
     protected $table = 'DETALLE_RUTINA';
+    public $timestamps = false;
 
 }

@@ -10,5 +10,6 @@ class Pago extends Model
     use HasFactory;
 
     protected $table = 'PAGO';
+    public $timestamps = false;
 
 }

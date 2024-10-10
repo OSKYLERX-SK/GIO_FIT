@@ -48,7 +48,7 @@ return new class extends Migration
         });
 
         Schema::create('PERFIL', function(Blueprint $table){
-            $table->id('ID')->primary(); //autoincrement
+            $table->integer('ID')->primary(); //autoincrement
             $table->string('Estado',1); 
             $table->string('Contrasena', 15);
             $table->integer('UsuarioID');
@@ -66,12 +66,30 @@ return new class extends Migration
     {
         //
 
-        Schema::dropIfExists('USUARIO');
-        Schema::dropIfExists('ADMINISTRATIVO');
+        Schema::dropIfExists('CLIENTE_SEGUIMIENTO');
+        Schema::dropIfExists('RESERVA');
+        Schema::dropIfExists('HORARIO');
+        Schema::dropIfExists('GRUPO');
+        Schema::dropIfExists('DISCIPLINA');
+        Schema::dropIfExists('SALA');
+        Schema::dropIfExists('DETALLE_RUTINA');
+        Schema::dropIfExists('EJERCICIOS');
+        Schema::dropIfExists('RUTINA');
+        Schema::dropIfExists('ANTECEDENTES_CLINICOS');
+
+        Schema::dropIfExists('COMPROBANTE_MEM');
+        Schema::dropIfExists('PAGO');
+        Schema::dropIfExists('MEMBRESIA_PLAN');
+        Schema::dropIfExists('PLAN');
+        Schema::dropIfExists('MEMBRESIA');
+        Schema::dropIfExists('PROMOCIONES');
+
+
+        Schema::dropIfExists('PERFIL');
         Schema::dropIfExists('CLIENTE');
         Schema::dropIfExists('INSTRUCTOR');
         Schema::dropIfExists('NUTRICIONISTA');
-        Schema::dropIfExists('PERFIL');
-
+        Schema::dropIfExists('ADMINISTRATIVO');
+        Schema::dropIfExists('USUARIO');
     }
 };

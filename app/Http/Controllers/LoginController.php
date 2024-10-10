@@ -16,11 +16,18 @@ class LoginController extends Controller
     }
 
     public function store(Request $request){
-        $usuario = new Usuario();
-        $datosusuario = $request->all();
-        $usuario->insert($datosusuario);
-        //response()->json($datosusuario)
-        return response()->json($usuario);
+        $datosusuario = $request->except('_token');
+        $usuario = new Usuario([
+            'ID' => $datosusuario['ID'],
+            'Nombre' => $datosusuario['Nombre'],
+            'Telefono' => $datosusuario['Telefono'],
+            'Correo' => $datosusuario['Correo'],
+            'Roles' => $datosusuario['Roles'],
+            'Fecha_Nacimiento' => $datosusuario['Fecha_Nacimiento'],
+            'Sexo' => $datosusuario['Sexo'],
+        ]);
+        $usuario->save();
+        return view('login');
     }
 
     public function before(){

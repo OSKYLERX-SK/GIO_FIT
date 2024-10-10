@@ -10,5 +10,6 @@ class Ejercicios extends Model
     use HasFactory;
 
     protected $table = 'EJERCICIOS';
+    public $timestamps = false;
 
 }

@@ -10,5 +10,6 @@ class Reserva extends Model
     use HasFactory;
 
     protected $table = 'RESERVA';
+    public $timestamps = false;
 
 }

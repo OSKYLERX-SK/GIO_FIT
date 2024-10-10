@@ -27,8 +27,8 @@
                 <input type="text" name="ID" placeholder="CI" required>
                 <input type="email" name="Correo" placeholder="EMAIL" required>
                 <input type="tel" name="Telefono" placeholder="TELEFONO" required>
-                <label for="birthdate" name="Fecha_nacimiento">FECHA DE NACIMIENTO</label>
-                <input type="date" id="birthdate" required>
+                <label for="Fecha_Nacimiento">FECHA DE NACIMIENTO</label>
+                <input type="date" id="Fecha_Nacimiento" name="Fecha_Nacimiento" required>
 
                 <label for="roles">SELECCIONE UN ROL:</label>
                 <select id="roles" name="Roles">

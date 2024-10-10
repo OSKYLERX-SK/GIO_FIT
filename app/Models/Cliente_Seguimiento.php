@@ -11,4 +11,5 @@ class Cliente_Seguimiento extends Model
 
     protected $table = 'CLIENTE_SEGUIMIENTO';
     
+    public $timestamps = false;
 }

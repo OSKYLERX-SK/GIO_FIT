@@ -11,4 +11,5 @@ class Antecedentes_Clinicos extends Model
     
     protected $table = 'ANTECEDENTES_CLINICOS';
 
+    public $timestamps = false;
 }

@@ -10,5 +10,6 @@ class Comprobante_Mem extends Model
     use HasFactory;
 
     protected $table = 'COMPROBANTE_MEM';
+    public $timestamps = false;
 
 }
