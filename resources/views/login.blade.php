@@ -26,8 +26,8 @@
         <div class="form-container">
             <h2>INICIAR SESIÓN</h2>
             <p>Inicie sesión para continuar</p>
-            <form action="dashboard" method="POST"> <!-- Cambia "dashboard.html" por la página que desees -->
-                <input type="text" placeholder="USUARIO" required>
+            <form action="/login" method="POST"> <!-- Cambia "dashboard.html" por la página que desees -->
+                <input type="text" placeholder="NRO USUARIO" required>
                 <input type="password" placeholder="CONTRASEÑA" required>
                 <button class="btn">ACCEDER</button>
             </form>

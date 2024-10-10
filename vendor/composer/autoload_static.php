@@ -505,6 +505,8 @@ class ComposerStaticInit7e8c3c14ff33b199b4a0838993eb8423
 
     public static $classMap = array (
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
+        'App\\Http\\Controllers\\HomeController' => __DIR__ . '/../..' . '/app/Http/Controllers/HomeController.php',
+        'App\\Http\\Controllers\\LoginController' => __DIR__ . '/../..' . '/app/Http/Controllers/LoginController.php',
         'App\\Models\\Antecedentes_Clinicos' => __DIR__ . '/../..' . '/app/Models/Antecedentes_Clinicos.php',
         'App\\Models\\Cliente_Seguimiento' => __DIR__ . '/../..' . '/app/Models/Cliente_Seguimiento.php',
         'App\\Models\\Comprobante_Mem' => __DIR__ . '/../..' . '/app/Models/Comprobante_Mem.php',

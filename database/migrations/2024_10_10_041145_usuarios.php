@@ -17,7 +17,10 @@ return new class extends Migration
             $table->string('Nombre',40);
             $table->string('Telefono',8)->nullable();
             $table->string('Correo',40);
-            $table->string('Roles',1);
+            $table->string('RolC',1);
+            $table->string('RolI',1);
+            $table->string('RolN',1);
+            $table->string('RolA',1);
             $table->date('Fecha_Nacimiento');
             $table->string('Sexo', 1);
         });
@@ -27,6 +30,7 @@ return new class extends Migration
             $table->string('Cargo', 20);
             $table->string('Turno', 6);
             $table->foreign('ID')->references('ID')->on('USUARIO')->onUpdate('cascade');
+            // foreign key (id) references usuario(ID);
         });
 
         Schema::create('CLIENTE', function(Blueprint $table){

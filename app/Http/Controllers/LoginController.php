@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Perfil;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 
@@ -10,6 +11,12 @@ class LoginController extends Controller
     public function index(){
         return view('login');
     }
+
+    public function beforedecide(Request $request){
+        $datosusuario = $request->all();
+
+    }
+
 
     public function register(){
         return view('register');
@@ -26,6 +33,7 @@ class LoginController extends Controller
             'Fecha_Nacimiento' => $datosusuario['Fecha_Nacimiento'],
             'Sexo' => $datosusuario['Sexo'],
         ]);
+        $perfil = new Perfil();
         $usuario->save();
         return view('login');
     }
