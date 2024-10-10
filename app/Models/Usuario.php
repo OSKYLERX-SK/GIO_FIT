@@ -20,7 +20,10 @@ class Usuario extends Model
         'Nombre',
         'Telefono',
         'Correo',
-        'Roles',
+        'RolC',
+        'RolI',
+        'RolA',
+        'RolN',
         'Fecha_Nacimiento',
         'Sexo',
     ];
@@ -38,12 +41,7 @@ class Cliente extends Model
 
     protected $fillable = [
         'ID',
-        'Nombre',
-        'Telefono',
-        'Correo',
-        'Roles',
-        'Fecha_Nacimiento',
-        'Sexo',
+        'Fecha_Nacimiento'
     ];
 
     
@@ -59,12 +57,7 @@ class Instructor extends Model
 
     protected $fillable = [
         'ID',
-        'Nombre',
-        'Telefono',
-        'Correo',
-        'Roles',
-        'Fecha_Nacimiento',
-        'Sexo',
+        'Especialidad'
     ];
 
     
@@ -80,15 +73,9 @@ class Administrativo extends Model
 
     protected $fillable = [
         'ID',
-        'Nombre',
-        'Telefono',
-        'Correo',
-        'Roles',
-        'Fecha_Nacimiento',
-        'Sexo',
-    ];
-
-    
+        'Cargo',
+        'Turno'
+    ];   
 }
 
 class Nutricionista extends Model
@@ -101,13 +88,6 @@ class Nutricionista extends Model
 
     protected $fillable = [
         'ID',
-        'Nombre',
-        'Telefono',
-        'Correo',
-        'Roles',
-        'Fecha_Nacimiento',
-        'Sexo',
-    ];
-
-    
+        'Horario_atencion'
+    ]; 
 }
