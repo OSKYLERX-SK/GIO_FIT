@@ -12,4 +12,10 @@ class Membresia extends Model
     protected $table = 'MEMBRESIA';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID',
+        'Nombre',
+        'Descripcion'
+    ];
+
 }

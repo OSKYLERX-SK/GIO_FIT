@@ -12,4 +12,12 @@ class Perfil extends Model
     protected $table = 'PERFIL';
     public $timestamps = false;
 
+    protected $fillable = [
+            'ID',
+            'Estado',
+            'Contrasena', 
+            'UsuarioID',
+            'AdminID'
+    ];
+
 }

@@ -12,4 +12,10 @@ class Plan extends Model
     protected $table = 'PLAN';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID', 
+        'Nombre',
+        'DuracionDias'
+];
+
 }

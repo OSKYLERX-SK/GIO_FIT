@@ -12,4 +12,13 @@ class Membresia_Plan extends Model
     protected $table = 'MEMBRESIA_PLAN';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID' ,
+        'MemID',
+        'PlanID',
+        'PromID',
+        'Precio'
+    ];
+
+
 }
