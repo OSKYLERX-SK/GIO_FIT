@@ -8,13 +8,21 @@ use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
-    public function index(){
+    public function indexget(){
         return view('login');
+    }
+
+    public function indexpost(Request $request){
+        $datossesion = $request->except('_token');
+    }
+
+    public function beforeget(){
+        return view('beforeLogin');
     }
 
     public function beforepost(Request $request){
         $datosrol = $request->all();
-        return view('login', ["datos" => $datosrol]);
+        return redirect()->route('/login')->with(["datos" => $datosrol]);
     }
 
 
@@ -29,7 +37,7 @@ class LoginController extends Controller
             'Nombre' => $datosusuario['Nombre'],
             'Telefono' => $datosusuario['Telefono'],
             'Correo' => $datosusuario['Correo'],
-            'Roles' => $datosusuario['Roles'],
+            'RolC' => $datosusuario['Roles'],
             'Fecha_Nacimiento' => $datosusuario['Fecha_Nacimiento'],
             'Sexo' => $datosusuario['Sexo'],
         ]);
@@ -38,7 +46,5 @@ class LoginController extends Controller
         return view('login');
     }
 
-    public function beforeget(){
-        return view('beforeLogin');
-    }
+    
 }

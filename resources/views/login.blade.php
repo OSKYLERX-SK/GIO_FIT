@@ -27,10 +27,11 @@
             <h2>INICIAR SESIÓN</h2>
             <p>Inicie sesión para continuar</p>
             <form action="perfiladmin" method="POST"> <!-- Cambia "dashboard.html" por la página que desees -->
+                @csrf
                 <input type="text" placeholder="USUARIO" required>
                 <input type="password" placeholder="CONTRASEÑA" required>
                 <button class="btn" onclick="window.location.href='perfiladmin'">ACCEDER</button>
-
+                <input type="hidden" name="Rol" value="{{datos}}"></input>
             </form>
             <p><br>¿No tienes una cuenta? <a href="register">Regístrate</a></p>
 

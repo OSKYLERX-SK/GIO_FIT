@@ -6,7 +6,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/',[HomeController::class, 'index']);
 
 
-Route::get('/login', [LoginController::class, 'index']);
+Route::get('/login', [LoginController::class, 'indexget']);
+Route::post('/login', [LoginController::class, 'indexpost']);
 Route::get('/beforeLogin', [LoginController::class, 'beforeget']);
 Route::post('/beforeLogin', [LoginController::class, 'beforepost']); //este dice que tipo de rol iniciara sesion
 Route::get('/register', [LoginController::class, 'registerget']);
