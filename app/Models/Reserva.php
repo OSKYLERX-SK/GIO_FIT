@@ -12,4 +12,13 @@ class Reserva extends Model
     protected $table = 'RESERVA';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID', 
+        'Fecha',
+        'Estado',
+        'ClienteID',
+        'GrupoID',
+        'ComprobanteMemID'
+];
+
 }

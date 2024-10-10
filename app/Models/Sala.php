@@ -12,4 +12,10 @@ class Sala extends Model
     protected $table = 'SALA';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID', 
+        'Descripcion',
+        'Capacidad'     
+];
+
 }

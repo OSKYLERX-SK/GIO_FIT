@@ -12,4 +12,15 @@ class Promociones extends Model
     protected $table = 'PROMOCIONES';
     public $timestamps = false;
 
+    protected $fillable = [
+        'ID',
+        'Nombre', 
+        'Tipo',
+        'Valor',
+        'Estado',
+        'Fecha_ini',
+        'Fecha_fin',
+        'Descripcion'
+];
+
 }
