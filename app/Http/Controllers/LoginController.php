@@ -12,17 +12,17 @@ class LoginController extends Controller
         return view('login');
     }
 
-    public function beforedecide(Request $request){
-        $datosusuario = $request->all();
-
+    public function beforepost(Request $request){
+        $datosrol = $request->all();
+        return view('login', ["datos" => $datosrol]);
     }
 
 
-    public function register(){
+    public function registerget(){
         return view('register');
     }
 
-    public function store(Request $request){
+    public function registerpost(Request $request){
         $datosusuario = $request->except('_token');
         $usuario = new Usuario([
             'ID' => $datosusuario['ID'],
@@ -38,7 +38,7 @@ class LoginController extends Controller
         return view('login');
     }
 
-    public function before(){
+    public function beforeget(){
         return view('beforeLogin');
     }
 }

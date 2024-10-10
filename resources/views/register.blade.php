@@ -30,14 +30,13 @@
                 <label for="Fecha_Nacimiento">FECHA DE NACIMIENTO</label>
                 <input type="date" id="Fecha_Nacimiento" name="Fecha_Nacimiento" required>
 
-                <label for="roles">SELECCIONE UN ROL:</label>
-                <select multiple size=1 id="roles" name="Roles">
-                    <option value="C">Cliente</option>
-                    <option value="I">Instructor</option>
-                    <option value="A">Administrativo</option>
-                    <option value="N">Nutricionista</option>
-                </select>
-                
+                <div> 
+                <label><input type="radio" name="RolC" required> Cliente </label>
+                <label><input type="radio" name="RolA" required> Administrativo </label>
+                <label><input type="radio" name="RolI" required> Instructor </label>
+                <label><input type="radio" name="RolN" required> Nutricionista </label>
+                </div>
+
                 <div class="radio-group">
                     <label>SEXO</label>
                     <label><input type="radio" name="Sexo" value="M" required> MASCULINO</label>
