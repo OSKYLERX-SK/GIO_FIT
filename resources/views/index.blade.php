@@ -11,17 +11,9 @@
     function irAbeforeLogin() {
         window.location.href = "beforeLogin"; // Cambia "login.html" por el nombre de tu archivo de inicio de sesión
     }
-</script>
 
-<script>
     function irALogin() {
         window.location.href = "login"; // Cambia "login.html" por el nombre de tu archivo de inicio de sesión
-    }
-</script>
-
-<script>
-    function irARegister() {
-        window.location.href = "register"; // Cambia "login.html" por el nombre de tu archivo de inicio de sesión
     }
 </script>
 
@@ -31,11 +23,10 @@
             <h1>NOVA FIT</h1>
         </div>
         <div class="menu">
-            <<button class="btn" onclick="irARegister()">REGÍSTRATE</button> 
-            <<button class="btn" onclick="irAbeforeLogin()">INICIAR SESIÓN</button> 
+            <button class="btn" onclick="irAbeforeLogin()">INICIAR SESIÓN</button> 
             
                 
-
+            
         </div>
     </header>
 
@@ -43,11 +34,8 @@
         <section class="banner">
             <img src="{{asset('images/banner.jpg.png')}}" alt="Banner NOVA FIT">
                 
+            </div>
         </section>
-    </div>
-
-
-    
 
 </body>
 </html> 
