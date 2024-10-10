@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil Usuario</title>
-    <link rel="stylesheet" href="{{asset('css/styleperfiladmin.css')}}">
+    <link rel="stylesheet" href="{{asset('css/styleperfilcliente.css')}}">
 </head>
 <body>
     <div class="container">
@@ -19,18 +19,11 @@
             </div>
             <nav class="menu">
                 <a href="#" class="menu-item"><img src="datos.png" alt=""> Mis datos</a>
-                <div class="menu-item gestionar-usuario">
-                    <a href="#"><img src="gestionarusuario.png" alt=""> Gestionar Usuario</a>
-                    <div class="dropdown-content">
-                        <a href="register.html">Registrar Usuario</a>
-                        <a href="#">Editar Usuario</a>
-                        <a href="#">Eliminar Usuario</a>
-                    </div>
-                </div>
+                <a href="#" class="menu-item"><img src="pagos.png" alt=""> Mis pagos</a>
                 <a href="#" class="menu-item"><img src="informes.png" alt=""> Mis informes</a>
             </nav>
 
-            <button class="logout-btn" onclick="window.location.href='logout'">Cerrar sesión</button>
+            <button class="logout-btn" onclick="window.location.href='/logout'">Cerrar sesión</button>
         </div>
 
 
