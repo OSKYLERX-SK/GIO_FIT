@@ -17,10 +17,10 @@ return new class extends Migration
             $table->string('Nombre',40);
             $table->string('Telefono',8)->nullable();
             $table->string('Correo',40);
-            $table->string('RolC',1);
-            $table->string('RolI',1);
-            $table->string('RolN',1);
-            $table->string('RolA',1);
+            $table->boolean('RolC');
+            $table->boolean('RolI');
+            $table->boolean('RolN');
+            $table->boolean('RolA');
             $table->date('Fecha_Nacimiento');
             $table->string('Sexo', 1);
         });

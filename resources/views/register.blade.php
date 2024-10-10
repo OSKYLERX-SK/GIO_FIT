@@ -31,7 +31,7 @@
                 <input type="date" id="Fecha_Nacimiento" name="Fecha_Nacimiento" required>
 
                 <label for="roles">SELECCIONE UN ROL:</label>
-                <select id="roles" name="Roles">
+                <select multiple size=1 id="roles" name="Roles">
                     <option value="C">Cliente</option>
                     <option value="I">Instructor</option>
                     <option value="A">Administrativo</option>
