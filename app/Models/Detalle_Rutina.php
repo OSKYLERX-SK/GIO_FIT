@@ -8,4 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Detalle_Rutina extends Model
 {
     use HasFactory;
+
+    protected $table = 'DETALLE_RUTINA';
+
 }

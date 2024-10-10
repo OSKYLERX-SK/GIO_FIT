@@ -11,12 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
+        //
         Schema::create('USUARIO', function(Blueprint $table){
             $table->integer('ID')->primary();
-            $table->string('Nombre',40)->nullable();
+            $table->string('Nombre',40);
             $table->string('Telefono',8)->nullable();
-            $table->string('Correo',40)->nullable();
-            $table->string('Tipo',1)->nullable();
+            $table->string('Correo',40);
+            $table->string('Roles',1);
+            $table->date('Fecha_Nacimiento');
+            $table->string('Sexo', 1);
         });
 
         Schema::create('ADMINISTRATIVO', function(Blueprint $table){
@@ -29,7 +32,6 @@ return new class extends Migration
         Schema::create('CLIENTE', function(Blueprint $table){
             $table->integer('ID')->primary();
             $table->date('Fecha_de_nacimiento');
-            $table->string('Sexo',1);
             $table->foreign('ID')->references('ID')->on('USUARIO')->onUpdate('cascade');
         });
 
@@ -53,10 +55,8 @@ return new class extends Migration
             $table->integer('AdminID');
 
             $table->foreign('UsuarioID')->references('ID')->on('USUARIO')->onUpdate('cascade');
-            $table->foreign('AdminID')->references('ID')->on('ADMIN')->onUpdate('cascade');
+            $table->foreign('AdminID')->references('ID')->on('ADMINISTRATIVO')->onUpdate('cascade');
         });
-
-
     }
 
     /**
@@ -65,5 +65,13 @@ return new class extends Migration
     public function down(): void
     {
         //
+
+        Schema::dropIfExists('USUARIO');
+        Schema::dropIfExists('ADMINISTRATIVO');
+        Schema::dropIfExists('CLIENTE');
+        Schema::dropIfExists('INSTRUCTOR');
+        Schema::dropIfExists('NUTRICIONISTA');
+        Schema::dropIfExists('PERFIL');
+
     }
 };

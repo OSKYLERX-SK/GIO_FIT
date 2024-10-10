@@ -8,4 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Membresia_Plan extends Model
 {
     use HasFactory;
+
+    protected $table = 'MEMBRESIA_PLAN';
+
 }

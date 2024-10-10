@@ -31,7 +31,7 @@
                 <input type="password" placeholder="CONTRASEÑA" required>
                 <button class="btn">ACCEDER</button>
             </form>
-            <p><br>¿No tienes una cuenta? <a href="crear-perfil">Regístrate</a></p>
+            <p><br>¿No tienes una cuenta? <a href="register">Regístrate</a></p>
 
         </div>
     </div>

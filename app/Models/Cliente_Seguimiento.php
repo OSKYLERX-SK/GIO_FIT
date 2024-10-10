@@ -8,4 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Cliente_Seguimiento extends Model
 {
     use HasFactory;
+
+    protected $table = 'CLIENTE_SEGUIMIENTO';
+    
 }

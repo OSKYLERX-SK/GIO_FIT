@@ -8,4 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Promociones extends Model
 {
     use HasFactory;
+
+    protected $table = 'PROMOCIONES';
+
 }
