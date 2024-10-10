@@ -12,18 +12,21 @@ class LoginController extends Controller
         return view('login');
     }
 
-    public function indexpost(Request $request){
-        $datossesion = $request->except('_token');
+    public function indexpost($rol){
+        //$datossesion = $request->except('_token');
+        //$rol = $datossesion['datos'];
+
     }
 
     public function beforeget(){
         return view('beforeLogin');
     }
 
+    /*
     public function beforepost(Request $request){
         $datosrol = $request->all();
         return redirect()->route('/login')->with(["datos" => $datosrol]);
-    }
+    } */
 
 
     public function registerget(){
@@ -32,16 +35,18 @@ class LoginController extends Controller
 
     public function registerpost(Request $request){
         $datosusuario = $request->except('_token');
+        $roles = $datosusuario['Roles'];
+
         $usuario = new Usuario([
             'ID' => $datosusuario['ID'],
             'Nombre' => $datosusuario['Nombre'],
             'Telefono' => $datosusuario['Telefono'],
             'Correo' => $datosusuario['Correo'],
-            'RolC' => $datosusuario['Roles'],
             'Fecha_Nacimiento' => $datosusuario['Fecha_Nacimiento'],
             'Sexo' => $datosusuario['Sexo'],
         ]);
         $perfil = new Perfil();
+        //Hash::make
         $usuario->save();
         return view('login');
     }

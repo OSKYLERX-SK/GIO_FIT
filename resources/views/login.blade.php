@@ -31,7 +31,7 @@
                 <input type="text" placeholder="USUARIO" required>
                 <input type="password" placeholder="CONTRASEÑA" required>
                 <button class="btn" onclick="window.location.href='perfiladmin'">ACCEDER</button>
-                <input type="hidden" name="Rol" value="{{datos}}"></input>
+                
             </form>
             <p><br>¿No tienes una cuenta? <a href="register">Regístrate</a></p>
 
