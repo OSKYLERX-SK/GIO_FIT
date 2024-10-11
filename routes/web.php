@@ -12,9 +12,10 @@ Route::get('/beforeLogin', [LoginController::class, 'beforeget']);
 Route::post('/beforeLogin', [LoginController::class, 'beforepost']); //este dice que tipo de rol iniciara sesion
 Route::get('/register', [LoginController::class, 'registerget']);
 Route::post('/register', [LoginController::class, 'registerpost']);
-//Route::get('/perfiladmin', function(){ return view('perfiladmin'); });
-//Route::get('/perfiladmin', function(){ return view('perfiladmin'); });
-Route::get('/perfiladmin', [AdminController::class,'indexget']);
-Route::post('/perfiladmin', [AdminController::class,'indexpost']);
+Route::get('/perfiladmin', [AdminController::class, 'adminget']);
+Route::post('/perfiladmin', [AdminController::class, 'adminpost']);
+Route::get('/perfilcliente', [RolController::class, 'clienteget']);
+Route::post('/perfilcliente', [RolController::class, 'clientepost']);
+
 
 //Route::get('/login/{rol}', [RolController::class, 'index']);

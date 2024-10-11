@@ -12,7 +12,7 @@
         <div class="sidebar">
             <div class="profile-section">
                 <img src="{{asset('images/profile.png')}}" alt="Foto de perfil" class="profile-pic">
-                <h2>Nombre_usuario</h2>
+                <h2>{{$nombre}}</h2>
             </div>
             <div class="search-bar">
                 <input type="text" placeholder="Search...">
@@ -20,7 +20,7 @@
             <nav class="menu">
                 <a href="#" class="menu-item"><img src="{{asset('images/datos.png')}}" alt=""> Mis datos</a>
                 <a href="#" class="menu-item"><img src="{{asset('images/pagos.png')}}" alt=""> Mis pagos</a>
-                <a href="#" class="menu-item"><img src="{{asset('images/informes.png'}}" alt=""> Mis informes</a>
+                <a href="#" class="menu-item"><img src="{{asset('images/informes.png')}}" alt=""> Mis informes</a>
             </nav>
 
             <button class="logout-btn" onclick="window.location.href='/logout'">Cerrar sesión</button>
