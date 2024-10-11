@@ -27,8 +27,10 @@
                 <input type="text" name="ID" placeholder="CI" required>
                 <input type="email" name="Correo" placeholder="EMAIL" required>
                 <input type="tel" name="Telefono" placeholder="TELEFONO" required>
+                <input type="password" name="Contrasena" placeholder="Contrasena" required>
                 <label for="Fecha_Nacimiento">FECHA DE NACIMIENTO</label>
                 <input type="date" id="Fecha_Nacimiento" name="Fecha_Nacimiento" required>
+                <input type="hidden" name="AdminID" value="{{AdminID}}" required>
 
                 <div> 
                 <label><input type="checkbox" name="Rol[]" value="C" required> Cliente </label>
