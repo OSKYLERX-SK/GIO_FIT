@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{AdminController, HomeController, LoginController, RolController};
+use App\Http\Controllers\{HomeController, LoginController, RolController,AdminController};
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',[HomeController::class, 'index']);
