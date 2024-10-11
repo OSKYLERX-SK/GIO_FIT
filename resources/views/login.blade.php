@@ -30,7 +30,7 @@
                 @csrf
                 <input type="text" name="UsuarioID" placeholder="USUARIO" required>
                 <input type="password"  name="Contrasena" placeholder="CONTRASEÑA" required>
-                <input type="hidden" name="Rol" required>
+                <input type="hidden" name="Rol" value={{}} required>
                 <button class="btn" type="submit">ACCEDER</button>
                 
             </form>

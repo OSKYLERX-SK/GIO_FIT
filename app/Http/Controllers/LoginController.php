@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
-    public function indexget(){
-        return view('login');
+    public function indexget($dato){
+        return view('login', compact('dato'));
     }
 
     public function indexpost(Request $request){
@@ -30,7 +30,7 @@ class LoginController extends Controller
 
         //Mandar a su respectiva vista si coincide
         $rolcontroller= new RolController();
-        $rolcontroller->index($rol);
+        $rolcontroller->index($rol, $usuario);
     }
 
     public function beforeget(){
