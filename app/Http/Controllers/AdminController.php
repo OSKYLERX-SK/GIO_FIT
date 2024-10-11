@@ -7,10 +7,15 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    //
-    public function index(Request $request){
-        $id = $request->except('_token');
-        $bd = new Usuario();
-        
+    public function indexget(){
+        return view('perfiladmin');
+    }
+
+    public function indexpost(Request $request){
+        $id = $request->all();
+        $bd = Usuario::find($id);
+        $nombre = 'vlkns';
+        $telefono = $bd->Telefono;
+        return view('perfiladmin',compact('nombre'));
     }
 }

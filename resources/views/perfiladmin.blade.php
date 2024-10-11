@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="container">
-        <!-- Barra Lateral -->
+
         <div class="sidebar">
             <div class="profile-section">
                 <img src="{{asset('images/profile.png')}}" alt="Foto de perfil" class="profile-pic">
@@ -22,7 +22,7 @@
                 <div class="menu-item gestionar-usuario">
                     <a href="#"><img src="gestionarusuario.png" alt=""> Gestionar Usuario</a>
                     <div class="dropdown-content">
-                        <form action="perfiladmin/register" method="post">
+                        <form action="/perfiladmin" method="POST">
                             <a href="#"><button type="submit" name="AdminID">Registrar Usuario</button></a>
                             <a href="#">Editar Usuario</a>
                             <a href="#">Eliminar Usuario</a>
