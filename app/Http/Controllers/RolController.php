@@ -18,7 +18,7 @@ class RolController extends Controller
                 break;
 
             default:
-                return view("login");
+                return view('login');
         }
 
     }

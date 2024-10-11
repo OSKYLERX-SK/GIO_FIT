@@ -15,7 +15,7 @@ class AdminController extends Controller
     public function indexpost(Request $request){
         $id = $request->all();
         $bd = Usuario::find($id);
-        $nombre = 'vlkns';
+        $nombre = $bd->Nombre;
         $telefono = $bd->Telefono;
         return view('perfiladmin', compact('nombre'));
     }
