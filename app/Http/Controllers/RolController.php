@@ -21,7 +21,6 @@ class RolController extends Controller
             default:
                 return view("index");
         }
-
     }
 
     public function administrativo($id){
