@@ -21,10 +21,12 @@
         <div class="form-container">
             <h2>CERRAR SESIÓN</h2>
             <p>¿Estás seguro que quieres cerrar sesión?</p>
-            <div class="buttons">
-                <button class="btn" onclick="window.location.href='/'">SI</button>
-                <button class="btn" onclick="window.location.href='/perfilcliente'">NO</button>
-            </div>
+            <form>
+                <div class="buttons">
+                    <button class="btn" onclick="window.location.href='/'">SI</button>
+                    <button class="btn" type="submit" name="No" value="true" >NO</button>
+                </div>
+            </form>
         </div>
     </div>
 </body>

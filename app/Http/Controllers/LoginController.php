@@ -9,8 +9,11 @@ use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
-    public function indexget(){
-        return view('login');
+    public function indexget($Rol=null){
+        if (!$Rol){
+            return view("login");
+        }
+        return view('login', compact('Rol'));
     }
 
     public function indexpost(Request $request){
@@ -21,12 +24,12 @@ class LoginController extends Controller
         //comparacion
         $bd = Perfil::find($usuario);
         if ($bd) {
-            //if ($contrasena==$bd->Contrasena){
-            $rolcontroller= new RolController();  
-            return $rolcontroller->index($rol, $usuario);
-            //}
+            if ($contrasena==$bd->Contrasena){
+                $rolcontroller= new RolController();  
+                return $rolcontroller->index($rol, $usuario);
+            }
         }
-        return view('login');
+        return LoginController::indexget($rol);
     }
 
     public function beforeget(){

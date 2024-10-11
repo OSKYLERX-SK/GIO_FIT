@@ -13,6 +13,9 @@
             <div class="profile-section">
                 <img src="{{asset('images/profile.png')}}" alt="Foto de perfil" class="profile-pic">
                 <h2>{{$nombre}}</h2>
+                <h4>{{$telefono}}</h4>
+                <h4>{{$correo}}</h4>
+                <h4>{{$sexo}}</h4>
             </div>
             <div class="search-bar">
                 <input type="text" placeholder="Search...">
@@ -20,16 +23,17 @@
             <nav class="menu">
                 <a href="#" class="menu-item"><img src="{{asset('images/datos.png')}}" alt=""> Mis datos</a>
                 <div class="menu-item gestionar-usuario">
-                    <a href="#"><img src="{{asset('images/gestionarusuario.png')}}" alt=""> Gestionar Usuario</a>
+                    <a href=""><img src="{{asset('images/gestionarusuario.png')}}" alt=""> Gestionar Usuario</a>
                     <div class="dropdown-content">
                         <form action="/perfiladmin" method="POST">
-                            <a href="#"><button type="submit" name="AdminID">Registrar Usuario</button></a>
-                            <a href="#">Editar Usuario</a>
-                            <a href="#">Eliminar Usuario</a>
+                            
+                            <a href=""><button type="submit" name="direccion" value="register" >Registrar Usuario</button></a>
+                            <a href=""><button type="submit" name="direccion" value="editar" >Editar Usuario</button></a>
+                            <a href=""><button type="submit" name="direccion" value="eliminar" >Delete Usuario</button></a>
                         </form>
                     </div>
                 </div>
-                <a href="#" class="menu-item"><img src="{{asset('images/informes.png')}}" alt=""> Mis informes</a>
+                <a href="" class="menu-item"><img src="{{asset('images/informes.png')}}" alt=""> Mis informes</a>
             </nav>
 
             <button class="logout-btn" onclick="window.location.href='logout'">Cerrar sesión</button>
@@ -38,15 +42,16 @@
 
         <!-- Contenido principal -->
         <div class="main-content">
-            <h2>Editar Perfil</h2>
             <div class="profile-form">
                 <img src="{{asset('images/avatar.png')}}" alt="Avatar" class="avatar">
-                <form>
-                    <input type="text" value="Nombre_usuario" placeholder="Nombre de usuario">
-                    <input type="text" value="CI" placeholder="CI">
-                    <input type="email" value="Email" placeholder="Email">
-                    <input type="tel" value="Teléfono" placeholder="Teléfono">
-                    <input type="date" value="Fecha de nacimiento" placeholder="Fecha de nacimiento">
+                <form action="perfiladmin" method="post">
+                    <h2>Actualizar Datos Usuarios</h2>
+                    <input type="text" value="Nombre_usuario" name="Nombre" placeholder="Nombre de usuario">
+                    <input type="text" value="CI" name="ID" placeholder="CI">
+                    <input type="email" value="Email" name="Correo" placeholder="Email">
+                    <input type="tel" value="Teléfono" name="Telefono" placeholder="Teléfono">
+                    <input type="date" value="Fecha de nacimiento" name="Fecha_nacimiento" placeholder="Fecha de nacimiento">
+                    <button type="submit" class="logout-btn"> Actualizar </button>
                 </form>
             </div>
         </div>
