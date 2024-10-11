@@ -86,14 +86,17 @@ class LoginController extends Controller
     } */
 
 
-    public function registerget()
+    public function registerget($AdminID=null)
     {
-        return view('register');
+        if (!$AdminID){
+            return view('register');
+        }
+        return view('register', compact('AdminID'));
     }
 
     public function registerpost(Request $request)
     {
-        $datosusuario = $request->except('_token');
+        $datosusuario = $request->all();
         $roles = $datosusuario['Roles'];
 
         $usuario = new Usuario([
@@ -140,7 +143,7 @@ class LoginController extends Controller
         //Hash::make
         $usuario->save();
         $perfil->save();
-        return view('register');
+        return LoginController::registerget();
     }
 
 

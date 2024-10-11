@@ -25,11 +25,11 @@
                 <div class="menu-item gestionar-usuario">
                     <a href=""><img src="{{asset('images/gestionarusuario.png')}}" alt=""> Gestionar Usuario</a>
                     <div class="dropdown-content">
-                        <form action="/perfiladmin" method="POST">
-                            
-                            <a href=""><button type="submit" name="direccion" value="register" >Registrar Usuario</button></a>
-                            <a href=""><button type="submit" name="direccion" value="editar" >Editar Usuario</button></a>
-                            <a href=""><button type="submit" name="direccion" value="eliminar" >Delete Usuario</button></a>
+                        <form action="/perfiladmin" method="post">  
+                            <button type="submit" name="direccion[]" value="register" >Registrar Usuario</button>
+                            <button type="submit" name="direccion[]" value="editar" >Editar Usuario</button>
+                            <button type="submit" name="direccion[]" value="eliminar" >Delete Usuario</button>
+                        <!--    <input  type="hidden" name="ID" value="{{$ID}}"> -->
                         </form>
                     </div>
                 </div>

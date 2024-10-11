@@ -7,12 +7,17 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    public function adminget($id=null){
-        if ($id){
-            return AdminController::show($id);
+    public function adminget($ID=null){
+        if ($ID){
+            return AdminController::show($ID);
         }
-        $nombre = "";
-        return view('perfiladmin', compact('nombre'));
+        $ID='';
+        $nombre = '';
+        $telefono = '';
+        $correo = '';
+        $fecha = '';
+        $sexo = '';
+        return view('perfiladmin', compact('ID', 'nombre','telefono', 'correo', 'sexo', 'fecha'));
     }
 
     public function show($id){
@@ -21,17 +26,41 @@ class AdminController extends Controller
         $telefono = $bd->Telefono;
         $correo = $bd->Correo;
         $fecha = $bd->Fecha_nacimiento;
-        return view('perfiladmin', compact('nombre'));
+        $sexo = $bd->Sexo;
+        $ID = $id;
+        return view('perfiladmin', compact('ID','nombre', 'telefono', 'correo', 'sexo', 'fecha'));
     }
 
     public function eliminar($id){
         if ($id){
             $usuario= Usuario::find($id);
             $usuario->delete();
-            return "eliminado con exito";
+            return view('eliminar');
         }
-        return "No id ingresado";
+        return view('eliminar');
     } 
+
+    public function adminpost(Request $request){
+        $var = $request->all();
+        $deee = $var['direccion'];
+        switch ($deee){
+            case ('register'):
+                return redirect('/register');
+                break;
+        
+            case ('editar'):
+
+                return redirect('/perfiladmin/editar');
+                break;
+    
+            case ('eliminar'):
+                return redirect('/perfiladmin/eliminar');
+                break;
+
+            default:
+                return redirect('/');
+        }
+    }
 
     public function editar(Request $request){
         $usuario = $request->except('_token');
@@ -54,15 +83,12 @@ class AdminController extends Controller
                     $bd->Fecha_Nacimiento = $usuario['Fecha_Nacimiento'];
                     break;
 
-                case ('Correo'):
-                    $bd->Correo = $usuario['Correo'];
-                    break;
-
-                case ('Correo'):
-                    $bd->Correo = $usuario['Correo'];
+                case ('Sexo'):
+                    $bd->Sexo = $usuario['Sexo'];
                     break;
             }
         }
         $bd->save();
+        return view('editar');
     }
 }

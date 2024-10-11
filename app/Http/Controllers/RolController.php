@@ -24,7 +24,7 @@ class RolController extends Controller
     }
 
     public function administrativo($id){
-        return redirect("/perfiladmin")->with(['ID', $id]);
+        return redirect("/perfiladmin")->with('ID', $id);
     }
 
     public function cliente($id){
