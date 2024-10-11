@@ -25,6 +25,7 @@
         <div class="form-container">
             <h2>INICIAR SESIÓN</h2>
             <p>Inicie sesión para continuar</p>
+            <p>{{$error}}</p>
             <form action="/login" method="POST">
                 @csrf
                 <input type="text" name="UsuarioID" placeholder="USUARIO" required>
