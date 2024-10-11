@@ -7,16 +7,18 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    public function indexget(){
-        $nombre = "kjhjkhkjh";
+    public function adminget(){
+        $nombre = "";
         return view('perfiladmin', compact('nombre'));
     }
 
-    public function indexpost(Request $request){
-        $id = $request->all();
+    public function adminpost(Request $request){
+        $id = $request->except('_token');
         $bd = Usuario::find($id);
-        $nombre = 'vlkns';
+        $nombre = $bd->Nombre;
         $telefono = $bd->Telefono;
+        $correo = $bd->Correo;
+        $fecha = $bd->Fecha_nacimiento;
         return view('perfiladmin', compact('nombre'));
     }
 }

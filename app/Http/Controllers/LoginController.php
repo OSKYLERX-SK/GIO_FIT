@@ -25,8 +25,8 @@ class LoginController extends Controller
             $rolcontroller= new RolController();  
             return $rolcontroller->index($rol, $usuario);
             //}
-            echo "error";
         }
+        return view('login');
     }
 
     public function beforeget(){
@@ -108,7 +108,7 @@ class LoginController extends Controller
         //Hash::make
         $usuario->save();
         $perfil->save();
-        return view('login');
+        return view('register');
     }
 
 

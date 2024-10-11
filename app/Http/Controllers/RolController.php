@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 
 class RolController extends Controller
@@ -18,16 +19,35 @@ class RolController extends Controller
                 break;
 
             default:
-                return view("login");
+                return view("index");
         }
 
     }
 
-    private function administrativo($id){
-        return view('perfiladmin', compact('id'));
+    public function administrativo($id){
+        return redirect("/perfiladmin")->with(['ID', $id]);
     }
 
-    private function cliente($id){
-        return view('perfilcliente', compact('id'));
+    public function cliente($id){
+        return redirect("/perfilcliente")->with('ID', $id);
+    }
+
+    public function clienteget($id=null){
+        $nombre = " ";
+        if ($id){
+            $bd = Usuario::find($id);
+            $nombre = $bd->Nombre;
+        }
+        return view('perfilcliente', compact('nombre'));
+    }
+
+    public function clientepost(Request $request){
+        $id = $request->all();
+        $bd = Usuario::find($id);
+        $nombre = $bd->Nombre;
+        $telefono = $bd->Telefono;
+        $correo = $bd->Correo;
+        $fecha = $bd->Fecha_nacimiento;
+        return view('perfilcliente', compact('nombre'));
     }
 }
