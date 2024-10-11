@@ -8,11 +8,11 @@
 </head>
 <body>
     <div class="container">
-        <!-- Barra Lateral -->
+
         <div class="sidebar">
             <div class="profile-section">
                 <img src="{{asset('images/profile.png')}}" alt="Foto de perfil" class="profile-pic">
-                <h2>{{$nombre usuario}}</h2>
+                <h2>{{$nombre}}</h2>
             </div>
             <div class="search-bar">
                 <input type="text" placeholder="Search...">
@@ -22,7 +22,7 @@
                 <div class="menu-item gestionar-usuario">
                     <a href="#"><img src="gestionarusuario.png" alt=""> Gestionar Usuario</a>
                     <div class="dropdown-content">
-                        <form action="/perfiladmin" method="post">
+                        <form action="/perfiladmin" method="POST">
                             <a href="#"><button type="submit" name="AdminID">Registrar Usuario</button></a>
                             <a href="#">Editar Usuario</a>
                             <a href="#">Eliminar Usuario</a>
