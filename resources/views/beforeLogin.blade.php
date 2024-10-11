@@ -21,7 +21,7 @@
     </div>
 
     
-    <form action="/login" method="GET">
+    <form action="/beforeLogin" method="POST">
         <div class="container">
             @csrf <!-- Si usas Laravel, no olvides incluir el token CSRF -->
             

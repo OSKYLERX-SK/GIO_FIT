@@ -21,7 +21,6 @@
             
         </div>
     <div class="container">
-       
         </div>
         <div class="form-container">
             <h2>INICIAR SESIÓN</h2>
@@ -30,9 +29,8 @@
                 @csrf
                 <input type="text" name="UsuarioID" placeholder="USUARIO" required>
                 <input type="password"  name="Contrasena" placeholder="CONTRASEÑA" required>
-                <input type="hidden" name="Rol" value={{}} required>
+                <input type="hidden" name="Rol" value="{{$Rol}}" required>
                 <button class="btn" type="submit">ACCEDER</button>
-                
             </form>
             <p><br>¿No tienes una cuenta? <a href="register">Regístrate</a></p>
 

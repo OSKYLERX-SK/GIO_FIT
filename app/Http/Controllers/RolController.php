@@ -9,11 +9,11 @@ class RolController extends Controller
     //
     public function index($rol, $id){
         switch ($rol) {
-            case 'administrativo':
+            case 'A':
                 return $this->administrativo($id);
                 break;
             
-            case 'cliente':
+            case 'C':
                 return $this->cliente($id);
                 break;
 

@@ -8,7 +8,8 @@ use Illuminate\Http\Request;
 class AdminController extends Controller
 {
     public function indexget(){
-        return view('perfiladmin');
+        $nombre = "kjhjkhkjh";
+        return view('perfiladmin', compact('nombre'));
     }
 
     public function indexpost(Request $request){
@@ -16,6 +17,6 @@ class AdminController extends Controller
         $bd = Usuario::find($id);
         $nombre = 'vlkns';
         $telefono = $bd->Telefono;
-        return view('perfiladmin',compact('nombre'));
+        return view('perfiladmin', compact('nombre'));
     }
 }

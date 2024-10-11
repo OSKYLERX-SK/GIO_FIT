@@ -18,9 +18,9 @@
                 <input type="text" placeholder="Search...">
             </div>
             <nav class="menu">
-                <a href="#" class="menu-item"><img src="datos.png" alt=""> Mis datos</a>
-                <a href="#" class="menu-item"><img src="pagos.png" alt=""> Mis pagos</a>
-                <a href="#" class="menu-item"><img src="informes.png" alt=""> Mis informes</a>
+                <a href="#" class="menu-item"><img src="{{asset('images/datos.png')}}" alt=""> Mis datos</a>
+                <a href="#" class="menu-item"><img src="{{asset('images/pagos.png')}}" alt=""> Mis pagos</a>
+                <a href="#" class="menu-item"><img src="{{asset('images/informes.png'}}" alt=""> Mis informes</a>
             </nav>
 
             <button class="logout-btn" onclick="window.location.href='/logout'">Cerrar sesión</button>

@@ -18,9 +18,9 @@
                 <input type="text" placeholder="Search...">
             </div>
             <nav class="menu">
-                <a href="#" class="menu-item"><img src="datos.png" alt=""> Mis datos</a>
+                <a href="#" class="menu-item"><img src="{{asset('images/datos.png')}}" alt=""> Mis datos</a>
                 <div class="menu-item gestionar-usuario">
-                    <a href="#"><img src="gestionarusuario.png" alt=""> Gestionar Usuario</a>
+                    <a href="#"><img src="{{asset('images/gestionarusuario.png')}}" alt=""> Gestionar Usuario</a>
                     <div class="dropdown-content">
                         <form action="/perfiladmin" method="POST">
                             <a href="#"><button type="submit" name="AdminID">Registrar Usuario</button></a>
@@ -29,7 +29,7 @@
                         </form>
                     </div>
                 </div>
-                <a href="#" class="menu-item"><img src="informes.png" alt=""> Mis informes</a>
+                <a href="#" class="menu-item"><img src="{{asset('images/informes.png')}}" alt=""> Mis informes</a>
             </nav>
 
             <button class="logout-btn" onclick="window.location.href='logout'">Cerrar sesión</button>

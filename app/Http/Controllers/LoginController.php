@@ -9,28 +9,24 @@ use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
-    public function indexget($dato){
-        return view('login', compact('dato'));
+    public function indexget(){
+        return view('login');
     }
 
     public function indexpost(Request $request){
         $datossesion = $request->except('_token');
         $rol = $datossesion['Rol'];
         $usuario = $datossesion['UsuarioID'];
-        $contrasena = Hash::make($datossesion['Contrasena']);
+        $contrasena = $datossesion['Contrasena'];
         //comparacion
-        $bd = Usuario::find($usuario);
+        $bd = Perfil::find($usuario);
         if ($bd) {
-            return response(null, 500);
-        } else {
-            if ($contrasena!=$bd->Contrasena){
-                return response(null, 500);
-            }
+            //if ($contrasena==$bd->Contrasena){
+            $rolcontroller= new RolController();  
+            return $rolcontroller->index($rol, $usuario);
+            //}
+            echo "error";
         }
-
-        //Mandar a su respectiva vista si coincide
-        $rolcontroller= new RolController();
-        $rolcontroller->index($rol, $usuario);
     }
 
     public function beforeget(){
@@ -40,7 +36,9 @@ class LoginController extends Controller
     
     public function beforepost(Request $request){
         $datosrol = $request->all();
-        return redirect()->route('/login')->with(["datos" => $datosrol]);
+        $Rol = $datosrol['Rol'];
+        return view('login', compact('Rol'));
+        //return redirect()->route('/login')->with(["Rol" => $datosrol]);
     }
 
     /*
@@ -103,7 +101,7 @@ class LoginController extends Controller
         $perfil = new Perfil([
             'ID' => $datosusuario['ID'],
             'Estado' => "A",
-            'Contrasena' => Hash::make($datosusuario['Contrasena']),
+            'Contrasena' => $datosusuario['Contrasena'],
             'UsuarioID' => $datosusuario['ID'],
             'AdminID' => $datosusuario['AdminID'],
         ]);
