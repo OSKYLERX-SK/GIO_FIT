@@ -19,7 +19,7 @@ class Pago extends Model
         'Fecha',
         'Monto_total',
         'ClienteID',
-        'AdministradorID'
+        'AdministradorID',
     ];
 
 }

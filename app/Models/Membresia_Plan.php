@@ -17,7 +17,7 @@ class Membresia_Plan extends Model
         'MemID',
         'PlanID',
         'PromID',
-        'Precio'
+        'Precio',
     ];
 
 

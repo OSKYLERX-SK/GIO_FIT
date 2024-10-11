@@ -15,7 +15,7 @@ class Plan extends Model
     protected $fillable = [
         'ID', 
         'Nombre',
-        'DuracionDias'
+        'DuracionDias',
 ];
 
 }

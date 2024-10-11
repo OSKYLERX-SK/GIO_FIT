@@ -20,6 +20,6 @@ class Antecedentes_Clinicos extends Model
         'Observaciones',
         'Recomendaciones',
         'ClienteID',
-        'NutricionistaID'
+        'NutricionistaID',
     ];
 }

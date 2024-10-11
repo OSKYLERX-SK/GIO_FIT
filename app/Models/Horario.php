@@ -17,7 +17,7 @@ class Horario extends Model
         'Dia',
         'Hora_Inicial',
         'Hora_Final',
-        'GrupoID'
+        'GrupoID',
     ];
 
 }

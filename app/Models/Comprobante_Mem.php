@@ -20,7 +20,7 @@ class Comprobante_Mem extends Model
         'Fecha_fin',
         'Mem_planID',
         'PagoID',
-        'ClienteID'
+        'ClienteID',
     ];
 
 }

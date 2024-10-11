@@ -21,17 +21,17 @@
     </div>
 
     
-    <form action="/login" method="POST">
+    <form action="/login" method="GET">
         <div class="container">
-             <!-- <a href="login" class="card"> <!-- Enlace para CLIENTE 
+             <!-- <a href="login" class="card">  Enlace para CLIENTE 
                 < src="{{asset('images/cliente.png' )}}" alt="Cliente">
                 <h2>CLIENTE</h2>
             </a>
-            <a href="login" class="card"> <!-- Enlace para INSTRUCTOR -
+            <a href="login" class="card">  Enlace para INSTRUCTOR -
                 <img src="{{asset('images/instructor.png' )}}" alt="Instructor">
                 <h2>INSTRUCTOR</h2>
             </a>
-            <a href="login" class="card"> <!-- Enlace para ADMINISTRATIVO 
+            <a href="login" class="card">  Enlace para ADMINISTRATIVO 
                 <img src="{{asset('images/administrativo.png' )}}" alt="Administrativo">
                 <h2>ADMINISTRATIVO</h2>
             </a>

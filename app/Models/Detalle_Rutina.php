@@ -19,6 +19,6 @@ class Detalle_Rutina extends Model
         'Serie',
         'Peso',
         'RutinaID',
-        'EjerciciosID'
+        'EjerciciosID',
     ];
 }

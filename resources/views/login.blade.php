@@ -26,11 +26,12 @@
         <div class="form-container">
             <h2>INICIAR SESIÓN</h2>
             <p>Inicie sesión para continuar</p>
-            <form action="perfiladmin" method="POST"> <!-- Cambia "dashboard.html" por la página que desees -->
+            <form action="/login" method="POST"> <!-- Cambia "dashboard.html" por la página que desees -->
                 @csrf
-                <input type="text" placeholder="USUARIO" required>
-                <input type="password" placeholder="CONTRASEÑA" required>
-                <button class="btn" onclick="window.location.href='perfiladmin'">ACCEDER</button>
+                <input type="text" name="UsuarioID" placeholder="USUARIO" required>
+                <input type="password"  name="Contrasena" placeholder="CONTRASEÑA" required>
+                <input type="hidden" name="Rol" required>
+                <button class="btn" type="submit">ACCEDER</button>
                 
             </form>
             <p><br>¿No tienes una cuenta? <a href="register">Regístrate</a></p>

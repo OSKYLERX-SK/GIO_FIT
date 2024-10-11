@@ -35,7 +35,7 @@ return new class extends Migration
 
         Schema::create('CLIENTE', function(Blueprint $table){
             $table->integer('ID')->primary();
-            $table->date('Fecha_de_nacimiento');
+            //$table->date('Fecha_de_nacimiento');
             $table->foreign('ID')->references('ID')->on('USUARIO')->onUpdate('cascade');
         });
 

@@ -15,7 +15,7 @@ class Membresia extends Model
     protected $fillable = [
         'ID',
         'Nombre',
-        'Descripcion'
+        'Descripcion',
     ];
 
 }

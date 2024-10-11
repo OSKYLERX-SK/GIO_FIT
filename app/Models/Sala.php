@@ -15,7 +15,7 @@ class Sala extends Model
     protected $fillable = [
         'ID', 
         'Descripcion',
-        'Capacidad'     
+        'Capacidad',   
 ];
 
 }

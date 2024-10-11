@@ -15,6 +15,6 @@ class Disciplina extends Model
     protected $fillable = [
         'ID',
         'Nombre',
-        'SalaID'
+        'SalaID',
     ];
 }

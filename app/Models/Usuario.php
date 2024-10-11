@@ -41,10 +41,9 @@ class Cliente extends Model
 
     protected $fillable = [
         'ID',
-        'Fecha_Nacimiento'
+        'Fecha_Nacimiento',
     ];
 
-    
 }
 
 class Instructor extends Model
@@ -57,7 +56,7 @@ class Instructor extends Model
 
     protected $fillable = [
         'ID',
-        'Especialidad'
+        'Especialidad',
     ];
 
     
@@ -74,7 +73,7 @@ class Administrativo extends Model
     protected $fillable = [
         'ID',
         'Cargo',
-        'Turno'
+        'Turno',
     ];   
 }
 
@@ -88,6 +87,6 @@ class Nutricionista extends Model
 
     protected $fillable = [
         'ID',
-        'Horario_atencion'
+        'Horario_atencion',
     ]; 
 }

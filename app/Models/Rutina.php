@@ -15,7 +15,7 @@ class Rutina extends Model
     protected $fillable = [
         'ID',
         'Nombre', 
-        'Descripcion'
+        'Descripcion',
         
 ];
 

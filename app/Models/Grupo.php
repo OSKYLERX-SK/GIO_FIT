@@ -16,6 +16,6 @@ class Grupo extends Model
         'ID',
         'Nombre',
         'DisciplinaID',
-        'InstructorID'
+        'InstructorID',
     ];
 }

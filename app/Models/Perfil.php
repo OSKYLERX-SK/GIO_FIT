@@ -17,7 +17,7 @@ class Perfil extends Model
             'Estado',
             'Contrasena', 
             'UsuarioID',
-            'AdminID'
+            'AdminID',
     ];
 
 }

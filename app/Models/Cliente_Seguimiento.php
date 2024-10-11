@@ -23,7 +23,7 @@ class Cliente_Seguimiento extends Model
         'MM',
         'ClienteID',
         'InstructorID',
-        'RutinaID'
+        'RutinaID',
     ];
 
 }
