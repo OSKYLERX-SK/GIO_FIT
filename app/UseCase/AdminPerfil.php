@@ -1,0 +1,33 @@
+<?php 
+
+namespace App\UseCase;
+
+use App\Models\Perfil;
+
+class AdminPerfil {
+
+    public function CrearPerfil($tipo, $estado, $contrasena, $usuarioid, $adminid){
+        $perfil = new Perfil([
+            'Tipo' => $tipo,
+            'Estado' => $estado,
+            'Contrasena' => $contrasena, 
+            'UsuarioID' => $usuarioid,
+            'AdminID' => $adminid,
+        ]);
+        $perfil->save();
+    }
+
+    public function EliminarPerfil($id){
+        $perfil = Perfil::find($id);
+        $perfil->delete();
+    }
+
+    public function ActualizarPerfil($id, $tipo, $estado, $usuarioid, $adminid){
+        $perfil = Perfil::find($id);
+        $perfil->Tipo = $tipo;
+        $perfil->Estado = $estado;
+        $perfil->UsuarioID = $usuarioid;
+        $perfil->AdminID = $adminid;
+        $perfil->save();
+    }
+}

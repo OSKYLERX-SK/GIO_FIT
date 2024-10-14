@@ -13,7 +13,7 @@ class Perfil extends Model
     public $timestamps = false;
 
     protected $fillable = [
-            'ID',
+            'Tipo',
             'Estado',
             'Contrasena', 
             'UsuarioID',
