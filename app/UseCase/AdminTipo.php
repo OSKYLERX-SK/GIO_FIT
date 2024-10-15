@@ -2,7 +2,89 @@
 
 namespace App\UseCase;
 
-class Tipo{
+use App\Models\Administrativo;
+use App\Models\Cliente;
+use App\Models\Instructor;
+use App\Models\Nutricionista;
+
+class AdminTipo{
+
+    public function CrearCliente($id){
+        $usuario = new ([
+            'ID' => $id,
+            //aun no hay atributos para cliente
+        ]);
+        $usuario->save();
+    }
+
+    public function EliminarCliente($id){
+        $usuario= Cliente::findOrFail($id);
+        $usuario->delete();
+    }
+
+    public function ActualizarCliente($id){
+        $usuario = Cliente::findOrFail($id);
+        // nada que implementar aun
+    }
+
+    public function CrearAdmin($id, $cargo, $turno){
+        $usuario = new Administrativo([
+            'ID' => $id,
+            'Cargo' => $cargo,
+            'Turno' => $turno,
+        ]);
+        $usuario->save();
+    }
+
+    public function EliminarAdmin($id){
+        $usuario= Administrativo::findOrFail($id);
+        $usuario->delete();
+    }
+
+    public function ActualizarAdmin($id, $cargo, $turno){
+        $usuario = Administrativo::findOrFail($id);
+        $usuario->Cargo = $cargo;
+        $usuario->Turno = $turno;
+        $usuario->save();
+    }
+
+    public function CrearInstructor($id, $especialidad){
+        $usuario = new Instructor([
+            'ID' => $id,
+            'Especialidad' => $especialidad,
+        ]);
+        $usuario->save();
+    }
+
+    public function EliminarInstructor($id){
+        $usuario= Instructor::findOrFail($id);
+        $usuario->delete();
+    }
+
+    public function ActualizarInstructor($id, $especialidad){
+        $usuario = Instructor::findOrFail($id);
+        $usuario->Especialidad = $especialidad;
+        $usuario->save();
+    }
+
+    public function CrearNutricionista($id, $horario){
+        $usuario = new Nutricionista([
+            'ID' => $id,
+            'Horario_atencion' => $horario,
+        ]);
+        $usuario->save();
+    }
+
+    public function EliminarNutricionista($id){
+        $usuario= Nutricionista::findOrFail($id);
+        $usuario->delete();
+    }
+
+    public function ActualizarNutricionista($id, $horario){
+        $usuario = Nutricionista::findOrFail($id);
+        $usuario->Horario_atencion = $horario;
+        $usuario->save();
+    }
 
 
 }

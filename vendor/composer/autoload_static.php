@@ -504,9 +504,13 @@ class ComposerStaticInit7e8c3c14ff33b199b4a0838993eb8423
     );
 
     public static $classMap = array (
+        'App\\Http\\Controllers\\AdminController' => __DIR__ . '/../..' . '/app/Http/Controllers/AdminController.php',
+        'App\\Http\\Controllers\\BeforeLoginController' => __DIR__ . '/../..' . '/app/Http/Controllers/BeforeLoginController.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
         'App\\Http\\Controllers\\HomeController' => __DIR__ . '/../..' . '/app/Http/Controllers/HomeController.php',
         'App\\Http\\Controllers\\LoginController' => __DIR__ . '/../..' . '/app/Http/Controllers/LoginController.php',
+        'App\\Http\\Controllers\\RegisterController' => __DIR__ . '/../..' . '/app/Http/Controllers/RegisterController.php',
+        'App\\Http\\Controllers\\RolController' => __DIR__ . '/../..' . '/app/Http/Controllers/RolController.php',
         'App\\Models\\Antecedentes_Clinicos' => __DIR__ . '/../..' . '/app/Models/Antecedentes_Clinicos.php',
         'App\\Models\\Cliente_Seguimiento' => __DIR__ . '/../..' . '/app/Models/Cliente_Seguimiento.php',
         'App\\Models\\Comprobante_Mem' => __DIR__ . '/../..' . '/app/Models/Comprobante_Mem.php',
@@ -527,6 +531,8 @@ class ComposerStaticInit7e8c3c14ff33b199b4a0838993eb8423
         'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
         'App\\Models\\Usuario' => __DIR__ . '/../..' . '/app/Models/Usuario.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
+        'App\\UseCase\\AdminPerfil' => __DIR__ . '/../..' . '/app/UseCase/AdminPerfil.php',
+        'App\\UseCase\\AdminTipo' => __DIR__ . '/../..' . '/app/UseCase/AdminTipo.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'Brick\\Math\\BigDecimal' => __DIR__ . '/..' . '/brick/math/src/BigDecimal.php',
         'Brick\\Math\\BigInteger' => __DIR__ . '/..' . '/brick/math/src/BigInteger.php',

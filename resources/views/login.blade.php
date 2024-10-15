@@ -33,7 +33,7 @@
                 <input type="hidden" name="Rol" value="{{$Rol}}" required>
                 <button class="btn" type="submit">ACCEDER</button>
             </form>
-            <p><br>¿No tienes una cuenta? <a href="register">Regístrate</a></p>
+            <p><br>¿No tienes una cuenta? Consulta con algun administrador</p>
 
         </div>
     </div>

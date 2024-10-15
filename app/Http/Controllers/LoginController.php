@@ -19,18 +19,20 @@ class LoginController extends Controller
 
     public function loginpost(Request $request)
     {
-        $datossesion = $request->except('_token');
-        $rol = $datossesion['Rol'];
-        $usuario = $datossesion['UsuarioID'];
-        $contrasena = $datossesion['Contrasena'];
+        $datos = $request->all();
+        $rol = $datos['Rol'];
+        $id = $datos['UsuarioID'];
+        $contrasena = $datos['Contrasena'];
+
         //comparacion
-        $bd = Perfil::find($usuario);
-        if ($bd && $bd->UsuarioID) {
-            $usuariobd = Usuario::findOrFail($bd->UsuarioID);
+        $perfil = Perfil::where('Tipo', $rol)->where('UsuarioID', $id)->first();
+        if ($perfil) {
+            $usuariobd = Usuario::findOrFail($perfil->UsuarioID);
         } else {
             $error = "Usuario Null";
             return $this->loginget($rol, $error);
         }
+
         switch ($rol) {
             case 'C':
                 $bool = $usuariobd->RolC;
@@ -47,29 +49,19 @@ class LoginController extends Controller
             default:
                 $bool = false;
         }
-        if ($bd) {
-            if ($contrasena == $bd->Contrasena && $bool) {
+
+        if ($perfil) {
+            if ($contrasena == $perfil->Contrasena && $bool) {
                 $rolcontroller = new RolController();
-                return $rolcontroller->index($rol, $usuario);
+                return $rolcontroller->index($rol, $id);
             }
             $error = "Contraseña/Rol Incorrecto";
             return $this->loginget($rol, $error);
         }
     }
+}
 
-    public function beforeget()
-    {
-        return view('beforeLogin');
-    }
-
-
-    public function beforepost(Request $request)
-    {
-        $datosrol = $request->all();
-        $Rol = $datosrol['Rol'];
-        return $this->loginget($Rol);
-        //return redirect()->route('/login')->with(["Rol" => $datosrol]);
-    }
+    
 
     /*
         use App\Models\Espacio;
@@ -85,68 +77,6 @@ class LoginController extends Controller
 
     } */
 
-
-    public function registerget($AdminID=null)
-    {
-        if (!$AdminID){
-            return view('register');
-        }
-        return view('register', compact('AdminID'));
-    }
-
-    public function registerpost(Request $request)
-    {
-        $datosusuario = $request->all();
-        $roles = $datosusuario['Roles'];
-
-        $usuario = new Usuario([
-            'ID' => $datosusuario['ID'],
-            'Nombre' => $datosusuario['Nombre'],
-            'Telefono' => $datosusuario['Telefono'],
-            'Correo' => $datosusuario['Correo'],
-            'RolA' => false,
-            'RolC' => false,
-            'RolI' => false,
-            'RolN' => false,
-            'Fecha_Nacimiento' => $datosusuario['Fecha_Nacimiento'],
-            'Sexo' => $datosusuario['Sexo'],
-        ]);
-
-        foreach ($roles as $rol) {
-            switch ($rol) {
-                case ('C'):
-                    $usuario->RolC = true;
-                    break;
-
-                case ('A'):
-                    $usuario->RolA = true;
-                    break;
-
-                case ('I'):
-                    $usuario->RolI = true;
-                    break;
-
-                case ('N'):
-                    $usuario->RolN = true;
-                    break;
-            }
-        }
-
-
-        $perfil = new Perfil([
-            'ID' => $datosusuario['ID'],
-            'Estado' => "A",
-            'Contrasena' => $datosusuario['Contrasena'],
-            'UsuarioID' => $datosusuario['ID'],
-            'AdminID' => $datosusuario['AdminID'],
-        ]);
-        //Hash::make
-        $usuario->save();
-        $perfil->save();
-        return LoginController::registerget();
-    }
-
-
     //administrar rol
     //iniciar sesion
     //cerrar sesion
@@ -154,4 +84,3 @@ class LoginController extends Controller
     //gestionar cliente
 
 
-}

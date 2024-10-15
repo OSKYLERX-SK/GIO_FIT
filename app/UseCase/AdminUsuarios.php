@@ -4,7 +4,7 @@ namespace App\UseCase;
 
 use App\Models\Usuario;
 
-class AdminUsuario{
+class AdminUsuario {
     
     public function CrearUsuario($id, $nombre, $telefono, $correo, $rola,
     $rolc, $roli, $roln, $fechanac, $sexo){
@@ -24,13 +24,13 @@ class AdminUsuario{
     }
 
     public function EliminarUsuario($id){
-        $usuario = Usuario::find($id);
+        $usuario = Usuario::findOrFail($id);
         $usuario->delete();
     }
 
     public function ActualizarUsuario($id, $nombre, $telefono, $correo, $rola,
     $rolc, $roli, $roln, $fechanac, $sexo){
-        $usuario = Usuario::find($id);
+        $usuario = Usuario::findOrFail($id);
         $usuario->Nombre = $nombre;
         $usuario->Telefono = $telefono;
         $usuario->Correo = $correo;

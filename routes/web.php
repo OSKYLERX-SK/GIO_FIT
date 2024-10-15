@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{HomeController, LoginController, RolController, AdminController};
+use App\Http\Controllers\{HomeController, LoginController, AdminController, BeforeLoginController, RegisterController};
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
@@ -8,14 +8,19 @@ Route::get('/', [HomeController::class, 'index']);
 
 Route::get('/login', [LoginController::class, 'loginget']);
 Route::post('/login', [LoginController::class, 'loginpost']);
-Route::get('/beforeLogin', [LoginController::class, 'beforeget']);
-Route::post('/beforeLogin', [LoginController::class, 'beforepost']); //este dice que tipo de rol iniciara sesion
-Route::get('/perfiladmin', [AdminController::class, 'adminget']);
+
+Route::get('/beforeLogin', [BeforeLoginController::class, 'beforeget']);
+Route::post('/beforeLogin', [BeforeLoginController::class, 'beforepost']); //este dice que tipo de rol iniciara sesion
+
+Route::get('/perfiladmin', [AdminController::class, 'adminget'])->name('perfiladminget');
 Route::post('/perfiladmin', [AdminController::class, 'adminpost']);
-Route::get('/register', [LoginController::class, 'registerget']);
-Route::post('/register', [LoginController::class, 'registerpost']);
-Route::get('/perfilcliente', [RolController::class, 'clienteget']);
-Route::post('/perfilcliente', [RolController::class, 'clientepost']);
+Route::get('/perfiladmin/editar', [AdminController::class, 'editar']);
+Route::get('/perfiladmin/eliminar', [AdminController::class, 'eliminar']);
+
+
+
+Route::get('/register', [RegisterController::class, 'registerget']);
+Route::post('/register', [RegisterController::class, 'registerpost']);
 
 
 //Route::get('/login/{rol}', [RolController::class, 'index']);

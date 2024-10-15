@@ -30,13 +30,13 @@
                 <input type="password" name="Contrasena" placeholder="Contrasena" required>
                 <label for="Fecha_Nacimiento">FECHA DE NACIMIENTO</label>
                 <input type="date" id="Fecha_Nacimiento" name="Fecha_Nacimiento" required>
-                <input type="hidden" name="AdminID" value="{{AdminID}}" required>
+                <input type="hidden" name="AdminID" value="{{$AdminID}}" required>
 
                 <div> 
-                <label><input type="checkbox" name="Rol[]" value="C" required> Cliente </label>
-                <label><input type="checkbox" name="Rol[]" value="A" required> Administrativo </label>
-                <label><input type="checkbox" name="Rol[]" value="I" required> Instructor </label>
-                <label><input type="checkbox" name="Rol[]" value="N" required> Nutricionista </label>
+                <label><input type="checkbox" name="Roles[]" value="C"> Cliente </label>
+                <label><input type="checkbox" name="Roles[]" value="A"> Administrativo </label>
+                <label><input type="checkbox" name="Roles[]" value="I"> Instructor </label>
+                <label><input type="checkbox" name="Roles[]" value="N"> Nutricionista </label>
                 </div>
 
                 <div class="radio-group">

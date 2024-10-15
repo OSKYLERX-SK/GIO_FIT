@@ -41,7 +41,6 @@ class Cliente extends Model
 
     protected $fillable = [
         'ID',
-        'Fecha_Nacimiento',
     ];
 
 }
