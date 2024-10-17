@@ -9,8 +9,13 @@ use App\Models\Nutricionista;
 
 class AdminTipo{
 
+    public function __construct()
+    {
+        echo "Instancia de AdminTipo creada";
+    }
+
     public function CrearCliente($id){
-        $usuario = new ([
+        $usuario = new Cliente([
             'ID' => $id,
             //aun no hay atributos para cliente
         ]);

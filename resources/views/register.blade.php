@@ -21,6 +21,7 @@
         <div class="form-container">
             <h2>REGISTRO</h2>
             <p>Rellene los datos para su perfil</p>
+            <p>{{$info}}</p>
             <form action="/register" method="post">
                 @csrf
                 <input type="text" name="Nombre" placeholder="NOMBRE" required>

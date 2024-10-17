@@ -2,18 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\UseCase\AdminUsuario;
 use App\UseCase\AdminPerfil;
 use App\UseCase\AdminTipo;
-use App\UseCase\AdminUsuario;
 use Illuminate\Http\Request;
 
 class RegisterController extends Controller
 {
     //
 
-    public function registerget(){
-        $id = session('ID');
-        return view('register', ['AdminID' => $id]);
+    public function registerget($id=null, $info=""){
+        if (!$id){
+            $id = session('ID');
+        }
+        return view('register', ['AdminID' => $id, 'info'=>$info]);
     }
 
     public function registerpost(Request $request){
@@ -58,12 +60,19 @@ class RegisterController extends Controller
         $perfil = new AdminPerfil();
         $tiporol= new AdminTipo();
         
+        //manejo de errores
+        if (!$id || !$adminid){
+            $info = "Error - ID faltantes (AdminID)"; 
+            return view('register', ['AdminID'=>$adminid, 'info'=>$info]);
+        }
+
+        //creacion de perfiles
         $usuario->CrearUsuario($id,$nombre, $telefono, $correo, $rola,
                                 $rolc, $roli, $roln, $fecha_nac, $sexo);
 
         if ($rola){
             $perfil->CrearPerfil('A', 'A', $contrasena, $id, $adminid);
-            $tiporol->CrearAdmin($id, 'administrador', 'no-definido');
+            $tiporol->CrearAdmin($id, 'administrador', 'none');
         }
         if ($rolc){
             $perfil->CrearPerfil('A', 'C', $contrasena, $id, $adminid);
@@ -71,15 +80,14 @@ class RegisterController extends Controller
         }
         if ($roli){
             $perfil->CrearPerfil('A', 'I', $contrasena, $id, $adminid);
-            $tiporol->CrearInstructor($id, 'no-definido');
+            $tiporol->CrearInstructor($id, 'none');
         }
         if ($roln){
             $perfil->CrearPerfil('A', 'N', $contrasena, $id, $adminid);
-            $tiporol->CrearNutricionista($id, 'no-definido');
+            $tiporol->CrearNutricionista($id, 'none');
         }
 
-        return RegisterController::registerget();
-
+        return RegisterController::registerget($adminid, 'Registro exitoso');
     }
 
 }

@@ -4,7 +4,12 @@ namespace App\UseCase;
 
 use App\Models\Usuario;
 
-class AdminUsuario {
+class AdminUsuario{
+
+    public function __construct()
+    {
+        echo "Instancia de AdminUsuario creada";
+    }
     
     public function CrearUsuario($id, $nombre, $telefono, $correo, $rola,
     $rolc, $roli, $roln, $fechanac, $sexo){

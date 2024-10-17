@@ -15,6 +15,13 @@ class RolController extends Controller
                 return redirect('/perfilcliente')->with('ID',$id);
                 break;
 
+            case 'I':
+                return redirect('/perfilinstructor')->with('ID',$id);
+                break;
+
+            case 'N':
+                return redirect('/perfilinstructor')->with('ID',$id);
+
             default:
                 return view("index");
         }
