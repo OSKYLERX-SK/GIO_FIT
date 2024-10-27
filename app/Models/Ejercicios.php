@@ -13,7 +13,6 @@ class Ejercicios extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'ID', 
         'Nombre',
         'Descripcion',
     ];

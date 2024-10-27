@@ -13,7 +13,6 @@ class Promociones extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'ID',
         'Nombre', 
         'Tipo',
         'Valor',

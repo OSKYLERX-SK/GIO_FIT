@@ -5,22 +5,24 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Comprobante_Mem extends Model
+class Seguimiento extends Model
 {
     use HasFactory;
 
-    protected $table = 'COMPROBANTE_MEM';
+    protected $table = 'SEGUIMIENTO';
+    
     public $timestamps = false;
 
     protected $fillable = [
-        'ID',
-        'Monto',
-        'Cantidad',
-        'Fecha_ini',
-        'Fecha_fin',
-        'Mem_planID',
-        'PagoID',
+        'Fecha',
+        'Peso',
+        'Altura',
+        'IMC',
+        'GC',
+        'MM',
         'ClienteID',
+        'InstructorID',
+        'RutinaID',
     ];
 
 }

@@ -1,56 +1,132 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil Usuario</title>
-    <link rel="stylesheet" href="{{asset('css/styleperfiladmin.css')}}">
+    <link rel="stylesheet" href="{{asset('css/stylelogout.css')}}">
+    <title>PerfilAdministrativo</title>
 </head>
+
 <body>
-
-    
-    <div class="container">
-
-        <div class="sidebar">
-            <div class="profile-section">
-                <img src="{{asset('images/profile.png')}}" alt="Foto de perfil" class="profile-pic">
-            </div>
-                <h2>{{$nombre}}</h2>
-                <h4>{{$telefono}}</h4>
-                <h4>{{$correo}}</h4>
-                <h4>{{$sexo}}</h4>
-                <h1>{{$ID}}</h1>
-            <div class="search-bar">
-            </div>
-            <nav class="menu">
-                <a href="#" class="menu-item"><img src="{{asset('images/datos.png')}}" alt="">Mis datos</a>
-                <div class="menu-item gestionar-usuario">
-                    <a href="#"><img src="{{asset('images/gestionarusuario.png')}}" alt=""> Gestionar Usuario</a>
-                    
-                        <div class="dropdown-content">
-                            <form action='/perfiladmin' method='post' >
-                                @csrf
-                                <button type="submit" name="direccion" value="register" >Registrar Usuario</button>
-                                <button type="submit" name="direccion" value="editar" >Editar Usuario</button>
-                                <button type="submit" name="direccion" value="eliminar" >Delete Usuario</button>
-                                <input type="hidden" name="ID" value="{{$ID}}">
-                            </form>
-                        </div>
-                    
-                </div>
-                <a href="" class="menu-item"><img src="{{asset('images/informes.png')}}" alt=""> Mis informes</a>
-            </nav>
-
-            <button class="logout-btn" onclick="window.location.href='logout'">Cerrar sesión</button>
+    <div class="dashboard">
+        <div class="base">
+            <h1>Perfil Administrativo</h1>
+            <button>Cerrar Sesion</button>
+            <button>HOME</button>
         </div>
 
-
-        <!-- Contenido principal -->
-        <div class="main-content">
-            <div class="profile-form">
-                <img src="{{asset('images/avatar.png')}}" alt="Avatar" class="avatar">
-            </div>
+        <div class="botones">
+            <button onclick="showform(1)">INFORMACION</button>
+            <button onclick="showform(2)">REGISTRAR USUARIO</button>
+            <button onclick="showform(3)">EDITAR USUARIO</button>
+            <button onclick="showform(4)">ELIMINAR USUARIO</button>
+            <button onclick="showform(5)">ADMINISTRAR PAGO</button>
         </div>
     </div>
+
+
+
+    <div class="vistas">
+        <div id="vistascontainer">
+            aqui se muestran los formularios 
+        </div>
+    </div>
+
+
 </body>
+
+<script>
+
+    function showform(number) {
+        const formcontainer = document.getElementById('vistascontainer');
+        formbody = '';
+        switch (number) {
+            case 1:
+                formbody = informacion();
+                break;
+            case 2:
+                formbody = registrar();
+                break;
+            case 3:
+                formbody = editar();
+                break;
+            case 4:
+                formbody = eliminar();
+                break;
+            case 5:
+                formbody = pago();
+                break;
+        }
+        formcontainer.innerHTML = formbody;
+    }
+
+    function informacion() {
+        return '<h1>INFORMACION</h1><brr><h2>{{$nombre}}</h2><br> <h2>{{$correo}}</h2><br> <h2>{{$telefono}}</h2><br>\
+                <h2>{{$sexo}}</h2><br>';
+
+    }
+
+    function registrar() {
+        return ' <h1>REGISTRAR USUARIO</h1> <br> <p>{{$error}}</p> \
+                <form action="/register" method="post">\
+                    <label for="id">ID:</label>\
+                    <input type="text" id="ID" name="id" placeholder="ID" required>\
+                    \
+                    <label for="email">Correo Electrónico:</label>\
+                    <input type="email" id="Correo" name="email" placeholder="ejemplo@dominio" required>\
+                    \
+                    <label for="telefono">Telefono:</label>\
+                    <input type="tel" id="Telefono" name="id" placeholder="Ejm. 71234567" required>\
+                    \
+                    <label for="nombre">Nombre:</label>\
+                    <input type="text" id="Nombre" name="nombre" placeholder="Nombre" required>\
+                    \
+                    <label for="dob">Fecha de Nacimiento:</label>\
+                    <input type="date" id="Fecha_nacimiento" name="dob" required>\
+                    \
+                    <label>Sexo:</label>\
+                    <label>\
+                        <input type="radio" name="Sexo" value="M" required>Masculino\
+                    </label>\
+                    <label>\
+                        <input type="radio" name="Sexo" value="F" required>Femenino\
+                    </label>\
+                    \
+                    <button type="submit">REGISTRAR</button>\
+                </form>';
+    }
+
+    function editar() {
+        return ' <h1>EDITAR USUARIO</h1> <br> <p>{{$error}}</p> \
+                <form action="/perfiladmin/editar" method="post">\
+                    <label for="id">ID:</label>\
+                    <input type="text" id="ID" name="id" placeholder="ID" required>\
+                    \
+                    <label for="email">Correo Electrónico:</label>\
+                    <input type="email" id="Correo" name="email" placeholder="ejemplo@dominio" required>\
+                    \
+                    <label for="telefono">Telefono:</label>\
+                    <input type="tel" id="Telefono" name="id" placeholder="Ejm. 71234567" required>\
+                    \
+                    <label for="name">Nombre:</label>\
+                    <input type="text" id="Nombre" name="name" placeholder="Nombre" required>\
+                    \
+                    <label for="dob">Fecha de Nacimiento:</label>\
+                    <input type="date" id="Fecha_nacimiento" name="dob" required>\
+                    \
+                    <label>Sexo:</label>\
+                    <label>\
+                        <input type="radio" name="Sexo" value="M" required>Masculino\
+                    </label>\
+                    <label>\
+                        <input type="radio" name="Sexo" value="F" required>Femenino\
+                    </label>\
+                    \
+                    <button type="submit">EDITAR</button>\
+                </form>';
+    }
+
+</script>
+
 </html>

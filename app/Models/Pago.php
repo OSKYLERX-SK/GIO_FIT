@@ -13,7 +13,6 @@ class Pago extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'ID', 
         'Metodo_de_pago',
         'Nombre',
         'Fecha',

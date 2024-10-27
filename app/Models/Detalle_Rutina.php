@@ -13,7 +13,6 @@ class Detalle_Rutina extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'ID', true,
         'Dia',
         'Repeticiones',
         'Serie',

@@ -5,21 +5,21 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Antecedentes_Clinicos extends Model
+class Comprobante extends Model
 {
     use HasFactory;
-    
-    protected $table = 'ANTECEDENTES_CLINICOS';
 
+    protected $table = 'COMPROBANTE';
     public $timestamps = false;
 
     protected $fillable = [
-        'ID',
-        'Fecha',
-        'Historial_medico',
-        'Observaciones',
-        'Recomendaciones',
+        'Monto',
+        'Cantidad',
+        'Fecha_ini',
+        'Fecha_fin',
+        'Mem_planID',
+        'PagoID',
         'ClienteID',
-        'NutricionistaID',
     ];
+
 }

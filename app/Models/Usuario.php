@@ -41,6 +41,7 @@ class Cliente extends Model
 
     protected $fillable = [
         'ID',
+        'Suscripcion',
     ];
 
 }

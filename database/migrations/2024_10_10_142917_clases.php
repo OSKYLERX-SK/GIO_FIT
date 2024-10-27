@@ -12,14 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         //
-        Schema::create('ANTECEDENTES_CLINICOS', function (Blueprint $table){
+        Schema::create('ANTECEDENTES', function (Blueprint $table){
             $table->bigInteger('ID', true)->primary();
             $table->date('Fecha');
             $table->text('Historial_medico');
             $table->text('Observaciones');
             $table->text('Recomendaciones');
+
             $table->integer('ClienteID');
             $table->integer('NutricionistaID');
+            
             $table->foreign('ClienteID')->references('ID')->on('CLIENTE')->onUpdate('cascade');
             $table->foreign('NutricionistaID')->references('ID')->on('NUTRICIONISTA')->onUpdate('cascade');
         });
@@ -43,8 +45,10 @@ return new class extends Migration
             $table->string('Repeticiones',2);
             $table->string('Serie',2);
             $table->string('Peso',5);
+            
             $table->bigInteger('RutinaID');
             $table->bigInteger('EjerciciosID');
+            
             $table->foreign('RutinaID')->references('ID')->on('RUTINA')->onUpdate('cascade');
             $table->foreign('EjerciciosID')->references('ID')->on('EJERCICIOS')->onUpdate('cascade');
         });
@@ -58,41 +62,39 @@ return new class extends Migration
         Schema::create('DISCIPLINA', function (Blueprint $table){
             $table->bigInteger('ID', true)->startingValue(2001)->primary();
             $table->string('Nombre',20);
+            $table->integer('Grupo');
+            $table->integer('Cupo');
             $table->bigInteger('SalaID');
             $table->foreign('SalaID')->references('ID')->on('SALA')->onUpdate('cascade');
         });
 
-        Schema::create('GRUPO', function (Blueprint $table){
-            $table->bigInteger('ID', true)->startingValue(1004)->primary();
-            $table->string('Nombre',2);
-            $table->bigInteger('DisciplinaID');
-            $table->integer('InstructorID');
-            $table->foreign('DisciplinaID')->references('ID')->on('DISCIPLINA')->onUpdate('cascade');
-            $table->foreign('InstructorID')->references('ID')->on('INSTRUCTOR')->onUpdate('cascade');
-        });
-
         Schema::create('HORARIO', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true);
             $table->string('Dia', 9);
             $table->time('Hora_Inicial');
             $table->time('Hora_Final');
-            $table->bigInteger('GrupoID');
-            $table->foreign('GrupoID')->references('ID')->on('GRUPO')->onUpdate('cascade');
+            
+            $table->bigInteger('DisciplinaID');
+
+            $table->primary(['ID','DisciplinaID']);
+            $table->foreign('DisciplinaID')->references('ID')->on('DISCIPLINA')->onUpdate('cascade');
         });
 
         Schema::create('RESERVA', function (Blueprint $table){
             $table->bigInteger('ID', true)->primary();
             $table->date('Fecha');
             $table->string('Estado', 1);
+
             $table->integer('ClienteID');
-            $table->bigInteger('GrupoID');
-            $table->bigInteger('ComprobanteMemID');
+            $table->bigInteger('DisciplinaID');
+            $table->bigInteger('ComprobanteID');
+
             $table->foreign('ClienteID')->references('ID')->on('CLIENTE')->onUpdate('cascade');
-            $table->foreign('GrupoID')->references('ID')->on('GRUPO')->onUpdate('cascade');
-            $table->foreign('ComprobanteMemID')->references('ID')->on('COMPROBANTE_MEM')->onUpdate('cascade');
+            $table->foreign('DisciplinaID')->references('ID')->on('DISCIPLINA')->onUpdate('cascade');
+            $table->foreign('ComprobanteID')->references('ID')->on('COMPROBANTE')->onUpdate('cascade');
         });
 
-        Schema::create('CLIENTE_SEGUIMIENTO', function(Blueprint $table){
+        Schema::create('SEGUIMIENTO', function(Blueprint $table){
             $table->bigInteger('ID', true)->primary();
             $table->date('Fecha');
             $table->decimal('Peso');
@@ -100,9 +102,11 @@ return new class extends Migration
             $table->decimal('IMC');
             $table->decimal('GC');
             $table->decimal('MM');
+
             $table->integer('ClienteID');
             $table->integer('InstructorID');
             $table->bigInteger('RutinaID');
+
             $table->foreign('ClienteID')->references('ID')->on('CLIENTE')->onUpdate('cascade');
             $table->foreign('InstructorID')->references('ID')->on('INSTRUCTOR')->onUpdate('cascade');
             $table->foreign('RutinaID')->references('ID')->on('RUTINA')->onUpdate('cascade');

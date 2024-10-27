@@ -5,25 +5,20 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Cliente_Seguimiento extends Model
+class Antecedentes extends Model
 {
     use HasFactory;
-
-    protected $table = 'CLIENTE_SEGUIMIENTO';
     
+    protected $table = 'ANTECEDENTES';
+
     public $timestamps = false;
 
     protected $fillable = [
-        'ID',
         'Fecha',
-        'Peso',
-        'Altura',
-        'IMC',
-        'GC',
-        'MM',
+        'Historial_medico',
+        'Observaciones',
+        'Recomendaciones',
         'ClienteID',
-        'InstructorID',
-        'RutinaID',
+        'NutricionistaID',
     ];
-
 }
