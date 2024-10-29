@@ -34,11 +34,12 @@ return new class extends Migration
         Schema::create('PAGO', function (Blueprint $table){
             $table->bigInteger('ID', true)->primary();
             $table->string('Metodo_de_pago',1);
-            $table->string('Nombre',40);
             $table->date('Fecha');
             $table->decimal('Monto_total');
+
             $table->integer('ClienteID');
             $table->integer('AdministradorID');
+            
             $table->foreign('ClienteID')->references('ID')->on('CLIENTE')->onUpdate('cascade');
             $table->foreign('AdministradorID')->references('ID')->on('ADMINISTRATIVO')->onUpdate('cascade');
         });

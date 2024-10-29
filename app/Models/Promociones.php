@@ -20,6 +20,6 @@ class Promociones extends Model
         'Fecha_ini',
         'Fecha_fin',
         'Descripcion',
-];
+    ];
 
 }

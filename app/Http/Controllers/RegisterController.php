@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Usuario;
 use App\UseCase\AdminUsuario;
 use App\UseCase\AdminPerfil;
 use App\UseCase\AdminTipo;
@@ -25,6 +26,15 @@ class RegisterController extends Controller
         $adminid = $datosusuario['AdminID'];
 
         $id = $datosusuario['ID'];
+
+        //--------------validacion----------------------
+        $existeusuario = Usuario::findOrFail($id);
+        if ($existeusuario){
+            $info = "Error - Usuario con ese ID ya existe";
+            return RegisterController::registerget($adminid, $info);
+        }
+        //----------------------------------------------
+
         $nombre = $datosusuario['Nombre'];
         $telefono = $datosusuario['Telefono'];
         $sexo = $datosusuario['Sexo'];

@@ -14,11 +14,11 @@ class Comprobante extends Model
 
     protected $fillable = [
         'Monto',
-        'Cantidad',
         'Fecha_ini',
         'Fecha_fin',
-        'Mem_planID',
+        'SuscripcionID',
         'PagoID',
+        'PromocionesID',
         'ClienteID',
     ];
 

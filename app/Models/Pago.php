@@ -14,7 +14,6 @@ class Pago extends Model
 
     protected $fillable = [
         'Metodo_de_pago',
-        'Nombre',
         'Fecha',
         'Monto_total',
         'ClienteID',

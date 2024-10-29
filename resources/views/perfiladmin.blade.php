@@ -68,8 +68,9 @@
     }
 
     function registrar() {
-        return ' <h1>REGISTRAR USUARIO</h1> <br> <p>{{$error}}</p> \
+        return ' <h1>REGISTRAR USUARIO</h1> <br> <p>{{$info}}</p> \
                 <form action="/register" method="post">\
+                    @csrf \
                     <label for="id">ID:</label>\
                     <input type="text" id="ID" name="id" placeholder="ID" required>\
                     \
@@ -93,13 +94,16 @@
                         <input type="radio" name="Sexo" value="F" required>Femenino\
                     </label>\
                     \
+                    <input type="hidden" name="AdminID" value="{{$AdminId}}">\
+                    \
                     <button type="submit">REGISTRAR</button>\
                 </form>';
     }
 
     function editar() {
-        return ' <h1>EDITAR USUARIO</h1> <br> <p>{{$error}}</p> \
+        return ' <h1>EDITAR USUARIO</h1> <br> <p>{{$info}}</p> \
                 <form action="/perfiladmin/editar" method="post">\
+                    @csrf \
                     <label for="id">ID:</label>\
                     <input type="text" id="ID" name="id" placeholder="ID" required>\
                     \
@@ -123,10 +127,63 @@
                         <input type="radio" name="Sexo" value="F" required>Femenino\
                     </label>\
                     \
+                    <input type="hidden" name="AdminID" value="{{$AdminId}}">\
+                    \
                     <button type="submit">EDITAR</button>\
                 </form>';
     }
 
 </script>
+
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+}
+
+.dashboard {
+    background-color: yellow; /* Sección amarilla */
+    width: 30%; /* 30% de la pantalla */
+    padding: 20px;
+}
+
+.vistas {
+    background-color: #333; /* Sección oscura */
+    color: white;
+    width: 70%; /* 70% de la pantalla */
+    padding: 20px;
+    overflow-y: auto; /* Permitir scroll si el contenido es muy largo */
+}
+
+h1, h2, button {
+    margin-bottom: 10px;
+}
+
+button {
+    cursor: pointer;
+    padding: 10px 15px;
+    margin-right: 5px;
+    background-color: #444; /* Botones con color oscuro */
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #555; /* Cambio de color en hover */
+}
+
+#vistascontainer {
+    margin-top: 20px;
+}
+
+</style>
 
 </html>

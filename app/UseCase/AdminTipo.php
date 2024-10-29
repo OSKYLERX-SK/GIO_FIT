@@ -11,7 +11,7 @@ class AdminTipo{
 
     public function __construct()
     {
-        echo "Instancia de AdminTipo creada";
+        echo "Instancia de AdminTipo creada \n";
     }
 
     public function CrearCliente($id, $sus){
