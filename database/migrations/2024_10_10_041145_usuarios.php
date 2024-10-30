@@ -84,11 +84,10 @@ return new class extends Migration
         Schema::dropIfExists('EJERCICIOS');
         Schema::dropIfExists('RUTINA');
 
-
         Schema::dropIfExists('COMPROBANTE');
+        Schema::dropIfExists('PAGO');
         Schema::dropIfExists('SUSCRIPCION');
         Schema::dropIfExists('PROMOCIONES');
-        Schema::dropIfExists('PAGO');
 
         Schema::dropIfExists('PERFIL');
         Schema::dropIfExists('CLIENTE');
