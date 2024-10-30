@@ -84,8 +84,8 @@ return new class extends Migration
         Schema::dropIfExists('EJERCICIOS');
         Schema::dropIfExists('RUTINA');
 
-        Schema::dropIfExists('PAGO');
         Schema::dropIfExists('COMPROBANTE');
+        Schema::dropIfExists('PAGO');
         Schema::dropIfExists('SUSCRIPCION');
         Schema::dropIfExists('PROMOCIONES');
 
