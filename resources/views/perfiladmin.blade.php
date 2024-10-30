@@ -100,7 +100,7 @@
                         <input type="radio" name="Sexo" value="F" required>Femenino
                     </label>
                     
-                    <input type="hidden" name="AdminID" value="{{$AdminId}}">
+                    <input type="hidden" name="AdminID" value="{{$ID}}">
                     
                     <button type="submit">REGISTRAR</button>
                 </form> `;
@@ -135,7 +135,7 @@
                         <input type="radio" name="Sexo" value="F" required>Femenino
                     </label>
                     
-                    <input type="hidden" name="AdminID" value="{{$AdminId}}">
+                    <input type="hidden" name="AdminID" value="{{$ID}}">
                     
                     <button type="submit">EDITAR</button>
                 </form> `;
