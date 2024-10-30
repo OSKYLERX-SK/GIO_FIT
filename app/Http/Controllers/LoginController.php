@@ -51,7 +51,7 @@ class LoginController extends Controller
         }
 
         if ($perfil) {
-            if ($contrasena == $perfil->Contrasena && $bool) {
+            if ($contrasena == $perfil->Contrasena && $bool && $perfil->Estado=='A') {
                 $rolcontroller = new RolController();
                 return $rolcontroller->index($rol, $id);
             }

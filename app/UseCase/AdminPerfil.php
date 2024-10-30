@@ -42,4 +42,16 @@ class AdminPerfil {
         $perfil->save();
     }
 
+    public function ActualizarTipo($id, $tipo){
+        $perfil = Perfil::find($id);
+        $perfil->Tipo = $tipo;
+        $perfil->save();
+    }
+
+    public function ActualizarEstado($id, $estado){
+        $perfil = Perfil::find($id);
+        $perfil->Estado = $estado;
+        $perfil->save();
+    }
+
 }
