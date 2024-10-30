@@ -8,7 +8,7 @@ class AdminPerfil {
 
     public function __construct()
     {
-        echo "Instancia de AdminPerfil creada";
+        echo "Instancia de AdminPerfil creada \n";
     }
 
     public function CrearPerfil($tipo, $estado, $contrasena, $usuarioid, $adminid){
@@ -35,4 +35,23 @@ class AdminPerfil {
         $perfil->AdminID = $adminid;
         $perfil->save();
     }
+
+    public function ActualizarContrasena($id, $contrasena){
+        $perfil = Perfil::find($id);
+        $perfil->Contrasena = $contrasena;
+        $perfil->save();
+    }
+
+    public function ActualizarTipo($id, $tipo){
+        $perfil = Perfil::find($id);
+        $perfil->Tipo = $tipo;
+        $perfil->save();
+    }
+
+    public function ActualizarEstado($id, $estado){
+        $perfil = Perfil::find($id);
+        $perfil->Estado = $estado;
+        $perfil->save();
+    }
+
 }

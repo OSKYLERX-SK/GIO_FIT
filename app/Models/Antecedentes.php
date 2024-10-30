@@ -5,16 +5,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Antecedentes_Clinicos extends Model
+class Antecedentes extends Model
 {
     use HasFactory;
     
-    protected $table = 'ANTECEDENTES_CLINICOS';
+    protected $table = 'ANTECEDENTES';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'ID',
         'Fecha',
         'Historial_medico',
         'Observaciones',

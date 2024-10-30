@@ -23,51 +23,40 @@ return new class extends Migration
             $table->string('Descripcion', 100);
         });
 
-        Schema::create('MEMBRESIA', function (Blueprint $table){
+        Schema::create('SUSCRIPCION', function (Blueprint $table){
             $table->bigInteger('ID', true)->primary();
-            $table->string('Nombre', 40);
-            $table->string('Descripcion', 100);
-        });
-
-        Schema::create('PLAN', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
-            $table->string('Nombre', 20);
-            $table->integer('DuracionDias');
-        });
-
-        Schema::create('MEMBRESIA_PLAN', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
-            $table->bigInteger('MemID');
-            $table->bigInteger('PlanID');
-            $table->bigInteger('PromID');
+            $table->string('Membresia', 20);
+            $table->string('Plan', 10);
+            $table->string('Descripcion', 40);
             $table->decimal('Precio');
-            $table->foreign('MemID')->references('ID')->on('MEMBRESIA')->onUpdate('cascade');
-            $table->foreign('PlanID')->references('ID')->on('PLAN')->onUpdate('cascade');
-            $table->foreign('PromID')->references('ID')->on('PROMOCIONES')->onUpdate('cascade');
         });
 
         Schema::create('PAGO', function (Blueprint $table){
             $table->bigInteger('ID', true)->primary();
             $table->string('Metodo_de_pago',1);
-            $table->string('Nombre',40);
             $table->date('Fecha');
             $table->decimal('Monto_total');
+
             $table->integer('ClienteID');
             $table->integer('AdministradorID');
+            
             $table->foreign('ClienteID')->references('ID')->on('CLIENTE')->onUpdate('cascade');
             $table->foreign('AdministradorID')->references('ID')->on('ADMINISTRATIVO')->onUpdate('cascade');
         });
 
-        Schema::create('COMPROBANTE_MEM', function (Blueprint $table){
+        Schema::create('COMPROBANTE', function (Blueprint $table){
             $table->bigInteger('ID', true)->primary();
             $table->decimal('Monto');
-            $table->integer('Cantidad');
-            $table->date('Fecha_ini');
-            $table->date('Fecha_fin');
-            $table->bigInteger('Mem_planID');
+            $table->date('Fecha_ini_mem');
+            $table->date('Fecha_fin_mem');
+
+            $table->bigInteger('SuscripcionID');
             $table->bigInteger('PagoID');
+            $table->bigInteger('PromocionesID');
             $table->integer('ClienteID');
-            $table->foreign('Mem_planID')->references('ID')->on('MEMBRESIA_PLAN')->onUpdate('cascade');
+
+            $table->foreign('PromocionesID')->references('ID')->on('PROMOCIONES')->onUpdate('cascade');
+            $table->foreign('SuscripcionID')->references('ID')->on('SUSCRIPCION')->onUpdate('cascade');
             $table->foreign('PagoID')->references('ID')->on('PAGO')->onUpdate('cascade');
             $table->foreign('ClienteID')->references('ID')->on('CLIENTE')->onUpdate('cascade');
         });

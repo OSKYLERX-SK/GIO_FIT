@@ -13,7 +13,6 @@ class Reserva extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'ID', 
         'Fecha',
         'Estado',
         'ClienteID',

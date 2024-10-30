@@ -13,7 +13,6 @@ class Rutina extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'ID',
         'Nombre', 
         'Descripcion',
         

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Usuario;
 use App\UseCase\AdminUsuario;
 use App\UseCase\AdminPerfil;
 use App\UseCase\AdminTipo;
@@ -25,6 +26,15 @@ class RegisterController extends Controller
         $adminid = $datosusuario['AdminID'];
 
         $id = $datosusuario['ID'];
+
+        //--------------validacion----------------------
+        $existeusuario = Usuario::findOrFail($id);
+        if ($existeusuario){
+            $info = "Error - Usuario con ese ID ya existe";
+            return RegisterController::registerget($adminid, $info);
+        }
+        //----------------------------------------------
+
         $nombre = $datosusuario['Nombre'];
         $telefono = $datosusuario['Telefono'];
         $sexo = $datosusuario['Sexo'];
@@ -75,15 +85,15 @@ class RegisterController extends Controller
             $tiporol->CrearAdmin($id, 'administrador', 'none');
         }
         if ($rolc){
-            $perfil->CrearPerfil('A', 'C', $contrasena, $id, $adminid);
-            $tiporol->CrearCliente($id);
+            $perfil->CrearPerfil('C', 'A', $contrasena, $id, $adminid);
+            $tiporol->CrearCliente($id, 'none');
         }
         if ($roli){
-            $perfil->CrearPerfil('A', 'I', $contrasena, $id, $adminid);
+            $perfil->CrearPerfil('I', 'A', $contrasena, $id, $adminid);
             $tiporol->CrearInstructor($id, 'none');
         }
         if ($roln){
-            $perfil->CrearPerfil('A', 'N', $contrasena, $id, $adminid);
+            $perfil->CrearPerfil('N', 'A', $contrasena, $id, $adminid);
             $tiporol->CrearNutricionista($id, 'none');
         }
 

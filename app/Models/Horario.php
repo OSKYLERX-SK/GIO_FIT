@@ -13,11 +13,10 @@ class Horario extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'ID',
         'Dia',
         'Hora_Inicial',
         'Hora_Final',
-        'GrupoID',
+        'DisciplinaID',
     ];
 
 }

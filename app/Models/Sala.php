@@ -13,7 +13,6 @@ class Sala extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'ID', 
         'Descripcion',
         'Capacidad',   
 ];

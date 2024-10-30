@@ -13,8 +13,9 @@ class Disciplina extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'ID',
         'Nombre',
+        'Grupo',
+        'Cupo',
         'SalaID',
     ];
 }

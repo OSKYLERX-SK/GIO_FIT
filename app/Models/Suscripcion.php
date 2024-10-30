@@ -5,17 +5,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Grupo extends Model
+class Suscripcion extends Model
 {
     use HasFactory;
 
-    protected $table = 'GRUPO';
+    protected $table = 'SUSCRIPCION';
     public $timestamps = false;
 
-    public $fillable = [
-        'ID',
-        'Nombre',
-        'DisciplinaID',
-        'InstructorID',
+    protected $fillable = [
+        'Membresia',
+        'Plan',
+        'Descripcion',
+        'Precio',
     ];
+
 }

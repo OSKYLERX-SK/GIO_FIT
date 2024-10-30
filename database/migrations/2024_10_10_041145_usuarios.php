@@ -12,11 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         //
-        Schema::create('USUARIO', function(Blueprint $table){
+        Schema::create('USUARIO', function (Blueprint $table) {
             $table->integer('ID')->primary();
-            $table->string('Nombre',40);
-            $table->string('Telefono',8)->nullable();
-            $table->string('Correo',40);
+            $table->string('Nombre', 40);
+            $table->string('Telefono', 8)->nullable();
+            $table->string('Correo', 40);
             $table->boolean('RolC');
             $table->boolean('RolI');
             $table->boolean('RolN');
@@ -25,7 +25,7 @@ return new class extends Migration
             $table->string('Sexo', 1);
         });
 
-        Schema::create('ADMINISTRATIVO', function(Blueprint $table){
+        Schema::create('ADMINISTRATIVO', function (Blueprint $table) {
             $table->integer('ID')->primary();
             $table->string('Cargo', 20);
             $table->string('Turno', 6);
@@ -33,28 +33,29 @@ return new class extends Migration
             // foreign key (id) references usuario(ID);
         });
 
-        Schema::create('CLIENTE', function(Blueprint $table){
+        Schema::create('CLIENTE', function (Blueprint $table) {
             $table->integer('ID')->primary();
+            $table->string('Suscripcion', 10);
             //$table->date('Fecha_de_nacimiento');
             $table->foreign('ID')->references('ID')->on('USUARIO')->onUpdate('cascade');
         });
 
-        Schema::create('INSTRUCTOR', function(Blueprint $table){
+        Schema::create('INSTRUCTOR', function (Blueprint $table) {
             $table->integer('ID')->primary();
             $table->string('Especialidad', 25);
             $table->foreign('ID')->references('ID')->on('USUARIO')->onUpdate('cascade');
         });
 
-        Schema::create('NUTRICIONISTA', function(Blueprint $table){
+        Schema::create('NUTRICIONISTA', function (Blueprint $table) {
             $table->integer('ID')->primary();
             $table->string('Horario_atencion', 50);
             $table->foreign('ID')->references('ID')->on('USUARIO')->onUpdate('cascade');
         });
 
-        Schema::create('PERFIL', function(Blueprint $table){
+        Schema::create('PERFIL', function (Blueprint $table) {
             $table->integer('ID', true)->primary(); //autoincrement
-            $table->string('Estado',1); 
-            $table->string('Tipo',1);
+            $table->string('Estado', 1);
+            $table->string('Tipo', 1);
             $table->string('Contrasena', 15);
             $table->integer('UsuarioID');
             $table->integer('AdminID');
@@ -71,24 +72,21 @@ return new class extends Migration
     {
         //
 
-        Schema::dropIfExists('CLIENTE_SEGUIMIENTO');
+        Schema::dropIfExists('DETALLE_RUTINA');
+        Schema::dropIfExists('SEGUIMIENTO');
+        Schema::dropIfExists('ANTECEDENTES');
         Schema::dropIfExists('RESERVA');
         Schema::dropIfExists('HORARIO');
-        Schema::dropIfExists('GRUPO');
         Schema::dropIfExists('DISCIPLINA');
         Schema::dropIfExists('SALA');
-        Schema::dropIfExists('DETALLE_RUTINA');
         Schema::dropIfExists('EJERCICIOS');
         Schema::dropIfExists('RUTINA');
-        Schema::dropIfExists('ANTECEDENTES_CLINICOS');
 
-        Schema::dropIfExists('COMPROBANTE_MEM');
-        Schema::dropIfExists('PAGO');
-        Schema::dropIfExists('MEMBRESIA_PLAN');
-        Schema::dropIfExists('PLAN');
-        Schema::dropIfExists('MEMBRESIA');
+
+        Schema::dropIfExists('COMPROBANTE');
+        Schema::dropIfExists('SUSCRIPCION');
         Schema::dropIfExists('PROMOCIONES');
-
+        Schema::dropIfExists('PAGO');
 
         Schema::dropIfExists('PERFIL');
         Schema::dropIfExists('CLIENTE');

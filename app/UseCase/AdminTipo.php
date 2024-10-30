@@ -11,12 +11,13 @@ class AdminTipo{
 
     public function __construct()
     {
-        echo "Instancia de AdminTipo creada";
+        echo "Instancia de AdminTipo creada \n";
     }
 
-    public function CrearCliente($id){
+    public function CrearCliente($id, $sus){
         $usuario = new Cliente([
             'ID' => $id,
+            'Suscripcion' => $sus,
             //aun no hay atributos para cliente
         ]);
         $usuario->save();
@@ -27,8 +28,9 @@ class AdminTipo{
         $usuario->delete();
     }
 
-    public function ActualizarCliente($id){
+    public function ActualizarCliente($id, $sus){
         $usuario = Cliente::findOrFail($id);
+        $usuario->Suscripcion = $sus;
         // nada que implementar aun
     }
 

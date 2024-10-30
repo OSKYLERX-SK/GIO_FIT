@@ -8,7 +8,7 @@ class AdminUsuario{
 
     public function __construct()
     {
-        echo "Instancia de AdminUsuario creada";
+        echo "Instancia de AdminUsuario creada \n";
     }
     
     public function CrearUsuario($id, $nombre, $telefono, $correo, $rola,

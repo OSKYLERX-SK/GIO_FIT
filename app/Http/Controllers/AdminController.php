@@ -19,7 +19,8 @@ class AdminController extends Controller
         $correo = '';
         $fecha = '';
         $sexo = '';
-        return view('perfiladmin', compact('ID', 'nombre','telefono', 'correo', 'sexo', 'fecha'));
+        $info = '';
+        return view('perfiladmin', compact('ID', 'nombre','telefono', 'correo', 'sexo', 'fecha','info'));
     }
 
     public function adminpost(Request $request){
@@ -47,7 +48,8 @@ class AdminController extends Controller
         $fecha = $bd->Fecha_nacimiento;
         $sexo = $bd->Sexo;
         $ID = $id;
-        return view('perfiladmin', compact('ID','nombre', 'telefono', 'correo', 'sexo', 'fecha'));
+        $info = '';
+        return view('perfiladmin', compact('ID','nombre', 'telefono', 'correo', 'sexo', 'fecha','info'));
     }
 
 }
