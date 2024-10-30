@@ -7,7 +7,7 @@ class PagoController extends Controller{
     }
 
     public function pagopost($metodopago){
-
+        
         return PagoController::pagoget();
     }
 }
