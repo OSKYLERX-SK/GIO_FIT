@@ -16,7 +16,7 @@ class Reserva extends Model
         'Fecha',
         'Estado',
         'ClienteID',
-        'GrupoID',
+        'DisciplinaID',
         'ComprobanteMemID',
 ];
 

@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         $admin= new AdminTipo();
         $admin->CrearAdmin(1234,'na','na');
         $admin->CrearNutricionista(1234,'na');
-        $admin->CrearCliente(1234,'premium');
+        $admin->CrearCliente(1234,'premium',getdate(),'2150-12-12');
         $admin->CrearInstructor(1234,'na');
 
         $perfil = new AdminPerfil();

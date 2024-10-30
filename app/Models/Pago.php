@@ -18,6 +18,8 @@ class Pago extends Model
         'Monto_total',
         'ClienteID',
         'AdministradorID',
+        'PromocionesID',
+        'SuscripcionID',
     ];
 
 }
