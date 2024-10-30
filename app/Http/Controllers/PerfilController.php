@@ -6,8 +6,8 @@ class PerfilController extends Controller{
         return view('perfil');
     }
 
-    public function perfilpost(){
-        switch ($peticion, $id, $tipo){
+    public function perfilpost($peticion, $id, $tipo){
+        switch ($peticion){
             case 'R': //Registrar Perfil
                 break;
 
