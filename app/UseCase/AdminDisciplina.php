@@ -19,12 +19,12 @@ class AdminDisciplina{
     }
 
     public function EliminarDisciplina($id){
-        $disci = Disciplina::find($id);
+        $disci = Disciplina::findOrFail($id);
         $disci->delete();
     }
 
     public function ActualizarDisciplina($id, $nombre, $grupo, $cupo, $salaid){
-        $disci = Disciplina::find($id);
+        $disci = Disciplina::findOrFail($id);
         $disci->Nombre = $nombre;
         $disci->Grupo = $grupo;
         $disci->Cupo = $cupo;

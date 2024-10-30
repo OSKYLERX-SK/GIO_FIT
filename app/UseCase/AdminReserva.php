@@ -22,12 +22,12 @@ class AdminReserva{
     }
 
     public function EliminarReserva($id){
-        $reser = Reserva::find($id);
+        $reser = Reserva::findOrFail($id);
         $reser->delete();
     }
 
     public function ActualizarReserva($id, $fecha, $estado, $clientid, $disciid, $comproid){
-        $reser = Reserva::find($id);
+        $reser = Reserva::findOrFail($id);
         $reser->Fecha = $fecha;
         $reser->Estado = $estado;
         $reser->ClienteID = $clientid;

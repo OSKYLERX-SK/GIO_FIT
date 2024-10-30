@@ -55,7 +55,7 @@ return new class extends Migration
         });
 
         Schema::create('PERFIL', function (Blueprint $table) {
-            $table->integer('ID', true)->primary(); //autoincrement
+            $table->integer('ID', true)->primary()->startingValue(10001); //autoincrement
             $table->string('Estado', 1);
             $table->string('Tipo', 1);
             $table->string('Contrasena', 15);

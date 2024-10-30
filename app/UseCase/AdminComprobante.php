@@ -26,12 +26,12 @@ class AdminComprobante{
     }
 
     public function EliminarComprobante($id){
-        $comp = Comprobante::find($id);
+        $comp = Comprobante::findOrFail($id);
         $comp->delete();
     }
 
     public function ActualizarComprobante($id,$monto,$fecha_ini,$fecha_fin, $memid, $pagoid, $clienteid, $promoid){
-        $comp = Comprobante::find($id);
+        $comp = Comprobante::findOrFail($id);
         $comp->Monto = $monto;
         $comp->Fecha_ini = $fecha_ini;
         $comp->Fecha_fin = $fecha_fin;

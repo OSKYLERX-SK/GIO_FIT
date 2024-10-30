@@ -21,12 +21,12 @@ class AdminSuscripcion{
     }
 
     public function EliminarSuscripcion($id){
-        $sus = Suscripcion::find($id);
+        $sus = Suscripcion::findOrFail($id);
         $sus->delete();
     }
 
     public function ActualizarSuscripcion($id, $mem, $plan, $descripcion, $precio){
-        $sus = Suscripcion::find($id);
+        $sus = Suscripcion::findOrFail($id);
         $sus->Membresia = $mem;
         $sus->Plan = $plan;
         $sus->Descripcion = $descripcion;

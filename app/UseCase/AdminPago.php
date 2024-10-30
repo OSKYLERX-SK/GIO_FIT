@@ -24,12 +24,12 @@ class AdminPago{
     }
 
     public function EliminarPago($id){
-        $pago = Pago::find($id);
+        $pago = Pago::findOrFail($id);
         $pago->delete();
     }
 
     public function ActualizarPago($id, $metodopago, $fecha, $monto, $clienteid, $adminid, $promoid, $suscripid){
-        $pago = Pago::find($id);
+        $pago = Pago::findOrFail($id);
         $pago->Metodo_de_pago = $metodopago;
         $pago->Fecha = $fecha;
         $pago->Monto_total = $monto;

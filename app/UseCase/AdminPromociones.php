@@ -24,12 +24,12 @@ class AdminPromociones{
     }
 
     public function EliminarPromocion($id){
-        $promo = Promociones::find($id);
+        $promo = Promociones::findOrFail($id);
         $promo->delete();
     }
 
     public function ActualizarPromocion($id, $nombre, $tipo, $valor, $estado, $fechaini, $fechafin, $descrip){
-        $promo = Promociones::find($id);
+        $promo = Promociones::findOrFail($id);
         $promo->Nombre = $nombre;
         $promo->Tipo = $tipo;
         $promo->Valor = $valor;

@@ -21,12 +21,12 @@ class AdminHorario{
     }
 
     public function EliminarHorario($id){
-        $hora = Horario::find($id);
+        $hora = Horario::findOrFail($id);
         $hora->delete();
     }
 
     public function ActualizarHorario($id, $dia, $horaini, $horafin, $disciid){
-        $hora = Horario::find($id);
+        $hora = Horario::findOrFail($id);
         $hora->Dia = $dia;
         $hora->Hora_Inicial = $horaini;
         $hora->Hora_Final = $horafin;

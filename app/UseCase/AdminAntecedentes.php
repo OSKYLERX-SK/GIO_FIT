@@ -20,12 +20,12 @@ class AdminAntecedentes{
     }
 
     public function EliminarAntecedente($id){
-        $ante = Antecedentes::find($id);
+        $ante = Antecedentes::findOrFail($id);
         $ante->delete();
     }
 
     public function ActualizarAntecedente($id, $fecha, $historial, $observaciones, $recomendaciones, $clienteid, $nutricionistaid){
-        $ante = Antecedentes::find($id);
+        $ante = Antecedentes::findOrFail($id);
         $ante->Fecha = $fecha;
         $ante->Historial = $historial;
         $ante->Observaciones = $observaciones;
