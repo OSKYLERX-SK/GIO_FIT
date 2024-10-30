@@ -14,12 +14,13 @@ class AdminTipo{
         echo "Instancia de AdminTipo creada \n";
     }
 
-    public function CrearCliente($id, $sus, $fechaini, $fechafin){
+    public function CrearCliente($id, $sus, $fecha_ini_mem, $fecha_fin_mem){
         $usuario = new Cliente([
             'ID' => $id,
             'Suscripcion' => $sus,
-            'Fecha_ini_mem' => $fechaini,
-            'Fecha_fin_mem' => $fechafin,
+            'Fecha_ini_mem' => $fecha_ini_mem,
+            'Fecha_fin_mem' => $fecha_fin_mem,
+            //aun no hay atributos para cliente
         ]);
         $usuario->save();
     }
@@ -29,11 +30,12 @@ class AdminTipo{
         $usuario->delete();
     }
 
-    public function ActualizarCliente($id, $sus, $fechaini, $fechafin){
+    public function ActualizarCliente($id, $sus, $fecha_ini_mem, $fecha_fin_mem){
         $usuario = Cliente::findOrFail($id);
         $usuario->Suscripcion = $sus;
-        $usuario->Fecha_ini_mem = $fechaini;
-        $usuario->Fecha_fin_mem = $fechafin;
+        $usuario->Fecha_ini_mem = $fecha_ini_mem;
+        $usuario->Fecha_fin_mem = $fecha_fin_mem;
+        // nada que implementar aun
     }
 
     public function CrearAdmin($id, $cargo, $turno){

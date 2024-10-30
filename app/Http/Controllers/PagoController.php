@@ -6,7 +6,8 @@ class PagoController extends Controller{
         return view('pago');
     }
 
-    public function pagopost(){
-        
+    public function pagopost($metodopago){
+
+        return PagoController::pagoget();
     }
 }

@@ -4,6 +4,8 @@ namespace App\UseCase;
 
 use App\Models\Comprobante;
 
+use function Illuminate\Log\log;
+
 class AdminComprobante{
 
     function __construct(){

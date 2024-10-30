@@ -18,6 +18,6 @@ class Reserva extends Model
         'ClienteID',
         'DisciplinaID',
         'ComprobanteMemID',
-];
+    ];
 
 }
