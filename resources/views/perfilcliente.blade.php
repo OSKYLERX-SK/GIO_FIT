@@ -67,7 +67,6 @@
             default:
                 break;
         }
-        //container.innerHTML = cuerpodiv;
     }
 
     function info() {
@@ -82,8 +81,8 @@
 
     function pago() {
         const data = {
-            Peticion="P",
-            ID={{$ID}}
+            Peticion:"P",
+            ID:{$ID},
         };
         fetch('perfilcliente', {
                 method: 'POST', // o 'GET', 'PUT', etc.
