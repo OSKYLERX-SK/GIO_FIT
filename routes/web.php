@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{HomeController, LoginController, AdminController, BeforeLoginController, RegisterController};
+use App\Http\Controllers\{HomeController, LoginController, AdminController, BeforeLoginController, ClienteController, RegisterController};
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
@@ -17,7 +17,8 @@ Route::post('/perfiladmin', [AdminController::class, 'adminpost']);
 Route::get('/perfiladmin/editar', [AdminController::class, 'editar']);
 Route::get('/perfiladmin/eliminar', [AdminController::class, 'eliminar']);
 
-
+Route::get('/perfilcliente',[ClienteController::class,'clienteget']);
+Route::post('/perfilcliente',[ClienteController::class,'clientepost']);
 
 Route::get('/register', [RegisterController::class, 'registerget']);
 Route::post('/register', [RegisterController::class, 'registerpost']);
