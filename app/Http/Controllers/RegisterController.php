@@ -86,7 +86,7 @@ class RegisterController extends Controller
         }
         if ($rolc){
             $perfil->CrearPerfil('C', 'A', $contrasena, $id, $adminid);
-            $tiporol->CrearCliente($id, 'none');
+            $tiporol->CrearCliente($id, 'none','2002-02-02','2002-02-02');
         }
         if ($roli){
             $perfil->CrearPerfil('I', 'A', $contrasena, $id, $adminid);

@@ -1,11 +1,31 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NOVA FIT</title>
     <link rel="stylesheet" href="{{asset('css/styleindex.css')}}">
 </head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <h1>NOVA FIT</h1>
+        </div>
+        <div class="menu">
+            <button class="btn" onclick="irAbeforeLogin()">INICIAR SESIÓN</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="banner">
+            <img src="{{asset('images/banner.jpg.png')}}" alt="Banner NOVA FIT">
+
+    </div>
+    </section>
+
+</body>
 
 <script>
     function irAbeforeLogin() {
@@ -17,28 +37,4 @@
     }
 </script>
 
-<body>
-    <header class="navbar">
-        <div class="logo">
-            <h1>NOVA FIT</h1>
-        </div>
-        <div class="menu">
-            <button class="btn" onclick="irAbeforeLogin()">INICIAR SESIÓN</button> 
-            
-                
-            
-        </div>
-    </header>
-
-    <div class="container">
-        <section class="banner">
-            <img src="{{asset('images/banner.jpg.png')}}" alt="Banner NOVA FIT">
-                
-            </div>
-        </section>
-
-</body>
-</html> 
-
-
-
+</html>

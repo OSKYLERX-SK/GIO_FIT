@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{HomeController, LoginController, AdminController, BeforeLoginController, RegisterController};
+use App\Http\Controllers\{HomeController, LoginController, AdminController, BeforeLoginController, PagoController, RegisterController};
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
@@ -14,8 +14,18 @@ Route::post('/beforeLogin', [BeforeLoginController::class, 'beforepost']); //est
 
 Route::get('/perfiladmin', [AdminController::class, 'adminget'])->name('perfiladminget');
 Route::post('/perfiladmin', [AdminController::class, 'adminpost']);
-Route::get('/perfiladmin/editar', [AdminController::class, 'editar']);
-Route::get('/perfiladmin/eliminar', [AdminController::class, 'eliminar']);
+
+Route::get('/perfiladmin/usuario',[AdminController::class, 'adminusuarioget']);
+Route::post('/perfiladmin/usuario',[AdminController::class, 'adminusuariopost']);
+
+Route::get('/perfiladmin/pago',[PagoController::class, 'pagoget']);
+Route::post('/perfiladmin/pago',[PagoController::class, 'pagopost']);
+
+Route::get('/perfiladmin/perfil',[AdminController::class, 'admin']);
+
+Route::get('/perfiladmin/promociones',[AdminController::class, 'adminusuario']);
+
+Route::get('/perfiladmin/suscripciones', [AdminController::class, 'editar']);
 
 
 

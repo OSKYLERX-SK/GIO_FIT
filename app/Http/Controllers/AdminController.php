@@ -23,6 +23,18 @@ class AdminController extends Controller
         return view('perfiladmin', compact('ID', 'nombre','telefono', 'correo', 'sexo', 'fecha','info'));
     }
 
+    public function mostrardatos($id){
+        $bd = Usuario::find($id);
+        $nombre = $bd->Nombre;
+        $telefono = $bd->Telefono;
+        $correo = $bd->Correo;
+        $fecha = $bd->Fecha_nacimiento;
+        $sexo = $bd->Sexo;
+        $ID = $id;
+        $info = '';
+        return view('perfiladmin', compact('ID','nombre', 'telefono', 'correo', 'sexo', 'fecha','info'));
+    }
+
     public function adminpost(Request $request){
         $datos = $request->all();
         $direccion = $datos['direccion'];
@@ -40,16 +52,13 @@ class AdminController extends Controller
         }
     }
 
-    public function mostrardatos($id){
-        $bd = Usuario::find($id);
-        $nombre = $bd->Nombre;
-        $telefono = $bd->Telefono;
-        $correo = $bd->Correo;
-        $fecha = $bd->Fecha_nacimiento;
-        $sexo = $bd->Sexo;
-        $ID = $id;
-        $info = '';
-        return view('perfiladmin', compact('ID','nombre', 'telefono', 'correo', 'sexo', 'fecha','info'));
+    //-----------------------------------------------------------------
+
+    public function adminusuarioget($id){
+        return view('perfiladminusuario', compact($id));
     }
+
+    public
+    
 
 }

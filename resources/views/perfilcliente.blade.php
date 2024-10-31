@@ -63,6 +63,7 @@
             default:
                 break;
         }
+        container.innerHTML = cuerpodiv;
     }
 
     function antecedente(){
