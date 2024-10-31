@@ -39,7 +39,11 @@ return new class extends Migration
 
             $table->integer('ClienteID');
             $table->integer('AdministradorID');
-            
+            $table->bigInteger('SuscripcionID');
+            $table->bigInteger('PromocionesID');
+
+            $table->foreign('PromocionesID')->references('ID')->on('PROMOCIONES')->onUpdate('cascade');
+            $table->foreign('SuscripcionID')->references('ID')->on('SUSCRIPCION')->onUpdate('cascade');
             $table->foreign('ClienteID')->references('ID')->on('CLIENTE')->onUpdate('cascade');
             $table->foreign('AdministradorID')->references('ID')->on('ADMINISTRATIVO')->onUpdate('cascade');
         });
@@ -50,13 +54,9 @@ return new class extends Migration
             $table->date('Fecha_ini_mem');
             $table->date('Fecha_fin_mem');
 
-            $table->bigInteger('SuscripcionID');
             $table->bigInteger('PagoID');
-            $table->bigInteger('PromocionesID');
             $table->integer('ClienteID');
 
-            $table->foreign('PromocionesID')->references('ID')->on('PROMOCIONES')->onUpdate('cascade');
-            $table->foreign('SuscripcionID')->references('ID')->on('SUSCRIPCION')->onUpdate('cascade');
             $table->foreign('PagoID')->references('ID')->on('PAGO')->onUpdate('cascade');
             $table->foreign('ClienteID')->references('ID')->on('CLIENTE')->onUpdate('cascade');
         });

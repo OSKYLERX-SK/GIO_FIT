@@ -36,6 +36,8 @@ return new class extends Migration
         Schema::create('CLIENTE', function (Blueprint $table) {
             $table->integer('ID')->primary();
             $table->string('Suscripcion', 10);
+            $table->date('Fecha_ini_mem');
+            $table->date('Fecha_fin_mem');
             //$table->date('Fecha_de_nacimiento');
             $table->foreign('ID')->references('ID')->on('USUARIO')->onUpdate('cascade');
         });
@@ -53,7 +55,7 @@ return new class extends Migration
         });
 
         Schema::create('PERFIL', function (Blueprint $table) {
-            $table->integer('ID', true)->primary(); //autoincrement
+            $table->integer('ID', true)->primary()->startingValue(10001); //autoincrement
             $table->string('Estado', 1);
             $table->string('Tipo', 1);
             $table->string('Contrasena', 15);
@@ -82,11 +84,10 @@ return new class extends Migration
         Schema::dropIfExists('EJERCICIOS');
         Schema::dropIfExists('RUTINA');
 
-
         Schema::dropIfExists('COMPROBANTE');
+        Schema::dropIfExists('PAGO');
         Schema::dropIfExists('SUSCRIPCION');
         Schema::dropIfExists('PROMOCIONES');
-        Schema::dropIfExists('PAGO');
 
         Schema::dropIfExists('PERFIL');
         Schema::dropIfExists('CLIENTE');

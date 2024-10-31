@@ -13,8 +13,8 @@ class AdminComprobante{
     public function CrearComprobante($monto,$fecha_ini,$fecha_fin, $memid, $pagoid, $clienteid, $promoid){
         $comp = new Comprobante([
             'Monto' => $monto,
-            'Fecha_ini' => $fecha_ini,
-            'Fecha_fin' => $fecha_fin,
+            'Fecha_ini_mem' => $fecha_ini,
+            'Fecha_fin_mem' => $fecha_fin,
             'SuscripcionID' => $memid,
             'PagoID' => $pagoid,
             'ClienteID' => $clienteid,
@@ -24,15 +24,15 @@ class AdminComprobante{
     }
 
     public function EliminarComprobante($id){
-        $comp = Comprobante::find($id);
+        $comp = Comprobante::findOrFail($id);
         $comp->delete();
     }
 
     public function ActualizarComprobante($id,$monto,$fecha_ini,$fecha_fin, $memid, $pagoid, $clienteid, $promoid){
-        $comp = Comprobante::find($id);
+        $comp = Comprobante::findOrFail($id);
         $comp->Monto = $monto;
-        $comp->Fecha_ini = $fecha_ini;
-        $comp->Fecha_fin = $fecha_fin;
+        $comp->Fecha_ini_mem = $fecha_ini;
+        $comp->Fecha_fin_mem = $fecha_fin;
         $comp->SuscripcionID = $memid;
         $comp->PagoID = $pagoid;
         $comp->ClienteID = $clienteid;
@@ -40,5 +40,4 @@ class AdminComprobante{
 
         $comp->save();
     }
-
 }

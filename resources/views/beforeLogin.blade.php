@@ -22,9 +22,9 @@
         </h1>
     </div>
 
-
-    <form action="/beforeLogin" method="POST">
-        <div class="container">
+    <!--  -->
+    <div class="container">
+        <form action="/beforeLogin" method="POST">
             @csrf <!-- Si usas Laravel, no olvides incluir el token CSRF -->
             <button type="submit" name="Rol" value="C" class="card">
                 <img src="{{ asset('images/cliente.png') }}">
@@ -42,8 +42,9 @@
                 <img src="{{ asset('images/nutricionista.png') }}" alt="Imagen">
                 <h2>NUTRICIONISTA</h2>
             </button>
-        </div>
-    </form>
+        </form>
+    </div>
+    <!--  -->
 
 </body>
 

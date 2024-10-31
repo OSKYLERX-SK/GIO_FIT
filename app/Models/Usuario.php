@@ -42,6 +42,8 @@ class Cliente extends Model
     protected $fillable = [
         'ID',
         'Suscripcion',
+        'Fecha_ini_mem',
+        'Fecha_fin_mem',
     ];
 
 }
