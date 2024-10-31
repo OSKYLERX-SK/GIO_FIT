@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 class ClienteController extends Controller{
     public function clientepago($id){
         $pagos = Pago::where('ClienteID', $id)->get();
+        echo "esto no esta funcionando";
         return response()->json($pagos);
     }
 
@@ -24,6 +25,7 @@ class ClienteController extends Controller{
         $fecha = '';
         $sexo = '';
         $info = '';
+        echo 'acabo de entrar a cliente';
         return view('perfilcliente', compact('ID', 'nombre','telefono', 'correo', 'sexo', 'fecha','info'));
     }
 
@@ -48,5 +50,6 @@ class ClienteController extends Controller{
                     $this->clientepago($id);
                      break;
         }
+        echo 'esto pasa cuando no hay una peticion';
     }
 }
