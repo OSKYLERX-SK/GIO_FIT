@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil Cliente</title>
     <link rel="stylesheet" href="{{ asset('css/styleperfilcliente.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
 <body onload="info()">
@@ -80,6 +81,8 @@
     }
 
     function pago() {
+        const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
         const data = {
             Peticion:"P",
             ID:{$ID},
@@ -87,7 +90,8 @@
         fetch('perfilcliente', {
                 method: 'POST', // o 'GET', 'PUT', etc.
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    'X-CSRF-Token': token
                 },
                 body: JSON.stringify(data) // Convertir objeto a JSON
             })
