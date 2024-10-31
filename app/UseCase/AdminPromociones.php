@@ -4,31 +4,36 @@ namespace App\UseCase;
 
 use App\Models\Promociones;
 
-class AdminPromociones{
+class AdminPromociones
+{
 
-    function __construct(){
+    function __construct()
+    {
         echo "Instancia AdminPromociones creada \n";
     }
 
-    public function CrearPromocion($nombre, $tipo, $valor, $estado, $fechaini, $fechafin, $descrip){
+    public function CrearPromocion($nombre, $tipo, $valor, $estado, $fechaini, $fechafin, $descrip)
+    {
         $promo = new Promociones([
-            'Nombre' => $nombre, 
-        'Tipo' => $tipo,
-        'Valor' => $valor,
-        'Estado' => $estado,
-        'Fecha_ini' => $fechaini,
-        'Fecha_fin' => $fechafin,
-        'Descripcion' => $descrip,
+            'Nombre' => $nombre,
+            'Tipo' => $tipo,
+            'Valor' => $valor,
+            'Estado' => $estado,
+            'Fecha_ini' => $fechaini,
+            'Fecha_fin' => $fechafin,
+            'Descripcion' => $descrip,
         ]);
         $promo->save();
     }
 
-    public function EliminarPromocion($id){
+    public function EliminarPromocion($id)
+    {
         $promo = Promociones::findOrFail($id);
         $promo->delete();
     }
 
-    public function ActualizarPromocion($id, $nombre, $tipo, $valor, $estado, $fechaini, $fechafin, $descrip){
+    public function ActualizarPromocion($id, $nombre, $tipo, $valor, $estado, $fechaini, $fechafin, $descrip)
+    {
         $promo = Promociones::findOrFail($id);
         $promo->Nombre = $nombre;
         $promo->Tipo = $tipo;

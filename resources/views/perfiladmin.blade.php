@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{asset('css/styleperfiladmin.css')}}">
     <title>PerfilAdministrativo</title>
-    <meta name="csrf-token" content="{{ csrf_token() }}"> 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
 <body>
@@ -31,7 +31,7 @@
 
     <div class="vistas">
         <div id="vistascontainer">
-            aqui se muestran los formularios 
+            aqui se muestran los formularios
         </div>
     </div>
 
@@ -39,7 +39,6 @@
 </body>
 
 <script>
-
     function showform(number) {
         const formcontainer = document.getElementById('vistascontainer');
         formbody = '';
@@ -91,13 +90,18 @@
                     
                     <label for="dob">Fecha de Nacimiento:</label>
                     <input type="date" id="Fecha_nacimiento" name="dob" required>
+
+                    <label><input type="checkbox" name="Roles[]" value="C"> Cliente </label>
+                    <label><input type="checkbox" name="Roles[]" value="A"> Administrativo </label>
+                    <label><input type="checkbox" name="Roles[]" value="I"> Instructor </label>
+                    <label><input type="checkbox" name="Roles[]" value="N"> Nutricionista </label>
                     
                     <label>Sexo:</label>
                     <label>
-                        <input type="radio" name="Sexo" value="M" required>Masculino
+                        <input type="radio" name="Sexo" value="M">Masculino
                     </label>
                     <label>
-                        <input type="radio" name="Sexo" value="F" required>Femenino
+                        <input type="radio" name="Sexo" value="F">Femenino
                     </label>
                     
                     <input type="hidden" name="AdminID" value="{{$ID}}">
@@ -129,10 +133,10 @@
                     
                     <label>Sexo:</label>
                     <label>
-                        <input type="radio" name="Sexo" value="M" required>Masculino
+                        <input type="radio" name="Sexo" value="M">Masculino
                     </label>
                     <label>
-                        <input type="radio" name="Sexo" value="F" required>Femenino
+                        <input type="radio" name="Sexo" value="F">Femenino
                     </label>
                     
                     <input type="hidden" name="AdminID" value="{{$ID}}">
@@ -140,7 +144,6 @@
                     <button type="submit">EDITAR</button>
                 </form> `;
     }
-
 </script>
 
 

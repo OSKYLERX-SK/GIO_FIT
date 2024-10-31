@@ -43,7 +43,7 @@ body {
 }
 
 /* Tarjetas de los roles */
-.container {
+.container form{
     display: flex;
     justify-content: space-around;
     flex-wrap: wrap;
