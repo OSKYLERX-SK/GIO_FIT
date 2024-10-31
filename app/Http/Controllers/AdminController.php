@@ -57,8 +57,6 @@ class AdminController extends Controller
     public function adminusuarioget($id){
         return view('perfiladminusuario', compact($id));
     }
-
-    public
     
 
 }
