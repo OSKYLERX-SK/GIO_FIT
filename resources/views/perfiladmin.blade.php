@@ -11,7 +11,6 @@
 
 <body>
     <div class="dashboard">
-
         <h1>Perfil Administrativo</h1>
         <div class="base">
             <button>Cerrar Sesion</button>
@@ -19,11 +18,15 @@
         </div>
 
         <div class="botones">
-            <button onclick="Usuario()">USUARIO</button>
-            <button onclick="Perfil()">PERFIL</button>
-            <button onclick="Pago()">PAGO</button>
-            <button onclick="Suscripcion()">SUSCRIPCION</button>
-            <button onclick="Promociones()">PROMOCIONES</button>
+            <form action="/perfiladmin" method='post'>
+                @csrf
+                <button type="submit" name="Peticion" value="Usuario">USUARIO</button>
+                <button type="submit" name="Peticion" value="Perfil">PERFIL</button>
+                <button type="submit" name="Peticion" value="Pago">PAGO</button>
+                <button type="submit" name="Peticion" value="Suscripcion">SUSCRIPCION</button>
+                <button type="submit" name="Peticion" value="Promociones">PROMOCIONES</button>
+                <input type="hidden" name="ID" value={{$ID}}>
+            </form>
         </div>
     </div>
 
@@ -40,26 +43,4 @@
     </div>
 
 </body>
-
-<script>
-function Usuario(){
-    window.location.href = "perfiladmin/usuario";
-}
-
-function Perfil(){
-    window.location.href = "perfiladmin/perfil";
-}
-
-function Pago(){
-    window.location.href = "perfiladmin/pago";
-}
-
-function Suscripcion(){
-    window.location.href = "perfiladmin/suscripcion";
-}
-
-function Promociones(){
-    window.location.href = "perfiladmin/promociones";
-}
-
-</script>
+</html>

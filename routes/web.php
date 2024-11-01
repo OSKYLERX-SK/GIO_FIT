@@ -1,10 +1,9 @@
 <?php
 
-use App\Http\Controllers\{HomeController, LoginController, AdminController, BeforeLoginController, ClienteController, PagoController, RegisterController};
+use App\Http\Controllers\{HomeController, LoginController, AdminController, BeforeLoginController, ClienteController, PagoController, PerfilController, PromocionesController, SuscripcionController, UsuarioController};
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
-
 
 Route::get('/login', [LoginController::class, 'loginget']);
 Route::post('/login', [LoginController::class, 'loginpost']);
@@ -12,16 +11,27 @@ Route::post('/login', [LoginController::class, 'loginpost']);
 Route::get('/beforeLogin', [BeforeLoginController::class, 'beforeget']);
 Route::post('/beforeLogin', [BeforeLoginController::class, 'beforepost']); //este dice que tipo de rol iniciara sesion
 
-Route::get('/perfiladmin', [AdminController::class, 'adminget'])->name('perfiladminget');
+Route::get('/perfiladmin', [AdminController::class, 'adminget']);
 Route::post('/perfiladmin', [AdminController::class, 'adminpost']);
-Route::get('/perfiladmin/editar', [AdminController::class, 'editar']);
-Route::get('/perfiladmin/eliminar', [AdminController::class, 'eliminar']);
+
+Route::get('/perfiladmin/usuario', [UsuarioController::class, 'usuarioget']);
+Route::post('/perfiladmin/usuario', [UsuarioController::class, 'usuariopost']);
+
+Route::get('/perfiladmin/pago', [PagoController::class, 'pagoget']);
+Route::post('/perfiladmin/pago', [PagoController::class, 'pagopost']);
+
+Route::get('/perfiladmin/perfil', [PerfilController::class, 'perfilget']);
+Route::post('/perfiladmin/perfil', [PerfilController::class, 'perfilpost']);
+
+Route::get('/perfiladmin/suscripciones', [SuscripcionController::class, 'suscripcionget']);
+Route::post('/perfiladmin/suscripciones', [SuscripcionController::class, 'suscripcionpost']);
+
+Route::get('/perfiladmin/promociones', [PromocionesController::class, 'promocionesget']);
+Route::post('/perfiladmin/promociones', [PromocionesController::class, 'promocionespost']);
+
 
 Route::get('/perfilcliente',[ClienteController::class,'clienteget']);
 Route::post('/perfilcliente',[ClienteController::class,'clientepost']);
-
-Route::get('/register', [RegisterController::class, 'registerget']);
-Route::post('/register', [RegisterController::class, 'registerpost']);
 
 
 //Route::get('/login/{rol}', [RolController::class, 'index']);

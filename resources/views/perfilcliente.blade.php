@@ -78,7 +78,8 @@
                 <h2>NOMBRE: {{ $nombre }}</h2><br>
                 <h2>CORREO: {{ $correo }}</h2><br>
                 <h2>TELEFONO: {{ $telefono }}</h2><br>
-                <h2>SEXO: {{ $sexo }}</h2><br> `;
+                <h2>SEXO: {{ $sexo }}</h2><br> 
+                <h2>ID: {{$ID}} </h2> <br>`;
         container.innerHTML = cuerpo;
     }
 
@@ -121,6 +122,7 @@
                                     <th>Suscripcion</th>
                                     <th>Promoción</th>
                                     <th>Monto Total</th>
+                                    <th>Metodo de Pago</th>
                                 </tr>
                             </thead>
                             <tbody>
