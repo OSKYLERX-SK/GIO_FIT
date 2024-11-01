@@ -15,9 +15,15 @@ class Antecedentes extends Model
 
     protected $fillable = [
         'Fecha',
-        'Historial_medico',
-        'Observaciones',
+        'Diagnostico',
         'Recomendaciones',
+        'Objetivo',
+        'Peso',
+        'Altura',
+        'IMC',
+        'GC',
+        'MM',
+        'Fecha_Prox_Consulta',
         'ClienteID',
         'NutricionistaID',
     ];
