@@ -112,16 +112,7 @@
                     <td>${pago.Monto_total}</td>
                 </tr>`;
             });
-            return tbody;
-            // Agregar el contenido generado al tbody de la tabla
-        },
-            error: function(xhr, status, error) {
-                console.error('Error:', error);
-            }
-        });
-
-        const container = document.getElementById("vistascontainer");
-        container.innerHTML = `<h2>Lista de Pagos</h2>
+            return `<h2>Lista de Pagos</h2>
                     <table>
                         <thead>
                             <tr>
@@ -135,6 +126,12 @@
                             ${tbody}
                         </tbody>
                     </table>`;
+            // Agregar el contenido generado al tbody de la tabla
+        },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
 
     }
 
