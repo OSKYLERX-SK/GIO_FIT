@@ -10,7 +10,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
-<body onload="info()">
+<body>
     <div class="dashboard">
 
         <h1>Perfil Cliente</h1>
@@ -52,7 +52,7 @@
                 break;
 
             case 2:
-                pago();
+                cuerpodiv = pago();
                 break;
 
             case 3:
