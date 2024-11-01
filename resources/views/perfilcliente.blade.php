@@ -44,36 +44,34 @@
 
 <script>
     function showform($num) {
-        const container = document.getElementById("vistascontainer");
-        let cuerpodiv = "";
         switch ($num) {
             case 1:
-                cuerpodiv = info();
+                info();
                 break;
 
             case 2:
-                cuerpodiv = pago();
+                pago();
                 break;
 
             case 3:
-                cuerpodiv = suscripcion();
+                suscripcion();
                 break;
 
             case 4:
-                cuerpodiv = seguimiento();
+                seguimiento();
                 break;
 
             case 5:
-                cuerpodiv = antecedente();
+                antecedente();
                 break;
 
             default:
                 break;
         }
-        container.innerHTML = cuerpodiv;
     }
 
     function info() {
+        const container = document.getElementById("vistascontainer");
         let cuerpo = `<h1>INFORMACION</h1>
                 <br>
                 <h2>ID: {{$ID}} </h2>
@@ -81,7 +79,7 @@
                 <h2>CORREO: {{ $correo }}</h2><br>
                 <h2>TELEFONO: {{ $telefono }}</h2><br>
                 <h2>SEXO: {{ $sexo }}</h2><br> `;
-        return cuerpo;
+        container.innerHTML = cuerpo;
     }
 
     function pago() {
@@ -102,40 +100,45 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             },
             success: function(response) {
-            
-            console.log('Respuesta del servidor:', response); 
-            let tbody = ''; // Inicializar tbody
-
-            // Iterar sobre la respuesta y construir las filas de la tabla
-            response.forEach(pago => {
-                tbody += `<tr>
-                    <td>${pago.Fecha}</td>
-                    <td>${pago.SuscripcionID}</td>
-                    <td>${pago.PromocionesID}</td>
-                    <td>${pago.Monto_total}</td>
-                </tr>`;
-            });
-            return `<h2>Lista de Pagos</h2>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Fecha</th>
-                                <th>Suscripcion</th>
-                                <th>Promoción</th>
-                                <th>Monto Total</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${tbody}
-                        </tbody>
-                    </table>`;
-            // Agregar el contenido generado al tbody de la tabla
-        },
+                tbody = ''; // Inicializar tbody
+                dato = JSON.parse(response);
+                console.log('Respuesta del servidor: ', JSON.parse(response));
+                console.log('es un vector', Array.isArray(dato));
+                for (let i = 0; i < dato.length; i++) {
+                    pago = dato[i];
+                    console.log(pago);
+                    tbody += `<tr>
+                                <td>${pago.Fecha}</td>
+                                <td>${pago.SuscripcionID}</td>
+                                <td>${pago.PromocionesID}</td>
+                                <td>${pago.Monto_total}</td>
+                                <td>${pago.Metodo_de_pago}</td>
+                              </tr>`;
+                }
+                console.log(tbody);
+                cuerpo = `<h2>Lista de Pagos</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Suscripcion</th>
+                                    <th>Promoción</th>
+                                    <th>Monto Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${tbody}
+                            </tbody>
+                        </table>`;
+                
+                const container = document.getElementById("vistascontainer");
+                container.innerHTML = cuerpo;
+                // Agregar el contenido generado al tbody de la tabla
+            },
             error: function(xhr, status, error) {
                 console.error('Error:', error);
             }
         });
-
     }
 
     function suscripcion() {
@@ -201,6 +204,7 @@
             }
         });
     }
+
 </script>
 
 </html>

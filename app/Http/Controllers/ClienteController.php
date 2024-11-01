@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Cliente;
@@ -6,44 +7,55 @@ use App\Models\Usuario;
 use App\Models\Pago;
 use Illuminate\Http\Request;
 
-class ClienteController extends Controller{
-    
+class ClienteController extends Controller
+{
 
-    public function clienteget(){
+
+    public function clienteget()
+    {
         $ID = session('ID');
-        if ($ID){
+        if ($ID) {
             return $this->mostrardatos($ID);
         }
-        $ID='';
+        $ID = '';
         $nombre = '';
         $telefono = '';
         $correo = '';
         $fecha = '';
         $sexo = '';
         $info = '';
-        echo 'acabo de entrar a cliente';
-        return view('perfilcliente', compact('ID', 'nombre','telefono', 'correo', 'sexo', 'fecha','info'));
+        return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
     }
 
-    public function clientepost(Request $request){
+    public function clientepost(Request $request)
+    {
         $datos = $request->all();
         $id = $datos['ID'];
         $peticion = $datos['Peticion'];
-        switch($peticion){
+        switch ($peticion) {
             case 'P':
-                    $this->clientepago($id);
-                     break;
+                $this->clientepago($id);
+                break;
         }
-        echo 'esto pasa cuando no hay una peticion';
     }
 
-    public function clientepago($id){
-        $pagos = Pago::where('ClienteID', $id)->get();
-        echo "esto no esta funcionando";
-        return response()->json($pagos);
+    public function clientepago($id)
+    {
+        try {
+            $pagos = Pago::where('ClienteID', $id)->get();
+            if ($pagos->isNotEmpty()) {
+                echo json_encode($pagos);
+            }
+            return response()->json(['message' => 'No se encontraron pagos'], 404); // Mensaje más claro
+        } catch (\Exception $e) {
+            // Maneja excepciones y devuelve un error
+            return response()->json(['error' => 'Error al obtener los pagos', 'details' => $e->getMessage()], 500);
+        }
     }
-    
-    public function mostrardatos($id){
+
+
+    public function mostrardatos($id)
+    {
         $bd = Usuario::find($id);
         $nombre = $bd->Nombre;
         $telefono = $bd->Telefono;
@@ -52,6 +64,6 @@ class ClienteController extends Controller{
         $sexo = $bd->Sexo;
         $ID = $id;
         $info = '';
-        return view('perfilcliente', compact('ID','nombre', 'telefono', 'correo', 'sexo', 'fecha','info'));
+        return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
     }
 }
