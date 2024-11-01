@@ -102,8 +102,6 @@
             success: function(response) {
                 tbody = ''; // Inicializar tbody
                 dato = JSON.parse(response);
-                console.log('Respuesta del servidor: ', JSON.parse(response));
-                console.log('es un vector', Array.isArray(dato));
                 for (let i = 0; i < dato.length; i++) {
                     pago = dato[i];
                     console.log(pago);
@@ -115,7 +113,6 @@
                                 <td>${pago.Metodo_de_pago}</td>
                               </tr>`;
                 }
-                console.log(tbody);
                 cuerpo = `<h2>Lista de Pagos</h2>
                         <table>
                             <thead>

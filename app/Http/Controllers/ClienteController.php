@@ -41,15 +41,9 @@ class ClienteController extends Controller
 
     public function clientepago($id)
     {
-        try {
-            $pagos = Pago::where('ClienteID', $id)->get();
-            if ($pagos->isNotEmpty()) {
-                echo json_encode($pagos);
-            }
-            return response()->json(['message' => 'No se encontraron pagos'], 404); // Mensaje más claro
-        } catch (\Exception $e) {
-            // Maneja excepciones y devuelve un error
-            return response()->json(['error' => 'Error al obtener los pagos', 'details' => $e->getMessage()], 500);
+        $pagos = Pago::where('ClienteID', $id)->get();
+        if ($pagos->isNotEmpty()) {
+            echo $pagos;
         }
     }
 
