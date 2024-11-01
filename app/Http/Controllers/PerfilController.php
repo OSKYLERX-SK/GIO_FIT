@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Perfil;
 use App\Models\Usuario;
+use App\UseCase\AdminPerfil;
 use Illuminate\Http\Request;
 
 class PerfilController extends Controller
@@ -44,20 +46,30 @@ class PerfilController extends Controller
         }
     }
 
-    public function registrar() {
-
+    public function registrar(Request $request) {
+        $datos = $request->all();
+        $admin = new AdminPerfil();
+        $admin->CrearPerfil($datos['Tipo'],$datos['Estado'],$datos['Contrasena'],$datos['UsuarioID'],$datos['AdminID']);
     }
 
-    public function actualizar() {
-
+    public function actualizar(Request $request) {
+        $admin = new AdminPerfil();
+        $datos = $request->all();
+        $perfil = Perfil::where('UsuarioID',$datos['ID'])->where('Tipo',$datos['Tipo'])->get();
+        $admin->ActualizarPerfil($perfil->ID,$perfil->Tipo,$perfil->Estado,$perfil->UsuarioID,$perfil->PerfilID);
     }
 
-    public function eliminar() {
-
+    public function eliminar(Request $request) {
+          $datos = $request->all();
+          $perfil = Perfil::where('UsuarioID',$datos['ID'])->where('Tipo',$datos['Tipo'])->get();
+          if($perfil){
+            $perfil->Estado='I';
+            $perfil->save();
+          }    
     }
 
-    public function listar() {
-
+    public function listar(Request $request) {
+        
     }
 
 }

@@ -23,7 +23,7 @@
             <button onclick="showform(1)">INFORMACION</button>
             <button onclick="showform(2)">HISTORIAL DE PAGOS</button>
             <button onclick="showform(3)">COMPROBANTE</button>
-            <button onclick="showform(4)">SEGUIMIENTO</button>
+            <!--<button onclick="showform(4)">SEGUIMIENTO</button>-->
             <button onclick="showform(5)">ANTECEDENTES</button>
         </div>
     </div>
