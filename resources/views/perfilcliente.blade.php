@@ -74,7 +74,7 @@
 
     function info() {
         let cuerpo = `<h1>INFORMACION</h1>
-            <br>
+                <br>
                 <h2>NOMBRE: {{ $nombre }}</h2><br>
                 <h2>CORREO: {{ $correo }}</h2><br>
                 <h2>TELEFONO: {{ $telefono }}</h2><br>
@@ -135,34 +135,7 @@
                             ${tbody}
                         </tbody>
                     </table>`;
-    })
-    .catch(error => console.error('Error:', error));
-    // return `<h2>Lista de Pagos</h2>
-    //    <table>
-    //        <thead>
-    //            <tr>
-    //                <th>Fecha</th>
-    //                <th>Suscripcion</th>
-    //                <th>Promoción</th>
-    //                <th>Monto Total</th>
-    //            </tr>
-    //        </thead>
-    //    <!-- Ejemplos de datos -->
-    //        <tbody>
-    //            <tr>
-    //                <td>09/10/2024</td>
-    //                <td>Premium-Anual</td>
-    //                <td>Descuento 10%</td>
-    //                <td>$50.00</td>
-    //            </tr>
-    //            <tr>
-    //                <td>10/10/2024</td>
-    //                <td>Básico-Mensual</td>
-    //                <td>Ninguna</td>
-    //                <td>$30.00</td>
-    //            </tr>
-    //        </tbody>
-    //    </table>`;
+
     }
 
     function suscripcion() {
