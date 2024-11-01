@@ -112,7 +112,8 @@
                                 <td>${pago.Metodo_de_pago}</td>
                               </tr>`;
                 }
-                cuerpo = `<h2>Lista de Pagos</h2>
+                cuerpo = `<div class="container-pago">
+                            <h2>Lista de Pagos</h2>
                         <table>
                             <thead>
                                 <tr>
@@ -126,7 +127,7 @@
                             <tbody>
                                 ${tbody}
                             </tbody>
-                        </table>`;
+                        </table></div>`;
 
                 const container = document.getElementById("vistascontainer");
                 container.innerHTML = cuerpo;
@@ -166,7 +167,8 @@
                                 <td>${comprobante.Fecha_fin_mem}</td>
                               </tr>`;
                 }
-                cuerpo = `<h2>Lista de Pagos</h2>
+                cuerpo = `<div class="container-comprobante">
+                <h2>Lista de Pagos</h2>
                         <table>
                             <thead>
                                 <tr>
@@ -178,7 +180,7 @@
                             <tbody>
                                 ${tbody}
                             </tbody>
-                        </table>`;
+                        </table></div>`;
 
                 const container = document.getElementById("vistascontainer");
                 container.innerHTML = cuerpo;
@@ -237,11 +239,13 @@
                                     <p><strong>MM:</strong> ${antecedente.MM}</p>
                                     <p><strong>Diagnostico:</strong> ${antecedente.Diagnostico}</p>
                                     <p><strong>Recomendaciones:</strong> ${antecedente.Recomendaciones}</p>
-                                    <p><strong>Objetivo:</strong> ${antecedente.Objetivo}</p>`;
+                                    <p><strong>Objetivo:</strong> ${antecedente.Objetivo}</p>
+                                    <p><strong>Fecha de la proxima consulta:</strong> ${antecedente.Fecha_Prox_Consulta}</p>`;
                 }
-                cuerpo = `<div class="table-container">
-                            <div class="seguimiento-box">
-                                <div class="info">
+                cuerpo = `<div class="container-antecedente">
+                            <h2>Antecedentes</h2>
+                            <div class="antecedente-box">
+                                <div class="info-antecedente">
                                     ${tbody}
                                 </div>
                             </div>
@@ -255,22 +259,6 @@
                 console.error('Error:', error);
             }
         });
-        //    const container = document.getElementById("vistascontainer");
-        //    let cuerpo = ` <div class="table-container">
-        //        <div class="seguimiento-box">
-        //            <div class="info">
-        //                <p><strong>Fecha:</strong> 2024-10-20</p>
-        //                <p><strong>Peso:</strong> Buen progreso</p>
-        //                <p><strong>IMC:</strong> Mejorar resistencia</p>
-        //                <p><strong>GC:</strong> Cardio y fuerza</p>
-        //                <p><strong>MM:</strong> 2024-11-01</p>
-        //                <p><strong>Diagnostico:</strong> 2024-11-01</p>
-        //                <p><strong>Recomendaciones:</strong> 2024-11-01</p>
-        //                <p><strong>Objetivo:</strong> 2024-11-01</p>
-        //            </div>
-        //        </div>
-        //    </div>`;
-        //    container.innerHTML = cuerpo;
     }
 
     function datos(data, token) {

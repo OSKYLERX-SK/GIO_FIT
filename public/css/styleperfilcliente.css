@@ -60,7 +60,7 @@
     text-align: center;
     background-color: black;
     color: white;
-    overflow-y: auto;
+    overflow-y: scroll;
 }
 
 .vistas h1{
@@ -116,7 +116,7 @@ table {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-/Lista de seguimiento/
+
 .table-container {
     width: 100%;
     max-width: 600px;
@@ -159,4 +159,117 @@ table {
         font-family:Arial, sans-serif ;
         font-size: 15px;
     }
+}
+.info p{
+    font-family: Arial, sans-serif;
+    display: flex;
+    background-color: black;
+}
+
+/* Estilos para el contenedor comprobante */
+.container-comprobante {
+    text-align: center;
+    color:rgb(0, 0, 0);
+}
+
+.container-comprobante h2 {
+    margin-right: 500px;
+    margin-bottom: 20px;
+    margin-left: 200px;
+    color: white;
+}
+
+.container-comprobante table {
+    width: 70%;
+    border-collapse: collapse;
+    background-color: white;
+    align-content: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 500px;
+    margin-left: 200px;
+    text-align: center;
+}
+
+.container-comprobante th, td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.container-comprobante th {
+    background-color: #ffd700;
+    color:rgb(0, 0, 0);
+}
+
+/*Lista de antecedente*/
+.container-antecedente {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.antecedente-box {
+    border: 2px solid rgb(255, 255, 255);
+    padding: 1px;
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    width: 60%;
+    height: 60%;
+    right: 20%;
+    position: absolute;
+}
+
+.info-antecedente {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-antecedente p{
+    font-family: Arial, sans-serif;
+    display: flex;
+    color:black;
+    margin-top: -3px;
+}
+
+
+/* Estilos para el contenedor pago */
+.container-pago {
+    text-align: center;
+    color:rgb(0, 0, 0);
+}
+
+.container-pago h2 {
+    margin-right: 500px;
+    margin-bottom: 20px;
+    margin-left: 200px;
+    color: white;
+}
+
+.container-pago table {
+    width: 70%;
+    border-collapse: collapse;
+    background-color: white;
+    align-content: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 500px;
+    margin-left: 200px;
+    text-align: center;
+}
+
+.container-pago th, td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.container-pago th {
+    background-color: #ffd700;
+    color:rgb(0, 0, 0);
 }
