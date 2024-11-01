@@ -15,9 +15,15 @@ return new class extends Migration
         Schema::create('ANTECEDENTES', function (Blueprint $table){
             $table->bigInteger('ID', true)->primary();
             $table->date('Fecha');
-            $table->text('Historial_medico');
-            $table->text('Observaciones');
+            $table->text('Diagnostico');
             $table->text('Recomendaciones');
+            $table->text('Objetivo');
+            $table->decimal('Peso');
+            $table->decimal('Altura');
+            $table->decimal('IMC');
+            $table->decimal('GC');
+            $table->decimal('MM');
+            $table->date('Fecha_Prox_Consulta');
 
             $table->integer('ClienteID');
             $table->integer('NutricionistaID');
@@ -97,11 +103,9 @@ return new class extends Migration
         Schema::create('SEGUIMIENTO', function(Blueprint $table){
             $table->bigInteger('ID', true)->primary();
             $table->date('Fecha');
-            $table->decimal('Peso');
-            $table->decimal('Altura');
-            $table->decimal('IMC');
-            $table->decimal('GC');
-            $table->decimal('MM');
+            $table->text('Observaciones');
+            $table->text('Objetivo');
+            $table->date('Fecha_Prox_Consulta');
 
             $table->integer('ClienteID');
             $table->integer('InstructorID');

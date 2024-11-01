@@ -15,11 +15,9 @@ class Seguimiento extends Model
 
     protected $fillable = [
         'Fecha',
-        'Peso',
-        'Altura',
-        'IMC',
-        'GC',
-        'MM',
+        'Observaciones',
+        'Objetivo',
+        'Fecha_Prox_Consulta',
         'ClienteID',
         'InstructorID',
         'RutinaID',

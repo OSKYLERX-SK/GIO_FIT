@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Antecedentes;
 use App\Models\Cliente;
+use App\Models\Comprobante;
 use App\Models\Usuario;
 use App\Models\Pago;
 use Illuminate\Http\Request;
@@ -36,6 +38,12 @@ class ClienteController extends Controller
             case 'P':
                 $this->clientepago($id);
                 break;
+            case 'A':
+                $this->clienteantecedente($id);
+                break;
+            case 'C':
+                $this->clientecomprobante($id);
+                break;
         }
     }
 
@@ -60,4 +68,21 @@ class ClienteController extends Controller
         $info = '';
         return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
     }
+
+    public function clienteantecedente($id)
+    {
+        $antecedente = Antecedentes::where('ClienteID', $id)->get();
+        if ($antecedente->isNotEmpty()) {
+            echo $antecedente;
+        }
+    }
+
+    public function clientecomprobante($id)
+    {
+        $comprobante = Comprobante::where('ClienteID', $id)->get();
+        if ($comprobante->isNotEmpty()) {
+            echo $comprobante;
+        }
+    }
+
 }
