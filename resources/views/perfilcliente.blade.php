@@ -7,6 +7,7 @@
     <title>Perfil Cliente</title>
     <link rel="stylesheet" href="{{ asset('css/styleperfilcliente.css') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body onload="info()">
@@ -36,6 +37,7 @@
             <h2>CORREO: {{ $correo }}</h2><br>
             <h2>TELEFONO: {{ $telefono }}</h2><br>
             <h2>SEXO: {{ $sexo }}</h2><br>
+            <h2>ID: {{ $ID }}</h2><br>
         </div>
     </div>
 </body>
@@ -76,7 +78,8 @@
                 <h2>NOMBRE: {{ $nombre }}</h2><br>
                 <h2>CORREO: {{ $correo }}</h2><br>
                 <h2>TELEFONO: {{ $telefono }}</h2><br>
-                <h2>SEXO: {{ $sexo }}</h2><br>`;
+                <h2>SEXO: {{ $sexo }}</h2><br>
+                <h2>ID: {{$ID}} </h2>`;
         return cuerpo;
     }
 
@@ -84,31 +87,41 @@
         const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
         const data = {
-            Peticion:"P",
-            ID:{$ID},
+            Peticion: "P",
+            ID: $ID,
+            _token: token,
         };
-        fetch('perfilcliente', {
-                method: 'POST', // o 'GET', 'PUT', etc.
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-Token': token
-                },
-                body: JSON.stringify(data) // Convertir objeto a JSON
-            })
-            .then(response => response.json())
-            .then(data => {
-                let tbody = "";
-                data.forEach(pago => {
-                    tbody += `<tr>
-                        <td>${pago.Fecha}</td>
-                        <td>${pago.SuscripcionID}</td>
-                        <td>${pago.PromocionesID}</td>
-                        <td>${pago.Monto_total}</td>
-                    </tr>`;
-                });
 
-                const container = document.getElementById("vistascontainer");
-                container.innerHTML = `<h2>Lista de Pagos</h2>
+        $.ajax({
+            url: '/perfilcliente', // Cambia esto por la URL a la que deseas enviar los datos
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data), // Convierte el objeto a JSON
+            headers: {
+                'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
+            },
+            success: function(response) {
+            let tbody = ''; // Inicializar tbody
+
+            // Iterar sobre la respuesta y construir las filas de la tabla
+            response.forEach(pago => {
+                tbody += `<tr>
+                    <td>${pago.Fecha}</td>
+                    <td>${pago.SuscripcionID}</td>
+                    <td>${pago.PromocionesID}</td>
+                    <td>${pago.Monto_total}</td>
+                </tr>`;
+            });
+            return tbody;
+            // Agregar el contenido generado al tbody de la tabla
+        },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+
+        const container = document.getElementById("vistascontainer");
+        container.innerHTML = `<h2>Lista de Pagos</h2>
                     <table>
                         <thead>
                             <tr>
@@ -122,34 +135,34 @@
                             ${tbody}
                         </tbody>
                     </table>`;
-            })
-            .catch(error => console.error('Error:', error));
-        // return `<h2>Lista de Pagos</h2>
-        //    <table>
-        //        <thead>
-        //            <tr>
-        //                <th>Fecha</th>
-        //                <th>Suscripcion</th>
-        //                <th>Promoción</th>
-        //                <th>Monto Total</th>
-        //            </tr>
-        //        </thead>
-        //    <!-- Ejemplos de datos -->
-        //        <tbody>
-        //            <tr>
-        //                <td>09/10/2024</td>
-        //                <td>Premium-Anual</td>
-        //                <td>Descuento 10%</td>
-        //                <td>$50.00</td>
-        //            </tr>
-        //            <tr>
-        //                <td>10/10/2024</td>
-        //                <td>Básico-Mensual</td>
-        //                <td>Ninguna</td>
-        //                <td>$30.00</td>
-        //            </tr>
-        //        </tbody>
-        //    </table>`;
+    })
+    .catch(error => console.error('Error:', error));
+    // return `<h2>Lista de Pagos</h2>
+    //    <table>
+    //        <thead>
+    //            <tr>
+    //                <th>Fecha</th>
+    //                <th>Suscripcion</th>
+    //                <th>Promoción</th>
+    //                <th>Monto Total</th>
+    //            </tr>
+    //        </thead>
+    //    <!-- Ejemplos de datos -->
+    //        <tbody>
+    //            <tr>
+    //                <td>09/10/2024</td>
+    //                <td>Premium-Anual</td>
+    //                <td>Descuento 10%</td>
+    //                <td>$50.00</td>
+    //            </tr>
+    //            <tr>
+    //                <td>10/10/2024</td>
+    //                <td>Básico-Mensual</td>
+    //                <td>Ninguna</td>
+    //                <td>$30.00</td>
+    //            </tr>
+    //        </tbody>
+    //    </table>`;
     }
 
     function suscripcion() {
@@ -196,6 +209,24 @@
                 </div>
             </div>
         </div>`;
+    }
+
+    function datos(data, token) {
+        $.ajax({
+            url: '/perfilcliente', // Cambia esto por la URL a la que deseas enviar los datos
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data), // Convierte el objeto a JSON
+            headers: {
+                'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
+            },
+            success: function(response) {
+                console.log('Éxito:', response);
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
     }
 </script>
 
