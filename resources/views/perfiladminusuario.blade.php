@@ -46,26 +46,26 @@
 
 <script>
     function showform(number) {
-        const formcontainer = document.getElementById('vistascontainer');
-        formbody = '';
+        const container = document.getElementById("vistascontainer");
+        cuerpo = '';
         switch (number) {
             case 1:
-                formbody = informacion();
+                cuerpo = informacion();
                 break;
             case 2:
-                formbody = registrar();
+                cuerpo = registrar();
                 break;
             case 3:
-                formbody = editar();
+                cuerpo = editar();
                 break;
             case 4:
-                formbody = eliminar();
+                cuerpo = eliminar();
                 break;
             case 5:
-                formbody = ver();
+                cuerpo = ver();
                 break;
         }
-        formcontainer.innerHTML = formbody;
+        container.innerHTML = cuerpo;
     }
 
     function informacion() {
@@ -75,12 +75,11 @@
     }
 
     function registrar() {
-        let info = "{{$info}}";
-        let csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        return ` <h1>REGISTRAR USUARIO</h1> <br> <p>${info}</p> 
-                <form action="/perfiladmin/usuario" method="post">
-
-                    <input type="hidden" name="_token" value="${csrfToken}">
+        const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        info = '';
+        return `  <h1>REGISTRAR USUARIO</h1> <br> <p>${info}</p> 
+                    <form method="post" action="/perfiladmin/usuario">
+                    <input type="hidden" name="_token" value="${token}">
                     
                     <label for="id">ID:</label>
                     <input type="text" id="ID" name="ID" placeholder="ID" required>
@@ -113,12 +112,11 @@
                     <label>
                         <input type="radio" name="Sexo" value="F">Femenino
                     </label>
-                    
-                    <input type="hidden" name="AdminID" value="{{$ID}}">
+
+                    <input type="hidden" name="AdminID" value=1234> <!-- modificaaaaar -->
                     <input type="hidden" name="Peticion" value="Registrar">
-                    
-                    <button type="submit">REGISTRAR</button>
-                </form> `;
+                    <button type="submit">REGISTRAR</button> 
+                    </form>`;    
     }
 
     function editar() {
@@ -156,6 +154,7 @@
                     <button type="submit">EDITAR</button>
                 </form> `;
     }
+
     
 </script>
 

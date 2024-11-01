@@ -56,14 +56,18 @@ class UsuarioController extends Controller
         $contrasena = $datosusuario['Contrasena'];
         $roles = $datosusuario['Roles'];
         $adminid = $datosusuario['AdminID'];
-
         $ID = $datosusuario['ID'];
 
         //--------------validacion----------------------
         $existeusuario = Usuario::findOrFail($ID);
         if ($existeusuario){
             $info = "Error - Usuario con ese ID ya existe";
-            return $this->usuarioget($adminid, $info);
+            $response = [
+                'ID' => $adminid,
+                'info' =>$info,
+            ];
+            echo $response;
+            return view('perfiladminusuario',compact('ID','info'));
         }
         //----------------------------------------------
 
@@ -76,7 +80,6 @@ class UsuarioController extends Controller
         $rolc= false;
         $roli= false;
         $roln= false;
-
 
         foreach ($roles as $rol) {
             switch ($rol) {
@@ -97,15 +100,19 @@ class UsuarioController extends Controller
                     break;
             }
         }
-
         $usuario = new AdminUsuario();
         $perfil = new AdminPerfil();
         $tiporol= new AdminTipo();
-        
         //manejo de errores
         if (!$ID || !$adminid){
             $info = "Error - ID faltantes (AdminID)"; 
-            return view('perfiladminusuario', ['ID'=>$ID, 'info'=>$info]);
+            $response = [
+                'ID' => $adminid,
+                'info' =>$info,
+            ];
+
+            echo $response;
+            return view('perfiladminusuario',compact('ID','info'));
         }
 
         //creacion de perfiles
@@ -128,9 +135,14 @@ class UsuarioController extends Controller
             $perfil->CrearPerfil('N', 'A', $contrasena, $ID, $adminid);
             $tiporol->CrearNutricionista($ID, 'none');
         }
-
-        return $this->usuarioget($ID, 'Registro exitoso');
+        $response = [
+            'ID' => $adminid,
+            'info' =>"Registro exitoso",
+        ];
+        echo $response;
+        return view('perfiladminusuario',compact('ID','info'));
     }
+
 
     public function eliminar(Request $request){
         $datos = $request->all();

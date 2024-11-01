@@ -20,7 +20,7 @@ class RolController extends Controller
                 break;
 
             case 'N':
-                return redirect('/perfilinstructor')->with('ID',$id);
+                return redirect('/perfilnutricionista')->with('ID',$id);
 
             default:
                 return view("index");
