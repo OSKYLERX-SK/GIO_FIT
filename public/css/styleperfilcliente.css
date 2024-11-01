@@ -5,7 +5,7 @@
     height: 100%;
     left: 0%;
     top: 0%;
-    background-color: yellow;
+    background-color:#ffd700;
     text-align: center;
     text-justify: auto;
 }
@@ -28,6 +28,7 @@
     width: 80%;
 }
 
+
 .botones{
     display: grid;
     position: relative;
@@ -41,6 +42,14 @@
     font-size: large;
 }
 
+.botones button:hover{
+    background-color: #b89f3c;
+}
+
+.base button:hover{
+    background-color: #7c734f;
+}
+
 .vistas {
     display: grid;
     position: fixed;
@@ -51,6 +60,15 @@
     text-align: center;
     background-color: black;
     color: white;
+    overflow-y: auto;
+}
+
+.vistas h1{
+    font-family:Arial, sans-serif ;
+}
+
+.dashboard h1{
+    font-family:Arial, sans-serif ;
 }
 
 #vistascontainer{
@@ -80,11 +98,65 @@
 #vistascontainer button{
     width: 20%;
     color: black;
-    background-color: yellow;
+    background-color: #ffd700;
     position: relative;
     border-color: transparent;
     border-radius: 10px;
     font-weight: bold;
     left: 40%;
     margin-top: 10px;
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+    background-color: white;
+    align-content: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/Lista de seguimiento/
+.table-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.seguimiento-box {
+    border: 2px solid rgb(255, 255, 255);
+    padding: 20px;
+    margin-top: 15px;
+    margin-left: -200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    width: 1000px;
+}
+
+.info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+
+/* Para pantallas pequeñas (móviles) */
+@media (max-width: 768px) {
+    .dashboard h1{
+        font-family:Arial, sans-serif ;
+        font-size: 28px;
+    }
+    .dashboard button{
+        font-family:Arial, sans-serif ;
+        font-size: 15px;
+    }
 }

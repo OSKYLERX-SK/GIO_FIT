@@ -191,7 +191,7 @@
     }
 
     function seguimiento() {
-        return ` <div class="seguimiento-box">
+        cuerpo = ` <div class="seguimiento-box">
             <div class="info">
                 <p><strong>Fecha:</strong> 2024-10-20</p>
                 <p><strong>Observaciones:</strong> Buen progreso</p>
@@ -203,6 +203,8 @@
                 <button class="btn-ver-rut" onclick="window.location.href='logout.html'">Ver Rutina</button>
             </div>
         </div>`;
+        const container = document.getElementById("vistascontainer");
+        container.innerHTML = cuerpo;
     }
 
     function antecedente() {
