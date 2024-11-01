@@ -70,16 +70,17 @@
             default:
                 break;
         }
+        container.innerHTML = cuerpodiv;
     }
 
     function info() {
         let cuerpo = `<h1>INFORMACION</h1>
                 <br>
+                <h2>ID: {{$ID}} </h2>
                 <h2>NOMBRE: {{ $nombre }}</h2><br>
                 <h2>CORREO: {{ $correo }}</h2><br>
                 <h2>TELEFONO: {{ $telefono }}</h2><br>
-                <h2>SEXO: {{ $sexo }}</h2><br>
-                <h2>ID: {{$ID}} </h2>`;
+                <h2>SEXO: {{ $sexo }}</h2><br> `;
         return cuerpo;
     }
 
@@ -88,7 +89,7 @@
 
         const data = {
             Peticion: "P",
-            ID: $ID,
+            ID: {{$ID}},
             _token: token,
         };
 
@@ -101,6 +102,8 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             },
             success: function(response) {
+            
+            console.log('Respuesta del servidor:', response); 
             let tbody = ''; // Inicializar tbody
 
             // Iterar sobre la respuesta y construir las filas de la tabla
