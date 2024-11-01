@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 class ClienteController extends Controller
 {
 
-
     public function clienteget()
     {
         $ID = session('ID');
