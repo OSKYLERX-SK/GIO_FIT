@@ -96,7 +96,7 @@
                     
                     <label for="Fecha_nacimiento">Fecha de Nacimiento:</label>
                     <input type="date" id="Fecha_nacimiento" name="Fecha_nacimiento" required>
-
+                    
                     <label> Roles: </label>
                     <div class="checkboxes">
                         <label><input type="checkbox" name="Roles[]" value="C"> Cliente </label>
