@@ -11,7 +11,7 @@ body {
     padding: 0;
     background-color: black; /* Fondo negro */
     display: flex; /* Flexbox para diseño de lado a lado */
-    height: 100vh; /* Altura completa de la ventana */
+    height: 100%; /* Altura completa de la ventana */
 }
 
 /* Barra lateral */
@@ -21,13 +21,15 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    height: 100%;
 }
 
 .sidebar h1 {
     font-size: 70px; /* Tamaño de fuente grande para el logo */
     font-weight: bold; /* Negrita */
     color: black; /* Color del texto */
-    margin: 0; /* Sin márgenes */
+    margin-top: 10%; /* Sin márgenes */
+    margin-bottom: 10%;
     text-align: center;
 }
 
@@ -66,8 +68,9 @@ body {
 }
 
 .card img {
-    width: 100px; /* Ajusta el tamaño de la imagen */
-    height: auto;
+    width: 60%; /* Ajusta el tamaño de la imagen */
+    height: 70%;
+    object-fit: fill;
     margin-bottom: 10px;
 }
 
@@ -94,14 +97,16 @@ body {
     .container {
         flex-direction: column; /* Poner tarjetas en columna en lugar de fila */
         align-items: center; /* Centrar las tarjetas en la columna */
+        height: 100%;
     }
 
     .card {
-        width: 45%; /* Hacer que las tarjetas ocupen más espacio en pantallas pequeñas */
+        width: 80%; /* Hacer que las tarjetas ocupen más espacio en pantallas pequeñas */
     }
 
     .sidebar {
         display: flex; /* Ocultar la barra lateral en móviles */
+        height: 100%;
     }
 
     .card h2 {
@@ -128,7 +133,7 @@ body {
 }
 
 /* Para pantallas grandes (escritorio) */
-@media (min-width: 1025px) {
+@media (min-width: 770px) {
     .container {
         flex-direction: row;
         justify-content: space-evenly;

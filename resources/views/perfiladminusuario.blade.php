@@ -11,7 +11,6 @@
 
 <body>
     <div class="dashboard">
-
         <h1>Perfil Administrativo</h1>
         <div class="base">
             <button>Cerrar Sesion</button>
@@ -99,23 +98,27 @@
                     <input type="date" id="Fecha_nacimiento" name="Fecha_nacimiento" required>
 
                     <label> Roles: </label>
-                    <label><input type="checkbox" name="Roles[]" value="C"> Cliente </label>
-                    <label><input type="checkbox" name="Roles[]" value="A"> Administrativo </label>
-                    <label><input type="checkbox" name="Roles[]" value="I"> Instructor </label>
-                    <label><input type="checkbox" name="Roles[]" value="N"> Nutricionista </label>
-                    
+                    <div class="checkboxes">
+                        <label><input type="checkbox" name="Roles[]" value="C"> Cliente </label>
+                        <label><input type="checkbox" name="Roles[]" value="A"> Administrativo </label>
+                        <label><input type="checkbox" name="Roles[]" value="I"> Instructor </label>
+                        <label><input type="checkbox" name="Roles[]" value="N"> Nutricionista </label>
+                    </div>
+
                     <label>Sexo:</label>
-                    <label>
-                        <input type="radio" name="Sexo" value="M">Masculino
-                    </label>
-                    <label>
-                        <input type="radio" name="Sexo" value="F">Femenino
-                    </label>
+                    <div class="radio">
+                        <label>
+                            <input type="radio" name="Sexo" value="M">Masculino
+                        </label>
+                        <label>
+                            <input type="radio" name="Sexo" value="F">Femenino
+                        </label>
+                    </div>
 
                     <input type="hidden" name="AdminID" value=1234> <!-- modificaaaaar -->
                     <input type="hidden" name="Peticion" value="Registrar">
-                    <button type="submit">REGISTRAR</button> 
-                    </form>`;    
+                    <button type="button" onclick="EnviarRegistro()">REGISTRAR</button> 
+                    </form>`;
     }
 
     function editar() {
@@ -140,21 +143,21 @@
                     <input type="date" id="Fecha_nacimiento" name="dob" required>
                     
                     <label>Sexo:</label>
-                    <label>
-                        <input type="radio" name="Sexo" value="M">Masculino
-                    </label>
-                    <label>
-                        <input type="radio" name="Sexo" value="F">Femenino
-                    </label>
-                    
+                    <div class="radio">
+                        <label>
+                            <input type="radio" name="Sexo" value="M">Masculino
+                        </label>
+                        <label>
+                            <input type="radio" name="Sexo" value="F">Femenino
+                        </label>
+                    </div>
+
                     <input type="hidden" name="AdminID" value="{{$ID}}">
                     <input type="hidden" name="Peticion" value="Editar">
                     
                     <button type="submit">EDITAR</button>
                 </form> `;
     }
-
-    
 </script>
 
 

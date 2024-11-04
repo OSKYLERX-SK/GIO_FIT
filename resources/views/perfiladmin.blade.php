@@ -12,9 +12,11 @@
 <body>
     <div class="dashboard">
         <h1>Perfil Administrativo</h1>
-        <div class="base">
-            <button>Cerrar Sesion</button>
-            <button>HOME</button>
+        <div class=contenido>
+            <div class="base">
+                <button>Cerrar Sesion</button>
+                <button>HOME</button>
+            </div>
         </div>
 
         <div class="botones">
@@ -43,4 +45,5 @@
     </div>
 
 </body>
+
 </html>
