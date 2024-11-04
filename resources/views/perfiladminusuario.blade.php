@@ -76,9 +76,8 @@
 
     function registrar() {
         const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        info = '';
-        return `  <h1>REGISTRAR USUARIO</h1> <br> <p>${info}</p> 
-                    <form method="post" action="/perfiladmin/usuario">
+        return `  <h1>REGISTRAR USUARIO</h1> <br> <p>{{$info}}</p> 
+                    <form action="/perfiladmin/usuario" method="post">
                     <input type="hidden" name="_token" value="${token}">
                     
                     <label for="id">ID:</label>

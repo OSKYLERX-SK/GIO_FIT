@@ -35,7 +35,7 @@
                 <h2>Correo: {{$correo}}</h2><br>
                 <h2>Telefono: {{$telefono}}</h2><br>
                 <h2>Sexo: {{$sexo}}</h2><br>
-                <h2>ID: {{$id}}</h2><br>
+                <h2>ID: {{$ID}}</h2><br>
         </div>
     </div>
 

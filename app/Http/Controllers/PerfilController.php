@@ -20,7 +20,7 @@ class PerfilController extends Controller
         $correo = $usuario->Correo;
         $sexo = $usuario->Sexo;
         $info = '';
-        return view('perfiladminprom', compact('nombre','correo','sexo','telefono','ID','info'));
+        return view('perfiladminperfil', compact('nombre','correo','sexo','telefono','ID','info'));
     }
 
     public function perfilpost(Request $request)
