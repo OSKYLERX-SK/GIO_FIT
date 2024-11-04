@@ -40,7 +40,7 @@ return new class extends Migration
             $table->integer('ClienteID');
             $table->integer('AdministradorID');
             $table->bigInteger('SuscripcionID');
-            $table->bigInteger('PromocionesID');
+            $table->bigInteger('PromocionesID')->nullable();
 
             $table->foreign('PromocionesID')->references('ID')->on('PROMOCIONES')->onUpdate('cascade');
             $table->foreign('SuscripcionID')->references('ID')->on('SUSCRIPCION')->onUpdate('cascade');

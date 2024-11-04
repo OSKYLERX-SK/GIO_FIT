@@ -1,162 +1,311 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.dashboard{
+    display: grid;
+    position: fixed;
+    width: 30%;
+    height: 100%;
+    left: 0%;
+    top: 0%;
+    background-color:#ffd700;
+    text-align: center;
+    text-justify: auto;
 }
 
-body {
+.base{
+    position: absolute;
+    bottom: 1%;
+    left: 10%;
+    width: 100%;
+    display: grid;
+    gap: 10px;
+}
+
+.base button{
+    color: white;
+    background-color: black;
+    border-radius: 10px;
+    border-color: transparent;
+    font-size: large;
+    width: 80%;
+}
+
+
+.botones{
+    display: grid;
+    position: relative;
+    bottom: 50%;
+}
+
+.botones button{
+    background-color: transparent;
+    border-color: transparent;
+    font-weight: bold;
+    font-size: large;
+}
+
+.botones button:hover{
+    background-color: #b89f3c;
+}
+
+.base button:hover{
+    background-color: #7c734f;
+}
+
+.vistas {
+    display: grid;
+    position: fixed;
+    width: 70%;
+    height: 100%;
+    right: 0%;
+    top: 0%;
+    text-align: center;
+    background-color: black;
+    color: white;
+    overflow-y: scroll;
+}
+
+.vistas h1{
+    font-family:Arial, sans-serif ;
+}
+
+.dashboard h1{
+    font-family:Arial, sans-serif ;
+}
+
+#vistascontainer{
+    display: grid;
+    text-align: center;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+#vistascontainer form{
+    position: absolute;
+    width: 80%;
+    right: 10%;
+    top: 15%;
+    display: grid;
+    font-size:large;
+    align-items: center;
+}
+
+#vistascontainer input{
+    margin-top: 4%;
+    padding: 10px;
+}
+
+#vistascontainer button{
+    width: 20%;
+    color: black;
+    background-color: #ffd700;
+    position: relative;
+    border-color: transparent;
+    border-radius: 10px;
+    font-weight: bold;
+    left: 40%;
+    margin-top: 10px;
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+    background-color: white;
+    align-content: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+.table-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.seguimiento-box {
+    border: 2px solid rgb(255, 255, 255);
+    padding: 20px;
+    margin-top: 15px;
+    margin-left: -200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    width: 1000px;
+}
+
+.info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+
+/* Para pantallas pequeñas (móviles) */
+@media (max-width: 768px) {
+    .dashboard h1{
+        font-family:Arial, sans-serif ;
+        font-size: 28px;
+    }
+    .dashboard button{
+        font-family:Arial, sans-serif ;
+        font-size: 15px;
+    }
+}
+.info p{
     font-family: Arial, sans-serif;
     display: flex;
     background-color: black;
 }
 
-.container {
-    display: flex;
-    width: 100%;
-    height: 100vh;
+/* Estilos para el contenedor comprobante */
+.container-comprobante {
+    text-align: center;
+    color:rgb(0, 0, 0);
 }
 
-/* Estilos de la barra lateral */
-.sidebar {
-    width: 25%;
+.container-comprobante h2 {
+    margin-right: 500px;
+    margin-bottom: 20px;
+    margin-left: 200px;
+    color: white;
+}
+
+.container-comprobante table {
+    width: 70%;
+    border-collapse: collapse;
+    background-color: white;
+    align-content: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 500px;
+    margin-left: 200px;
+    text-align: center;
+}
+
+.container-comprobante th, td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.container-comprobante th {
     background-color: #ffd700;
+    color:rgb(0, 0, 0);
+}
+
+/*Lista de antecedente*/
+.container-antecedente {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.antecedente-box {
+    border: 2px solid rgb(255, 255, 255);
+    padding: 1px;
+    margin-top: 5px;
     display: flex;
-    flex-direction: column;
     justify-content: space-between;
-    padding: 20px;
-    align-items: flex-start; /* Alinea los elementos al inicio (arriba) */
-    position: relative; /* Asegura que los elementos dentro puedan ser posicionados */
-}
-
-.profile-section {
-    text-align: 0;
-    
-}
-
-.profile-pic {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    margin-bottom: 10px;
-}
-
-h2 {
-    color: rgb(255, 255, 255);
-    font-size: 20px;
-    margin-bottom: 20px;
-    text-align: right;
-}
-
-.search-bar input {
-    width:330px;
-    padding: 10px;
-    margin-bottom: 20px;
-    border: none;
-    border-radius: 5px;
-}
-
-.menu {
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 250px;
-}
-
-
-.menu-item {
-    display: flex;
-    width: 300%;
-    padding: 10px;
-    margin-bottom: 10px;
-    border: none;
-    border-radius: 5px;
-    background-color: #fff;
-    color: rgb(0, 0, 0);
-    text-decoration: none;
-}
-
-.menu-item:hover{
-    background-color: #938f8f;
-}
-
-.logout-btn {
-    width: 300px;
-    padding: 10px;
-    background-color: #333;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.logout-btn:hover {
-    background-color: #686858;
-}
-
-/* Estilos del contenido principal */
-.main-content {
-    
-    width: 75%;
-    padding: 40px;
-    background-color: rgb(2, 2, 2);
-    color: white;
-}
-
-.sidebar h2 {
-    position: absolute; /* Hacemos que el h2 se posicione de forma absoluta */
-    top: 50px; /* Lo llevamos al tope superior */
-    right: 0; /* Y lo alineamos a la derecha */
-    right: 50px;
-    font-size: 26px;
-    color: #ffffff;
-    margin-bottom: 10px;
-    text-align:right; /* Alinea el texto a la derecha */
-}
-
-h2:hover {
-    text-decoration: underline; /* Subraya el texto cuando se pasa el puntero */
-}
-
-.profile-form {
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    padding: 0px;
-
-}
-
-.avatar {
-    width: 200px;
-    height: 180px;
-    border-radius: 200%;
-    margin-bottom: 20px;
-    margin-right: 180px;
-    
-}
-
-form input {
-    width: 80%;
-    padding: 15px;
-    margin-bottom: 20px;
-    border: none;
-    border-radius: 5px;
     background-color: #fff;
-    color: black;
+    width: 60%;
+    height: 60%;
+    right: 20%;
+    position: absolute;
 }
 
-/* Para pantallas medianas (tablets) */
-@media (min-width: 480px) and (max-width: 1024px) {
+.info-antecedente {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
-    .menu-item{
-        width: 70px;
-    }
-    .search-bar input{
-        width: 70px;
-    }
-    .logout-btn{
-        width: 70px;
-    }
-    .profile-section h2{
-        font-size: 0px;
-    }
+.info-antecedente p{
+    font-family: Arial, sans-serif;
+    display: flex;
+    color:black;
+    margin-top: -3px;
+}
 
+
+/* Estilos para el contenedor pago */
+.container-pago {
+    text-align: center;
+    color:rgb(0, 0, 0);
+}
+
+.container-pago h2 {
+    margin-right: 500px;
+    margin-bottom: 20px;
+    margin-left: 200px;
+    color: white;
+}
+
+.container-pago table {
+    width: 70%;
+    border-collapse: collapse;
+    background-color: white;
+    align-content: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 500px;
+    margin-left: 200px;
+    text-align: center;
+}
+
+.container-pago th, td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.container-pago th {
+    background-color: #ffd700;
+    color:rgb(0, 0, 0);
+}
+
+
+/*Lista de seguimiento
+
+.seguimiento-box {
+    border: 2px solid rgb(255, 255, 255);
+    padding: 20px;
+    margin-bottom: 15%;
+    margin-left: 20%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    width: 60%;
+}
+
+
+.info-seguimiento {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-seguimiento p{
+    font-family: Arial, sans-serif;
+    display: flex;
+    color:black;
+    margin-bottom: -1px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
 }

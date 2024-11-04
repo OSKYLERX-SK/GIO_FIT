@@ -8,7 +8,7 @@ use App\UseCase\AdminPago;
 class PagoController extends Controller{
     
     public function pagoget(){
-        return view('pago');
+        return view('perfiladminpago');
     }
 
     public function pagopost($susid, $clienteid, $adminid, $metodopago, $promoid = null){
@@ -25,7 +25,7 @@ class PagoController extends Controller{
             }
         }
         $adminpago->CrearPago($metodopago, getdate(), $monto, $clienteid, $adminid, $promoid, $susid);
-        return PagoController::pagoget();
+        return $this->pagoget();
     }
     
 }

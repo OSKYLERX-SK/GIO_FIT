@@ -1,0 +1,198 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Usuario;
+use App\UseCase\AdminUsuario;
+use App\UseCase\AdminPerfil;
+use App\UseCase\AdminTipo;
+use Illuminate\Http\Request;
+
+class UsuarioController extends Controller
+{
+    //
+
+    public function usuarioget($ID=null, $info=''){
+        if (!$ID){
+            $ID = session('ID');
+        }
+        $usuario = Usuario::findOrFail($ID);
+        $nombre = $usuario->Nombre;
+        $telefono = $usuario->Telefono;
+        $correo = $usuario->Correo;
+        $sexo = $usuario->Sexo;
+        return view('perfiladminusuario', compact('nombre','correo','sexo','telefono','ID','info'));
+    }
+
+    public function usuariopost(Request $request){
+        $datos = $request->all();
+        $peticion = $datos['Peticion'];
+
+        switch ($peticion){
+            case 'Registrar':
+                $this->registrar($request);
+                break;
+
+            case 'Eliminar':
+                $this->eliminar($request);
+                break;
+
+            case 'Editar':
+                $this->editar($request);
+                break;
+
+            case 'Listar':
+                $this->listar($request);
+                break;
+
+            default:
+                return $this->usuarioget($datos['ID'],'ninguna peticion');
+        }
+
+    }
+
+    public function registrar(Request $request){
+        $datosusuario = $request->all();
+        $contrasena = $datosusuario['Contrasena'];
+        $roles = $datosusuario['Roles'];
+        $adminid = $datosusuario['AdminID'];
+        $ID = $datosusuario['ID'];
+
+        //--------------validacion----------------------
+        $existeusuario = Usuario::findOrFail($ID);
+        if ($existeusuario){
+            $info = "Error - Usuario con ese ID ya existe";
+            $response = [
+                'ID' => $adminid,
+                'info' =>$info,
+            ];
+            echo $response;
+            return view('perfiladminusuario',compact('ID','info'));
+        }
+        //----------------------------------------------
+
+        $nombre = $datosusuario['Nombre'];
+        $telefono = $datosusuario['Telefono'];
+        $sexo = $datosusuario['Sexo'];
+        $correo = $datosusuario['Correo'];
+        $fecha_nac = $datosusuario['Fecha_Nacimiento'];
+        $rola= false;
+        $rolc= false;
+        $roli= false;
+        $roln= false;
+
+        foreach ($roles as $rol) {
+            switch ($rol) {
+                case 'A':
+                    $rola = true;
+                    break;
+
+                case 'C':
+                    $rolc = true;
+                    break;
+
+                case 'I':
+                    $roli = true;
+                    break;
+
+                case 'N':
+                    $roln = true;
+                    break;
+            }
+        }
+        $usuario = new AdminUsuario();
+        $perfil = new AdminPerfil();
+        $tiporol= new AdminTipo();
+        //manejo de errores
+        if (!$ID || !$adminid){
+            $info = "Error - ID faltantes (AdminID)"; 
+            $response = [
+                'ID' => $adminid,
+                'info' =>$info,
+            ];
+
+            echo $response;
+            return view('perfiladminusuario',compact('ID','info'));
+        }
+
+        //creacion de perfiles
+        $usuario->CrearUsuario($ID,$nombre, $telefono, $correo, $rola,
+                                $rolc, $roli, $roln, $fecha_nac, $sexo);
+
+        if ($rola){
+            $perfil->CrearPerfil('A', 'A', $contrasena, $ID, $adminid);
+            $tiporol->CrearAdmin($ID, 'administrador', 'none');
+        }
+        if ($rolc){
+            $perfil->CrearPerfil('C', 'A', $contrasena, $ID, $adminid);
+            $tiporol->CrearCliente($ID, 'none','2002-02-02','2002-02-02');
+        }
+        if ($roli){
+            $perfil->CrearPerfil('I', 'A', $contrasena, $ID, $adminid);
+            $tiporol->CrearInstructor($ID, 'none');
+        }
+        if ($roln){
+            $perfil->CrearPerfil('N', 'A', $contrasena, $ID, $adminid);
+            $tiporol->CrearNutricionista($ID, 'none');
+        }
+        $response = [
+            'ID' => $adminid,
+            'info' =>"Registro exitoso",
+        ];
+        echo $response;
+        return view('perfiladminusuario',compact('ID','info'));
+    }
+
+
+    public function eliminar(Request $request){
+        $datos = $request->all();
+        $ID = $datos['ID'];
+        $usuario = Usuario::findOrFail($ID);
+        if ($usuario){
+            $usuario->ID = -($ID);
+            $usuario->save();
+            $info = 'Usuario eliminado exitosamente';
+        }else{
+            $info = 'Error - Usuario no existe';
+        }
+        $response = [
+            'info' => $info,
+        ];
+        echo $response;
+    } 
+
+    public function editar(Request $request){
+        $datos = $request->all();
+        $ID = $datos['ID'];
+        $usuario = Usuario::findOrFail($ID);
+        if (!$usuario){
+            $info = 'Error - Usuario no existe';
+        }else{
+            $info = '';
+        }
+        $response = [
+            'info' => $info,
+            'usuario' => $usuario,
+        ];
+        echo $response;
+    }
+
+    public function listar(Request $request){
+        $datos = $request->all();
+        $pagina = $datos['Pagina'];
+        $cantidad = $datos['Cantidad'];
+
+        $usuarios = Usuario::paginate($cantidad);
+        if ($usuarios){
+            $info = '';
+        }else{
+            $info = 'No hay usuarios registrados';
+        }
+        $response = [
+            'info' => $info,
+            'usuarios' => $usuarios,
+        ];
+        echo $response;
+    }
+
+}

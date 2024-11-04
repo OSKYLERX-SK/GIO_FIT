@@ -12,7 +12,7 @@ class LoginController extends Controller
     public function loginget($Rol = null, $error = '')
     {
         if (!$Rol) {
-            return view('login');
+            $Rol = session('Rol');
         }
         return view('login', compact('Rol', 'error'));
     }
@@ -32,7 +32,7 @@ class LoginController extends Controller
             $error = "Usuario Null";
             return $this->loginget($rol, $error);
         }
-
+        
         switch ($rol) {
             case 'C':
                 $bool = $usuariobd->RolC;

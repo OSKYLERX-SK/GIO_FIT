@@ -16,9 +16,7 @@ class Comprobante extends Model
         'Monto',
         'Fecha_ini_mem',
         'Fecha_fin_mem',
-        'SuscripcionID',
         'PagoID',
-        'PromocionesID',
         'ClienteID',
     ];
 

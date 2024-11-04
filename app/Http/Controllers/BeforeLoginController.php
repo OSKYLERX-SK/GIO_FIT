@@ -17,7 +17,6 @@ class BeforeLoginController extends Controller
     {
         $datos = $request->all();
         $Rol = $datos['Rol'];
-        $logincontroller = new LoginController();
-        return $logincontroller->loginget($Rol);
+        return redirect('/login')->with('Rol',$Rol);
     }
 }
