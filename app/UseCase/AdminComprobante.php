@@ -10,12 +10,12 @@ class AdminComprobante{
         echo "Instancia AdminComprobante creada \n";
     }
 
-    public function CrearComprobante($monto,$fecha_ini,$fecha_fin, $memid, $pagoid, $clienteid, $promoid){
+    public function CrearComprobante($monto,$fecha_ini,$fecha_fin, $susid, $pagoid, $clienteid, $promoid){
         $comp = new Comprobante([
             'Monto' => $monto,
             'Fecha_ini_mem' => $fecha_ini,
             'Fecha_fin_mem' => $fecha_fin,
-            'SuscripcionID' => $memid,
+            'SuscripcionID' => $susid,
             'PagoID' => $pagoid,
             'ClienteID' => $clienteid,
             'PromocionesID' => $promoid,
