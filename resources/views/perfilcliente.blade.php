@@ -44,17 +44,18 @@
 
 <script>
     function showform($num) {
+        $ID = {{$ID}};
         switch ($num) {
             case 1:
                 info();
                 break;
 
             case 2:
-                pago();
+                pagocliente($ID);
                 break;
 
             case 3:
-                comprobante();
+                comprobantecliente($ID);
                 break;
 
             case 4:
@@ -62,7 +63,7 @@
                 break;
 
             case 5:
-                antecedente();
+                antecedentecliente($ID);
                 break;
 
             default:
@@ -83,14 +84,15 @@
         container.innerHTML = cuerpo;
     }
 
-    function pago() {
+    function pagocliente($ID) {
         const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
         const data = {
             Peticion: "P",
-            ID: {{ $ID }},
+            ID: $ID ,
             _token: token,
         };
+        console.log(data);
 
         $.ajax({
             url: '/perfilcliente', // Cambia esto por la URL a la que deseas enviar los datos
@@ -102,33 +104,37 @@
             },
             success: function(response) {
                 tbody = ''; // Inicializar tbody
-                dato = JSON.parse(response);
-                for (let i = 0; i < dato.length; i++) {
-                    pago = dato[i];
-                    tbody += `<tr>
-                                <td>${pago.Fecha}</td>
-                                <td>${pago.SuscripcionID}</td>
-                                <td>${pago.PromocionesID}</td>
-                                <td>${pago.Monto_total}</td>
-                                <td>${pago.Metodo_de_pago}</td>
-                              </tr>`;
+                console.log(data);
+                if (Array.isArray(JSON.parse(response))){
+                    dato = JSON.parse(response);
+                    for (let i = 0; i < dato.length; i++) {
+                        pago = dato[i];
+                        tbody += `<tr>
+                                    <td>${pago.Fecha}</td>
+                                    <td>${pago.SuscripcionID}</td>
+                                    <td>${pago.PromocionesID}</td>
+                                    <td>${pago.Monto_total}</td>
+                                    <td>${pago.Metodo_de_pago}</td>
+                                </tr>`;
+                    }
                 }
                 cuerpo = `<div class="container-pago">
                             <h2>Lista de Pagos</h2>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Fecha</th>
-                                    <th>Suscripcion</th>
-                                    <th>Promoción</th>
-                                    <th>Monto Total</th>
-                                    <th>Metodo de Pago</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${tbody}
-                            </tbody>
-                        </table></div>`;
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Suscripcion</th>
+                                        <th>Promoción</th>
+                                        <th>Monto Total</th>
+                                        <th>Metodo de Pago</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${tbody}
+                                </tbody>
+                            </table>
+                          </div>`;
 
                 const container = document.getElementById("vistascontainer");
                 container.innerHTML = cuerpo;
@@ -140,14 +146,15 @@
         });
     }
 
-    function comprobante() {
+    function comprobantecliente($ID) {
         const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
         const data = {
             Peticion: "C",
-            ID: {{ $ID }},
+            ID: $ID,
             _token: token,
         };
+        console.log(data);
 
         $.ajax({
             url: '/perfilcliente', // Cambia esto por la URL a la que deseas enviar los datos
@@ -159,14 +166,17 @@
             },
             success: function(response) {
                 tbody = ''; // Inicializar tbody
-                dato = JSON.parse(response);
-                for (let i = 0; i < dato.length; i++) {
-                    comprobante = dato[i];
-                    tbody += `<tr>
-                                <td>${comprobante.Monto}</td>
-                                <td>${comprobante.Fecha_ini_mem}</td>
-                                <td>${comprobante.Fecha_fin_mem}</td>
-                              </tr>`;
+                console.log(response);
+                if (Array.isArray(JSON.parse(response))){
+                    dato = JSON.parse(response);
+                    for (let i = 0; i < dato.length; i++) {
+                        comprobante = dato[i];
+                        tbody += `<tr>
+                                    <td>${comprobante.Monto}</td>
+                                    <td>${comprobante.Fecha_ini_mem}</td>
+                                    <td>${comprobante.Fecha_fin_mem}</td>
+                                </tr>`;
+                    }
                 }
                 cuerpo = `<div class="container-comprobante">
                 <h2>Lista de Pagos</h2>
@@ -202,22 +212,20 @@
                 <p><strong>Rutina asignada:</strong> Cardio y fuerza</p>
                 <p><strong>Fecha prox seg:</strong> 2024-11-01</p>
             </div>
-            <div class="button-container">
-                <button class="btn-ver-rut" onclick="window.location.href='logout.html'">Ver Rutina</button>
-            </div>
         </div>`;
         const container = document.getElementById("vistascontainer");
         container.innerHTML = cuerpo;
     }
 
-    function antecedente() {
+    function antecedentecliente($ID) {
         const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
         const data = {
             Peticion: "A",
-            ID: {{ $ID }},
+            ID: $ID,
             _token: token,
         };
+        console.log(data);
 
         $.ajax({
             url: '/perfilcliente', // Cambia esto por la URL a la que deseas enviar los datos
@@ -229,19 +237,22 @@
             },
             success: function(response) {
                 tbody = ''; // Inicializar tbody
-                dato = JSON.parse(response);
-                for (let i = 0; i < dato.length; i++) {
-                    antecedente = dato[i];
-                    tbody += `<p><strong>Fecha:</strong> ${antecedente.Fecha}</p>
-                                    <p><strong>Peso:</strong> ${antecedente.Peso}</p>
-                                    <p><strong>Altura:</strong> ${antecedente.Altura}</p>
-                                    <p><strong>IMC:</strong> ${antecedente.IMC}</p>
-                                    <p><strong>GC:</strong> ${antecedente.GC}</p>
-                                    <p><strong>MM:</strong> ${antecedente.MM}</p>
-                                    <p><strong>Diagnostico:</strong> ${antecedente.Diagnostico}</p>
-                                    <p><strong>Recomendaciones:</strong> ${antecedente.Recomendaciones}</p>
-                                    <p><strong>Objetivo:</strong> ${antecedente.Objetivo}</p>
-                                    <p><strong>Fecha de la proxima consulta:</strong> ${antecedente.Fecha_Prox_Consulta}</p>`;
+                console.log(data);
+                if (Array.isArray(JSON.parse(response))){
+                    dato = JSON.parse(response);
+                    for (let i = 0; i < dato.length; i++) {
+                        antecedente = dato[i];
+                        tbody += `<p><strong>Fecha:</strong> ${antecedente.Fecha}</p>
+                                        <p><strong>Peso:</strong> ${antecedente.Peso}</p>
+                                        <p><strong>Altura:</strong> ${antecedente.Altura}</p>
+                                        <p><strong>IMC:</strong> ${antecedente.IMC}</p>
+                                        <p><strong>GC:</strong> ${antecedente.GC}</p>
+                                        <p><strong>MM:</strong> ${antecedente.MM}</p>
+                                        <p><strong>Diagnostico:</strong> ${antecedente.Diagnostico}</p>
+                                        <p><strong>Recomendaciones:</strong> ${antecedente.Recomendaciones}</p>
+                                        <p><strong>Objetivo:</strong> ${antecedente.Objetivo}</p>
+                                        <p><strong>Fecha de la proxima consulta:</strong> ${antecedente.Fecha_Prox_Consulta}</p>`;
+                    }
                 }
                 cuerpo = `<div class="container-antecedente">
                             <h2>Antecedentes</h2>

@@ -50,7 +50,9 @@ class ClienteController extends Controller
     {
         $pagos = Pago::where('ClienteID', $id)->get();
         if ($pagos->isNotEmpty()) {
-            echo $pagos;
+            echo json_encode($pagos);
+        }else{
+            echo json_encode(['ID'=> $id]);
         }
     }
 
@@ -72,7 +74,9 @@ class ClienteController extends Controller
     {
         $antecedente = Antecedentes::where('ClienteID', $id)->get();
         if ($antecedente->isNotEmpty()) {
-            echo $antecedente;
+            echo json_encode($antecedente);
+        }else{
+            echo json_encode(['ID'=> $id]);
         }
     }
 
@@ -80,8 +84,11 @@ class ClienteController extends Controller
     {
         $comprobante = Comprobante::where('ClienteID', $id)->get();
         if ($comprobante->isNotEmpty()) {
-            echo $comprobante;
+            echo json_encode($comprobante);
+        }else{
+            echo json_encode(['ID'=>$id]);
         }
+
     }
 
 }

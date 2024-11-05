@@ -107,7 +107,9 @@
     margin-top: 10px;
 }
 
-table {
+#vistascontainer table {
+    position: absolute;
+    right: 10%;
     width: 80%;
     border-collapse: collapse;
     background-color: white;
