@@ -24,7 +24,7 @@
             <button onclick="showform(2)">REGISTRAR USUARIO</button>
             <button onclick="showform(3)">EDITAR USUARIO</button>
             <button onclick="showform(4)">ELIMINAR USUARIO</button>
-            <button onclick="showform(5)">VER USUARIO</button>
+            <button onclick="showform(5)">VER USUARIOS</button>
         </div>
     </div>
 
@@ -47,37 +47,40 @@
 
 <script>
     function showform(number) {
-        const container = document.getElementById("vistascontainer");
-        cuerpo = '';
         switch (number) {
             case 1:
-                cuerpo = informacion();
+                informacion();
                 break;
             case 2:
-                cuerpo = registrar();
+                registrar();
                 break;
             case 3:
-                cuerpo = editar();
+                editar();
                 break;
             case 4:
-                cuerpo = eliminar();
+                eliminar();
                 break;
             case 5:
-                cuerpo = ver();
+                ver();
                 break;
         }
-        container.innerHTML = cuerpo;
     }
 
     function informacion() {
-        return ` <h1>INFORMACION</h1><br><h2>Nombre: {{$nombre}}</h2><br> <h2>Correo: {{$correo}}</h2><br> <h2>Telefono: {{$telefono}}</h2><br>
+        const container = document.getElementById("vistascontainer");
+        container.innerHTML = ` <h1>INFORMACION</h1><br>
+                <h2>Nombre: {{$nombre}}</h2><br> 
+                <h2>Correo: {{$correo}}</h2><br> 
+                <h2>Telefono: {{$telefono}}</h2><br>
                 <h2>Sexo: {{$sexo}}</h2><br>
                 <h2>ID: {{$ID}}</h2> `;
     }
 
     function registrar() {
+        const container = document.getElementById("vistascontainer");
         const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        return `  <h1>REGISTRAR USUARIO</h1> <br> <p>{{$info}}</p> 
+        container.innerHTML = `  <h1>REGISTRAR USUARIO</h1> <br>
+                    <p>{{$info}}</p> 
                     <form action="/perfiladmin/usuario" method="post">
                     <input type="hidden" name="_token" value="${token}">
                     
@@ -119,13 +122,14 @@
 
                     <input type="hidden" name="AdminID" value=1234> <!-- modificaaaaar -->
                     <input type="hidden" name="Peticion" value="Registrar">
-                    <button type="button" onclick="EnviarRegistro()">REGISTRAR</button> 
+                    <button type="button" onclick="enviar(R)">REGISTRAR</button> 
                     </form>`;
     }
 
     function editar() {
+        const container = document.getElementById("vistascontainer");
         let csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        return ` <h1>EDITAR USUARIO</h1> <br> <p>{{$info}}</p> 
+        container.innerHTML = ` <h1>EDITAR USUARIO</h1> <br> <p>{{$info}}</p> 
                 <form action="/perfiladmin/usuario" method="post">
                     
                     <input type="hidden" name="_token" value="${csrfToken}">
@@ -157,9 +161,27 @@
                     <input type="hidden" name="AdminID" value="{{$ID}}">
                     <input type="hidden" name="Peticion" value="Editar">
                     
-                    <button type="submit">EDITAR</button>
-                </form> `;
+                    <button type="button" onclick="enviar('U')" >EDITAR</button>
+                </form> `; //U de Update
     }
+
+    function eliminar(){
+        const container = document.getElementById("vistascontainer");
+        let csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        container.innerHTML = ` <h1>ELIMINAR USUARIO</h1>
+                                <p> {{$info}} </p>
+                                <input type="hidden" name="_token" value="${csrfToken}">
+                                <input type="text" id="ID" name="id" placeholder="ID">
+                                <button type="button" onclick="enviar('D')" >ELIMINAR</button>
+                                 `; //D de Delete
+    }
+
+    function ver(){
+        const container = document.getElementById("vistascontainer");
+        let csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        enviar('S'); //S de Show
+    }
+
 </script>
 
 
