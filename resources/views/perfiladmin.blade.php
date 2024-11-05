@@ -13,10 +13,10 @@
     <div class="dashboard">
         <div class=contenido>
             <h1>Perfil Administrativo</h1>
-            <div class="base">
-                <button>Cerrar Sesion</button>
-                <button>HOME</button>
-            </div>
+        </div>
+        <div class="base">
+            <button>Cerrar Sesion</button>
+            <button>HOME</button>
         </div>
 
         <div class="botones">

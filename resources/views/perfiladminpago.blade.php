@@ -11,8 +11,9 @@
 
 <body>
     <div class="dashboard">
-
-        <h1>Perfil Administrativo</h1>
+        <div class=contenido>
+            <h1>Perfil Administrativo</h1>
+        </div>
         <div class="base">
             <button>Cerrar Sesion</button>
             <button>HOME</button>
@@ -154,12 +155,16 @@
                 </form> `;
     }
 
-    function mandar(peticion){
+    function mandar(peticion) {
         const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
         const data = {
             Peticion: peticion,
-            ID: {{ $ID }},
+            ID: {
+                {
+                    $ID
+                }
+            },
             _token: token,
         };
 

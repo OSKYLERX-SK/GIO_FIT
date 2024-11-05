@@ -11,7 +11,9 @@
 
 <body>
     <div class="dashboard">
-        <h1>Perfil Administrativo</h1>
+        <div class=contenido>
+            <h1>Perfil Administrativo</h1>
+        </div>
         <div class="base">
             <button>Cerrar Sesion</button>
             <button>HOME</button>
