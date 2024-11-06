@@ -56,7 +56,7 @@ class UsuarioController extends Controller
         $contrasena = $datosusuario['Contrasena'];
         $roles = $datosusuario['Roles'];
         $adminid = $datosusuario['AdminID'];
-        $ID = $datosusuario['ID'];
+        $ID = $datosusuario['ClienteID'];
 
         //--------------validacion----------------------
         $existeusuario = Usuario::findOrFail($ID);
@@ -75,7 +75,7 @@ class UsuarioController extends Controller
         $telefono = $datosusuario['Telefono'];
         $sexo = $datosusuario['Sexo'];
         $correo = $datosusuario['Correo'];
-        $fecha_nac = $datosusuario['Fecha_Nacimiento'];
+        $fecha_nac = $datosusuario['Fecha_nacimiento'];
         $rola= false;
         $rolc= false;
         $roli= false;

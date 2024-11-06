@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{asset('css/styleperfiladmin.css')}}">
     <title>PerfilAdministrativo</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
@@ -78,25 +79,23 @@
 
     function registrar() {
         const container = document.getElementById("vistascontainer");
-        const token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
         container.innerHTML = `  <h1>REGISTRAR USUARIO</h1> <br>
                     <p>{{$info}}</p> 
                     <form action="/perfiladmin/usuario" method="post">
-                    <input type="hidden" name="_token" value="${token}">
                     
-                    <label for="id">ID:</label>
+                    <label for="ID">ID:</label>
                     <input type="text" id="ID" name="ID" placeholder="ID" required>
 
-                    <label for="nombre">Nombre:</label>
+                    <label for="Nombre">Nombre:</label>
                     <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" required>
                     
-                    <label for="email">Correo Electrónico:</label>
-                    <input type="email" id="Correo" name="Email" placeholder="ejemplo@dominio" required>
+                    <label for="Correo">Correo Electrónico:</label>
+                    <input type="email" id="Correo" name="Correo" placeholder="ejemplo@dominio" required>
                     
-                    <label for="telefono">Telefono:</label>
+                    <label for="Telefono">Telefono:</label>
                     <input type="tel" id="Telefono" name="Telefono" placeholder="Ejm. 71234567" required>
                     
-                    <label for="contrasena">Contraseña:</label>
+                    <label for="Contrasena">Contraseña:</label>
                     <input type="password" id="Contrasena" name="Contrasena" placeholder="Contrasena" required>
                     
                     <label for="Fecha_nacimiento">Fecha de Nacimiento:</label>
@@ -120,33 +119,33 @@
                         </label>
                     </div>
 
-                    <input type="hidden" name="AdminID" value=1234> <!-- modificaaaaar -->
-                    <input type="hidden" name="Peticion" value="Registrar">
-                    <button type="button" onclick="enviar(R)">REGISTRAR</button> 
+                    <input type="hidden" id="AdminID" name="AdminID" value="{{$ID}}" > <!-- modificaaaaar -->
+                    <input type="hidden" name="Peticion" id="Peticion" value="Registrar">
+                    <button type="button" onclick="enviar(Registrar)">REGISTRAR</button> 
                     </form>`;
     }
 
     function editar() {
         const container = document.getElementById("vistascontainer");
-        let csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        container.innerHTML = ` <h1>EDITAR USUARIO</h1> <br> <p>{{$info}}</p> 
+        
+        container.innerHTML = ` <h1>EDITAR USUARIO</h1> <br>
+        				<p>{{$info}}</p> 
                 <form action="/perfiladmin/usuario" method="post">
                     
-                    <input type="hidden" name="_token" value="${csrfToken}">
-                    <label for="id">ID:</label>
-                    <input type="text" id="ID" name="id" placeholder="ID" required>
+                    <label for="ID">ID:</label>
+                    <input type="text" id="ID" name="ID" placeholder="ID" required>
                     
-                    <label for="email">Correo Electrónico:</label>
-                    <input type="email" id="Correo" name="email" placeholder="ejemplo@dominio" required>
+                    <label for="Correo">Correo Electrónico:</label>
+                    <input type="email" id="Correo" name="Correo" placeholder="ejemplo@dominio" required>
                     
-                    <label for="telefono">Telefono:</label>
-                    <input type="tel" id="Telefono" name="telefono" placeholder="Ejm. 71234567" required>
+                    <label for="Telefono">Telefono:</label>
+                    <input type="tel" id="Telefono" name="Telefono" placeholder="Ejm. 71234567" required>
                     
-                    <label for="name">Nombre:</label>
-                    <input type="text" id="Nombre" name="name" placeholder="Nombre" required>
+                    <label for="Nombre">Nombre:</label>
+                    <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" required>
                     
-                    <label for="dob">Fecha de Nacimiento:</label>
-                    <input type="date" id="Fecha_nacimiento" name="dob" required>
+                    <label for="Fecha_nacimiento">Fecha de Nacimiento:</label>
+                    <input type="date" id="Fecha_nacimiento" name="Fecha_nacimiento" required>
                     
                     <label>Sexo:</label>
                     <div class="radio">
@@ -158,28 +157,69 @@
                         </label>
                     </div>
 
-                    <input type="hidden" name="AdminID" value="{{$ID}}">
-                    <input type="hidden" name="Peticion" value="Editar">
+                    <input type="hidden" name="AdminID" id="AdminID" value="{{$ID}}">
+                    <input type="hidden" name="Peticion" id="Peticion" value="Editar">
                     
-                    <button type="button" onclick="enviar('U')" >EDITAR</button>
+                    <button type="button" onclick="enviar('Editar')" >EDITAR</button>
                 </form> `; //U de Update
     }
 
     function eliminar(){
         const container = document.getElementById("vistascontainer");
-        let csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
         container.innerHTML = ` <h1>ELIMINAR USUARIO</h1>
                                 <p> {{$info}} </p>
                                 <input type="hidden" name="_token" value="${csrfToken}">
-                                <input type="text" id="ID" name="id" placeholder="ID">
-                                <button type="button" onclick="enviar('D')" >ELIMINAR</button>
+                                <input type="text" id="ID" name="ID" placeholder="ID">
+                                <button type="button" onclick="enviar('Eliminar')" >ELIMINAR</button>
                                  `; //D de Delete
     }
 
     function ver(){
         const container = document.getElementById("vistascontainer");
-        let csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        enviar('S'); //S de Show
+        enviar('Listar');
+    }
+    
+    function enviar(peticion){
+			let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+			let data = {
+				'_token': token,
+				'ID': {{$ID}},
+				'Peticion': peticion,
+			};
+			switch (peticion){
+				case 'Registrar':
+					data['ClienteID']= document.getElementById('ID').value;
+          data['Nombre']= document.getElementById('Nombre').value;
+					data['Telefono']= document.getElementById('Telefono').value;
+					data['Correo']= document.getElementById('Correo').value;
+					data['Fecha_nacimiento']= document.getElementById('Fecha_nacimiento').value;
+					
+					break;
+					
+				case 'Editar':
+					break;
+					
+				case 'Eliminar':
+					break;
+					
+				case 'Listar':
+					break
+			}
+      $.ajax({
+      	url: '/perfiladmin/usuario',
+      	type: 'post',
+      	contentType: 'application/json',
+      	data: JSON.stringify(data),
+				headers: {
+           'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
+        },
+        success: function(response) {
+                console.log('Éxito:', response);
+        },
+        error: function(xhr, status, error) {
+                console.error('Error:', error);
+        }
+      });
     }
 
 </script>
