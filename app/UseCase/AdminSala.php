@@ -5,9 +5,7 @@ use App\Models\Sala;
 
 class AdminSala{
 
-    function __construct()
-    {
-        echo "Instancia AdminAntecedentes creada \n";
+    function __construct(){
     }
 
     public function CrearSala($descrip, $capacidad){

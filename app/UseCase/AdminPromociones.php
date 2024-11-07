@@ -7,9 +7,7 @@ use App\Models\Promociones;
 class AdminPromociones
 {
 
-    function __construct()
-    {
-        echo "Instancia AdminPromociones creada \n";
+    function __construct(){
     }
 
     public function CrearPromocion($nombre, $tipo, $valor, $estado, $fechaini, $fechafin, $descrip)

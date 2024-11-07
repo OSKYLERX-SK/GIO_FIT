@@ -33,12 +33,12 @@
     <div class="vistas">
         <div id="vistascontainer">
             <h1>INFORMACION</h1>
-            <brr>
-                <h2>Nombre: {{$nombre}}</h2><br>
-                <h2>Correo: {{$correo}}</h2><br>
-                <h2>Telefono: {{$telefono}}</h2><br>
-                <h2>Sexo: {{$sexo}}</h2><br>
-                <h2>ID: {{$ID}}</h2><br>
+            <br>
+                Nombre: {{$nombre}}<br>
+                Correo: {{$correo}}<br>
+                Telefono: {{$telefono}}<br>
+                Sexo: {{$sexo}}<br>
+                ID: {{$ID}}<br>
         </div>
     </div>
 
@@ -69,11 +69,11 @@
     function informacion() {
         const container = document.getElementById("vistascontainer");
         container.innerHTML = ` <h1>INFORMACION</h1><br>
-        <h2>Nombre: {{$nombre}}</h2><br>
-        <h2>Correo: {{$correo}}</h2><br> 
-        <h2>Telefono: {{$telefono}}</h2><br>
-        <h2>Sexo: {{$sexo}}</h2><br>
-        <h2>ID: {{$ID}}</h2><br>`;
+        Nombre: {{$nombre}}<br>
+        Correo: {{$correo}}<br> 
+        Telefono: {{$telefono}}<br>
+        Sexo: {{$sexo}}<br>
+        ID: {{$ID}}<br>`;
     }
 
     function registrar() {
@@ -118,7 +118,7 @@
                                 <td>${pago.Metodo_de_pago}</td>
                               </tr>`;
                 }
-                cuerpo = `<h2>Lista de Pagos</h2>
+                cuerpo = `Lista de Pagos
                         <table>
                             <thead>
                                 <tr>

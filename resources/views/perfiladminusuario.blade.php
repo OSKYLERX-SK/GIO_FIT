@@ -34,12 +34,12 @@
     <div class="vistas">
         <div id="vistascontainer">
             <h1>INFORMACION</h1>
-            <brr>
-                <h2>Nombre: {{$nombre}}</h2><br>
-                <h2>Correo: {{$correo}}</h2><br>
-                <h2>Telefono: {{$telefono}}</h2><br>
-                <h2>Sexo: {{$sexo}}</h2><br>
-                <h2>ID: {{$ID}}</h2><br>
+            <br>
+                Nombre: {{$nombre}}<br>
+                Correo: {{$correo}}<br>
+                Telefono: {{$telefono}}<br>
+                Sexo: {{$sexo}}<br>
+                ID: {{$ID}}<br>
         </div>
     </div>
 
@@ -70,19 +70,19 @@
     function informacion() {
         const container = document.getElementById("vistascontainer");
         container.innerHTML = ` <h1>INFORMACION</h1><br>
-                <h2>Nombre: {{$nombre}}</h2><br> 
-                <h2>Correo: {{$correo}}</h2><br> 
-                <h2>Telefono: {{$telefono}}</h2><br>
-                <h2>Sexo: {{$sexo}}</h2><br>
-                <h2>ID: {{$ID}}</h2> `;
+                                Nombre: {{$nombre}}<br> 
+                                Correo: {{$correo}}<br> 
+                                Telefono: {{$telefono}}<br>
+                                Sexo: {{$sexo}}<br>
+                                ID: {{$ID}} `;
     }
 
     function registrar() {
         const container = document.getElementById("vistascontainer");
         container.innerHTML = `  <h1>REGISTRAR USUARIO</h1> <br>
-                    <p>{{$info}}</p> 
-                    <form action="/perfiladmin/usuario" method="post">
+                    <form action="/perfiladmin/usuario" method="post" id="formulario">
                     
+                    <p id="info">{{$info}}</p> 
                     <label for="ID">ID:</label>
                     <input type="text" id="ID" name="ID" placeholder="ID" required>
 
@@ -119,9 +119,7 @@
                         </label>
                     </div>
 
-                    <input type="hidden" id="AdminID" name="AdminID" value="{{$ID}}" > <!-- modificaaaaar -->
-                    <input type="hidden" name="Peticion" id="Peticion" value="Registrar">
-                    <button type="button" onclick="enviar(Registrar)">REGISTRAR</button> 
+                    <button type="button" onclick="enviar('Registrar')">REGISTRAR</button> 
                     </form>`;
     }
 
@@ -129,11 +127,12 @@
         const container = document.getElementById("vistascontainer");
         
         container.innerHTML = ` <h1>EDITAR USUARIO</h1> <br>
-        				<p>{{$info}}</p> 
-                <form action="/perfiladmin/usuario" method="post">
+                <form action="/perfiladmin/usuario" method="post" id="formulario">
                     
+        			<p id="info">{{$info}}</p> 
                     <label for="ID">ID:</label>
                     <input type="text" id="ID" name="ID" placeholder="ID" required>
+                    <button type="hidden" onclick="enviar('EditarGet')" id="editarget">BUSCAR</button>
                     
                     <label for="Correo">Correo Electrónico:</label>
                     <input type="email" id="Correo" name="Correo" placeholder="ejemplo@dominio" required>
@@ -156,21 +155,20 @@
                             <input type="radio" name="Sexo" value="F">Femenino
                         </label>
                     </div>
-
-                    <input type="hidden" name="AdminID" id="AdminID" value="{{$ID}}">
-                    <input type="hidden" name="Peticion" id="Peticion" value="Editar">
                     
-                    <button type="button" onclick="enviar('Editar')" >EDITAR</button>
+                    <button type="hidden" onclick="enviar('EditarPost')" id="editarpost">EDITAR</button>
                 </form> `; //U de Update
     }
 
     function eliminar(){
         const container = document.getElementById("vistascontainer");
         container.innerHTML = ` <h1>ELIMINAR USUARIO</h1>
-                                <p> {{$info}} </p>
-                                <input type="hidden" name="_token" value="${csrfToken}">
-                                <input type="text" id="ID" name="ID" placeholder="ID">
-                                <button type="button" onclick="enviar('Eliminar')" >ELIMINAR</button>
+                                <form action="/perfiladmin/usuario" method="post" id="formulario">
+                                    <p id="info"> {{$info}} </p>
+                                    <label for="ID">Usuario a eliminar: </label>
+                                    <input type="text" id="ID" name="ID" placeholder="ID">
+                                    <button type="button" onclick="enviar('Eliminar')" >ELIMINAR</button>
+                                </form>
                                  `; //D de Delete
     }
 
@@ -189,14 +187,32 @@
 			switch (peticion){
 				case 'Registrar':
 					data['ClienteID']= document.getElementById('ID').value;
-          data['Nombre']= document.getElementById('Nombre').value;
+                    data['Nombre']= document.getElementById('Nombre').value;
 					data['Telefono']= document.getElementById('Telefono').value;
 					data['Correo']= document.getElementById('Correo').value;
 					data['Fecha_nacimiento']= document.getElementById('Fecha_nacimiento').value;
-					
+					data['Contrasena']= document.getElementById('Contrasena').value;
+					data['Sexo'] = document.querySelector('input[name="Sexo"]:checked')?.value;
+
+                    const Seleccionados = document.querySelectorAll('input[name="Roles[]"]:checked');
+                    const rolesSeleccionados = [];
+                    Seleccionados.forEach(function(checkbox) {
+                        rolesSeleccionados.push(checkbox.value);
+                    });
+                    data['Roles'] = rolesSeleccionados;
 					break;
 					
-				case 'Editar':
+				case 'EditarPost':
+					data['ClienteID']= document.getElementById('ID').value;
+                    data['Nombre']= document.getElementById('Nombre').value;
+					data['Telefono']= document.getElementById('Telefono').value;
+					data['Correo']= document.getElementById('Correo').value;
+					data['Fecha_nacimiento']= document.getElementById('Fecha_nacimiento').value;
+					data['Sexo'] = document.querySelector('input[name="Sexo"]:checked')?.value;
+					break;
+
+                case 'EditarGet':
+					data['ClienteID']= document.getElementById('ID').value;
 					break;
 					
 				case 'Eliminar':
@@ -214,7 +230,12 @@
            'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
         },
         success: function(response) {
-                console.log('Éxito:', response);
+                let recibido = JSON.parse(response);
+                console.log('Éxito:', recibido);
+                const formulario = document.getElementById('formulario');
+                const infoparrafo = document.getElementById('info');
+                infoparrafo.innerText = recibido['info'];
+                formulario.reset();
         },
         error: function(xhr, status, error) {
                 console.error('Error:', error);

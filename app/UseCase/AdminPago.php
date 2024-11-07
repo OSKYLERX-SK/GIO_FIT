@@ -7,7 +7,6 @@ use App\Models\Pago;
 class AdminPago{
     
     function __construct(){
-        echo "Instancia AdminPago creada";
     }
 
     public function CrearPago($metodopago, $fecha, $monto, $clienteid, $adminid, $promoid, $suscripid){

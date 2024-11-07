@@ -7,7 +7,6 @@ use App\Models\Comprobante;
 class AdminComprobante{
 
     function __construct(){
-        echo "Instancia AdminComprobante creada \n";
     }
 
     public function CrearComprobante($monto,$fecha_ini,$fecha_fin, $susid, $pagoid, $clienteid, $promoid){

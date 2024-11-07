@@ -55,18 +55,18 @@ class UsuarioController extends Controller
         $datosusuario = $request->all();
         $contrasena = $datosusuario['Contrasena'];
         $roles = $datosusuario['Roles'];
-        $adminid = $datosusuario['AdminID'];
+        $adminid = $datosusuario['ID'];
         $ID = $datosusuario['ClienteID'];
 
         //--------------validacion----------------------
-        $existeusuario = Usuario::findOrFail($ID);
+        $existeusuario = Usuario::find($ID);
         if ($existeusuario){
             $info = "Error - Usuario con ese ID ya existe";
             $response = [
                 'ID' => $adminid,
                 'info' =>$info,
             ];
-            echo $response;
+            echo json_encode($response);
             return view('perfiladminusuario',compact('ID','info'));
         }
         //----------------------------------------------
@@ -111,7 +111,7 @@ class UsuarioController extends Controller
                 'info' =>$info,
             ];
 
-            echo $response;
+            echo json_encode($response);
             return view('perfiladminusuario',compact('ID','info'));
         }
 
@@ -139,8 +139,8 @@ class UsuarioController extends Controller
             'ID' => $adminid,
             'info' =>"Registro exitoso",
         ];
-        echo $response;
-        return view('perfiladminusuario',compact('ID','info'));
+        echo json_encode($response);
+        //return view('perfiladminusuario',compact('ID','info'));
     }
 
 
@@ -158,7 +158,7 @@ class UsuarioController extends Controller
         $response = [
             'info' => $info,
         ];
-        echo $response;
+        echo json_encode($response);
     } 
 
     public function editar(Request $request){
@@ -174,7 +174,7 @@ class UsuarioController extends Controller
             'info' => $info,
             'usuario' => $usuario,
         ];
-        echo $response;
+        echo json_encode($response);
     }
 
     public function listar(Request $request){
@@ -192,7 +192,7 @@ class UsuarioController extends Controller
             'info' => $info,
             'usuarios' => $usuarios,
         ];
-        echo $response;
+        echo json_encode($response);
     }
 
 }

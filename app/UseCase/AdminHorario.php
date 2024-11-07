@@ -7,7 +7,6 @@ use App\Models\Horario;
 class AdminHorario{
     
     function __construct(){
-        echo "Instancia AdminHorario creada \n";
     }
 
     public function CrearHorario($dia, $horaini, $horafin, $disciid){

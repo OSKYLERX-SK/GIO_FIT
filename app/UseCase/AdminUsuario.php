@@ -6,9 +6,7 @@ use App\Models\Usuario;
 
 class AdminUsuario{
 
-    public function __construct()
-    {
-        echo "Instancia de AdminUsuario creada \n";
+    public function __construct(){
     }
     
     public function CrearUsuario($id, $nombre, $telefono, $correo, $rola,

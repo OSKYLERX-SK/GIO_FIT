@@ -5,7 +5,6 @@ use App\Models\Antecedentes;
 
 class AdminAntecedentes{
     function __construct(){
-        echo "Instancia AdminAntecedentes creada \n";
     }
 
     public function CrearAntecedente($fecha, $historial, $observaciones, $recomendaciones, $clienteid, $nutricionistaid){

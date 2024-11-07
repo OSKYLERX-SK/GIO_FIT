@@ -33,13 +33,14 @@
         <div id="vistascontainer">
             <h1>INFORMACION</h1>
             <br>
-            <h2>NOMBRE: {{ $nombre }}</h2><br>
-            <h2>CORREO: {{ $correo }}</h2><br>
-            <h2>TELEFONO: {{ $telefono }}</h2><br>
-            <h2>SEXO: {{ $sexo }}</h2><br>
-            <h2>ID: {{ $ID }}</h2><br>
+                Nombre: {{$nombre}}<br>
+                Correo: {{$correo}}<br>
+                Telefono: {{$telefono}}<br>
+                Sexo: {{$sexo}}<br>
+                ID: {{$ID}}<br>
         </div>
     </div>
+    
 </body>
 
 <script>

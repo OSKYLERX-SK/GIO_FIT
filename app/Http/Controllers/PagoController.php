@@ -23,19 +23,19 @@ class PagoController extends Controller{
         $id = $datos['ID'];
         switch($peticion){
             case 'R':
-                registrar($request);
+                $this->registrar($request);
                 break;
             
             case 'U':
-                editar();
+                $this->editar($request);
                 break;
 
             case 'D':
-                eliminar();
+                $this->eliminar($request);
                 break;
             
             case 'S':
-                mostrarusuarios();
+                $this->listar($request);
                 break;
         }
     }
@@ -99,6 +99,18 @@ class PagoController extends Controller{
         }
         $admincomprobante->CrearComprobante($monto, $fecha_ini, 
                                             $fecha_fin, $susid, $pagoid, $clienteid, $promoid);
+    }
+
+    public function editar(Request $request){
+        
+    }
+
+    public function eliminar(Request $request){
+        
+    }
+
+    public function listar(Request $request){
+        
     }
     
 }

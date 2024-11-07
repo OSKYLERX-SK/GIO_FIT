@@ -5,7 +5,6 @@ use App\Models\Disciplina;
 
 class AdminDisciplina{
     function __construct(){
-        echo "Instancia AdminDisciplina creada \n";
     }
 
     public function CrearDisciplina($nombre, $grupo, $cupo, $salaid){

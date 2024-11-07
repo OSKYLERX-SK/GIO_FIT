@@ -5,9 +5,8 @@ use App\Models\Promociones;
 use App\Models\Suscripcion;
 
 class AdminSuscripcion{
-    function __construct()
-    {
-        echo "Instancia AdminSuscripcion creada \n";
+    
+    function __construct(){
     }
 
     public function CrearSuscripcion($mem, $plan, $descripcion, $precio){

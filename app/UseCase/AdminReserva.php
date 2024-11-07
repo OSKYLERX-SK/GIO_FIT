@@ -7,7 +7,6 @@ use App\Models\Reserva;
 class AdminReserva{
 
     function __construct(){
-        echo "Instancia AdminReserva creada \n";
     }
 
     public function CrearReserva($fecha, $estado, $clientid, $disciid, $comproid){

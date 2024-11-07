@@ -6,9 +6,7 @@ use App\Models\Perfil;
 
 class AdminPerfil {
 
-    public function __construct()
-    {
-        echo "Instancia de AdminPerfil creada \n";
+    public function __construct(){
     }
 
     public function CrearPerfil($tipo, $estado, $contrasena, $usuarioid, $adminid){
