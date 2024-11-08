@@ -37,7 +37,11 @@ class UsuarioController extends Controller
                 $this->eliminar($request);
                 break;
 
-            case 'Editar':
+            case 'Editarpost':
+                $this->editar($request);
+                break;
+            
+            case 'Editarget':
                 $this->editar($request);
                 break;
 
@@ -147,9 +151,9 @@ class UsuarioController extends Controller
     public function eliminar(Request $request){
         $datos = $request->all();
         $ID = $datos['ID'];
-        $usuario = Usuario::findOrFail($ID);
+        $usuario = Usuario::find($ID);
         if ($usuario){
-            $usuario->ID = -($ID);
+            $usuario->ID = $ID;
             $usuario->save();
             $info = 'Usuario eliminado exitosamente';
         }else{
@@ -164,7 +168,7 @@ class UsuarioController extends Controller
     public function editar(Request $request){
         $datos = $request->all();
         $ID = $datos['ID'];
-        $usuario = Usuario::findOrFail($ID);
+        $usuario = Usuario::find($ID);
         if (!$usuario){
             $info = 'Error - Usuario no existe';
         }else{
@@ -173,16 +177,16 @@ class UsuarioController extends Controller
         $response = [
             'info' => $info,
             'usuario' => $usuario,
+            'Peticion' => 'Editarget',
+            'ID' => $datos['ID'],
         ];
         echo json_encode($response);
     }
 
     public function listar(Request $request){
         $datos = $request->all();
-        $pagina = $datos['Pagina'];
-        $cantidad = $datos['Cantidad'];
 
-        $usuarios = Usuario::paginate($cantidad);
+        $usuarios = Usuario::where('ID','>',0)->get();
         if ($usuarios){
             $info = '';
         }else{
@@ -191,6 +195,8 @@ class UsuarioController extends Controller
         $response = [
             'info' => $info,
             'usuarios' => $usuarios,
+            'Peticion' => 'Listar',
+            'ID' => $datos['ID'],
         ];
         echo json_encode($response);
     }

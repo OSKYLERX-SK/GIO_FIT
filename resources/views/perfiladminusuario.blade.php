@@ -173,7 +173,30 @@
     }
 
     function ver(){
-        const container = document.getElementById("vistascontainer");
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `<div class="table-container">
+                            <h2>LISTA USUARIOS</h2>
+                            <p id="info">{{$info}}</p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Correo</th>
+                                        <th>Telefono</th>
+                                        <th>Sexo</th>
+                                        <th>FechaNacimiento</th>
+                                        <th>RolA</th>
+                                        <th>RolC</th>
+                                        <th>RolI</th>
+                                        <th>RolN</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodycontent">
+
+                                </tbody>
+                            </table>
+                          </div>`
         enviar('Listar');
     }
     
@@ -216,6 +239,7 @@
 					break;
 					
 				case 'Eliminar':
+					data['ClienteID']= document.getElementById('ID').value;
 					break;
 					
 				case 'Listar':
@@ -232,15 +256,45 @@
         success: function(response) {
                 let recibido = JSON.parse(response);
                 console.log('Éxito:', recibido);
-                const formulario = document.getElementById('formulario');
-                const infoparrafo = document.getElementById('info');
-                infoparrafo.innerText = recibido['info'];
-                formulario.reset();
+                if (recibido['Peticion']=='Listar'){
+                    listarusuario(recibido['usuarios']);
+                }else{
+                    const formulario = document.getElementById('formulario');
+                    const infoparrafo = document.getElementById('info');
+                    infoparrafo.innerText = recibido['info'];
+                    formulario.reset();
+                }
         },
         error: function(xhr, status, error) {
                 console.error('Error:', error);
         }
       });
+    }
+
+    function listarusuario(datos){
+        const container = document.getElementById('tbodycontent');
+        cuerpo = '';
+        console.log(datos);
+        if (Array.isArray(datos)){
+            for (let i=0;i<datos.length;i++){
+                let usuario = datos[i];
+                cuerpo += `
+                    <tr>
+                        <td>${usuario['ID']}</td>
+                        <td>${usuario['Nombre']}</td>
+                        <td>${usuario['Correo']}</td>
+                        <td>${usuario['Telefono']}</td>
+                        <td>${usuario['Sexo']}</td>
+                        <td>${usuario['Fecha_Nacimiento']}</td>
+                        <td>${usuario['RolA']}</td>
+                        <td>${usuario['RolC']}</td>
+                        <td>${usuario['RolI']}</td>
+                        <td>${usuario['RolN']}</td>
+                    </tr>               
+                `;
+            }
+        }
+        container.innerHTML = cuerpo;
     }
 
 </script>
