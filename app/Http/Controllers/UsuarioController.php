@@ -37,11 +37,11 @@ class UsuarioController extends Controller
                 $this->eliminar($request);
                 break;
 
-            case 'Editarpost':
+            case 'EditarPost':
                 $this->editar($request);
                 break;
             
-            case 'Editarget':
+            case 'EditarGet':
                 $this->editar($request);
                 break;
 
@@ -153,7 +153,7 @@ class UsuarioController extends Controller
         $ID = $datos['ID'];
         $usuario = Usuario::find($ID);
         if ($usuario){
-            $usuario->ID = $ID;
+            $usuario->ID = -$ID;
             $usuario->save();
             $info = 'Usuario eliminado exitosamente';
         }else{
@@ -167,20 +167,40 @@ class UsuarioController extends Controller
 
     public function editar(Request $request){
         $datos = $request->all();
-        $ID = $datos['ID'];
+        $ID = $datos['ClienteID'];
         $usuario = Usuario::find($ID);
-        if (!$usuario){
-            $info = 'Error - Usuario no existe';
-        }else{
-            $info = '';
+        switch ($datos['Peticion']){
+            case 'EditarGet':
+                if (!$usuario){
+                    $info = 'Error - Usuario no existe';
+                }else{
+                    $info = 'Usuario encontrado';
+                }
+                $response = [
+                    'info' => $info,
+                    'usuario' => $usuario,
+                    'Peticion' => 'EditarGet',
+                    'ID' => $datos['ID'],
+                ];
+                echo json_encode($response);
+                break;
+
+            case 'EditarPost':
+                $usuario->Nombre = $datos['Nombre']; 
+                $usuario->Telefono = $datos['Telefono'];
+                $usuario->Sexo = $datos['Sexo'];
+                $usuario->Fecha_Nacimiento = $datos['Fecha_nacimiento'];
+                $usuario->Correo = $datos['Correo'];
+                $usuario->save();
+
+                $response = [
+                    'info' => 'Editado exitosamente',
+                    'Peticion' => 'EditarPost',
+                    'ID' => $datos['ID'],
+                ];
+                echo json_encode($response);
+                break;
         }
-        $response = [
-            'info' => $info,
-            'usuario' => $usuario,
-            'Peticion' => 'Editarget',
-            'ID' => $datos['ID'],
-        ];
-        echo json_encode($response);
     }
 
     public function listar(Request $request){
