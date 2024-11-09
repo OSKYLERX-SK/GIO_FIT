@@ -190,7 +190,7 @@ class UsuarioController extends Controller
                 echo json_encode($response);
                 break;
 
-            case 'EditarPut':
+            case 'EditarPost':
                 $usuario->Nombre = $datos['Nombre']; 
                 $usuario->Telefono = $datos['Telefono'];
                 $usuario->Sexo = $datos['Sexo'];
