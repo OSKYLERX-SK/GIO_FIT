@@ -191,16 +191,15 @@ class UsuarioController extends Controller
                 break;
 
             case 'EditarPost':
-                $usuario->Nombre = $datos['Nombre']; 
-                $usuario->Telefono = $datos['Telefono'];
-                $usuario->Sexo = $datos['Sexo'];
-                $usuario->Fecha_Nacimiento = $datos['Fecha_nacimiento'];
-                $usuario->Correo = $datos['Correo'];
-                $usuario->save();
+                $adminusuario = new AdminUsuario();
+                $adminusuario->ActualizarUsuario($usuario['ID'],$datos['Nombre'],$datos['Telefono'],$datos['Correo'],
+                                                $usuario['RolA'],$usuario['RolC'],$usuario['RolI'],$usuario['RolN'],$datos['Fecha_nacimiento'],$datos['Sexo']);
+
                 $response = [
                     'info' => 'Editado exitosamente',
                     'Peticion' => 'EditarPost',
                     'ID' => $datos['ID'],
+                    'usuario' => $usuario,
                 ];
                 echo json_encode($response);
                 break;

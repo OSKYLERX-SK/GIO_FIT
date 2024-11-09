@@ -182,7 +182,7 @@
 			let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 			let data = {
 				'_token': token,
-				'ID': {{$ID}},
+				'ID': '{{$ID}}',
 				'Peticion': peticion,
 			};
 			switch (peticion){
@@ -203,7 +203,7 @@
                     data['Roles'] = rolesSeleccionados;
 					break;
 					
-				case 'EditarPut':
+				case 'EditarPost':
 					data['ClienteID']= document.getElementById('ID').value;
                     data['Nombre']= document.getElementById('Nombre').value;
 					data['Telefono']= document.getElementById('Telefono').value;
@@ -242,6 +242,9 @@
                     case 'EditarGet':
                         if (recibido['usuario']){
                             editarget(recibido['usuario']);
+                        }else{
+                            let infoparrafo = document.getElementById('info');
+                            infoparrafo.innerText = recibido['info'];
                         }
                         break;
 

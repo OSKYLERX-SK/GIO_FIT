@@ -45,7 +45,7 @@
 
 <script>
     function showform($num) {
-        $ID = {{$ID}};
+        $ID = '{{$ID}}';
         switch ($num) {
             case 1:
                 info();
