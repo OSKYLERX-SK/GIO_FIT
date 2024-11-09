@@ -8,6 +8,8 @@ use App\UseCase\AdminPerfil;
 use App\UseCase\AdminTipo;
 use Illuminate\Http\Request;
 
+use function Illuminate\Log\log;
+
 class UsuarioController extends Controller
 {
     //
@@ -36,7 +38,7 @@ class UsuarioController extends Controller
             case 'Eliminar':
                 $this->eliminar($request);
                 break;
-
+    
             case 'EditarPost':
                 $this->editar($request);
                 break;
@@ -150,7 +152,7 @@ class UsuarioController extends Controller
 
     public function eliminar(Request $request){
         $datos = $request->all();
-        $ID = $datos['ID'];
+        $ID = $datos['ClienteID'];
         $usuario = Usuario::find($ID);
         if ($usuario){
             $usuario->ID = -$ID;
@@ -161,6 +163,8 @@ class UsuarioController extends Controller
         }
         $response = [
             'info' => $info,
+            'Peticion' => 'Eliminar',
+            'ID' => $datos['ID'],
         ];
         echo json_encode($response);
     } 
@@ -169,6 +173,7 @@ class UsuarioController extends Controller
         $datos = $request->all();
         $ID = $datos['ClienteID'];
         $usuario = Usuario::find($ID);
+
         switch ($datos['Peticion']){
             case 'EditarGet':
                 if (!$usuario){
@@ -185,14 +190,13 @@ class UsuarioController extends Controller
                 echo json_encode($response);
                 break;
 
-            case 'EditarPost':
+            case 'EditarPut':
                 $usuario->Nombre = $datos['Nombre']; 
                 $usuario->Telefono = $datos['Telefono'];
                 $usuario->Sexo = $datos['Sexo'];
                 $usuario->Fecha_Nacimiento = $datos['Fecha_nacimiento'];
                 $usuario->Correo = $datos['Correo'];
                 $usuario->save();
-
                 $response = [
                     'info' => 'Editado exitosamente',
                     'Peticion' => 'EditarPost',

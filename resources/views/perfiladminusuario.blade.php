@@ -132,7 +132,7 @@
         			<p id="info">{{$info}}</p> 
                     <label for="ID">ID:</label>
                     <input type="text" id="ID" name="ID" placeholder="ID" required>
-                    <button type="hidden" onclick="enviar('EditarGet')" id="editarget">BUSCAR</button>
+                    <button type="button" onclick="enviar('EditarGet')" id="editarget">BUSCAR</button>
                 
                 </form>
                     `; //U de Update
@@ -203,7 +203,7 @@
                     data['Roles'] = rolesSeleccionados;
 					break;
 					
-				case 'EditarPost':
+				case 'EditarPut':
 					data['ClienteID']= document.getElementById('ID').value;
                     data['Nombre']= document.getElementById('Nombre').value;
 					data['Telefono']= document.getElementById('Telefono').value;
@@ -228,7 +228,7 @@
       	type: 'post',
       	contentType: 'application/json',
       	data: JSON.stringify(data),
-				headers: {
+		headers: {
            'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
         },
         success: function(response) {
@@ -286,14 +286,15 @@
     }
 
     function editarget(usuario){
-        const container = document.getElementByID('vistascontainer');
+        const container = document.getElementById("vistascontainer");
         container.innerHTML = `
                 <h1>EDITAR USUARIO</h1> <br>
                 <form action="/perfiladmin/usuario" method="post" id="formulario">
                     
         			<p id="info">{{$info}}</p> 
                     <label for="ID">ID:</label>
-                    <input type="text" id="ID" name="ID" placeholder="ID" required>
+                    <input type="text" id="ID" name="ID" placeholder="ID" value="${usuario['ID']}" required>
+
                     <label for="Nombre">Nombre:</label>
                     <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" value="${usuario['Nombre']}" required>
                     
@@ -302,9 +303,6 @@
                     
                     <label for="Telefono">Telefono:</label>
                     <input type="tel" id="Telefono" name="Telefono" placeholder="Ejm. 71234567" value="${usuario['Telefono']}" required>
-                    
-                    <label for="Contrasena">Contraseña:</label>
-                    <input type="password" id="Contrasena" name="Contrasena" placeholder="Contrasena" required>
                     
                     <label for="Fecha_nacimiento">Fecha de Nacimiento:</label>
                     <input type="date" id="Fecha_nacimiento" name="Fecha_nacimiento" value="${usuario['Fecha_Nacimiento']}" required>
@@ -320,11 +318,17 @@
                     </div>
 
                     <button type="button" onclick="enviar('EditarPost')">EDITAR</button> 
-                    
                 
                 </form>
 
         `;
+        let checkboxes = document.getElementsByName('Sexo');
+        checkboxes.forEach(checkbox => checkbox.checked = false);
+        if (usuario['Sexo']=='M'){
+            checkboxes[0].checked = true;
+        }else{
+            checkboxes[1].checked = true;
+        }
     }
 
 </script>
