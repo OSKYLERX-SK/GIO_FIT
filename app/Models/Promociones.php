@@ -11,6 +11,7 @@ class Promociones extends Model
 
     protected $table = 'PROMOCIONES';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Nombre', 

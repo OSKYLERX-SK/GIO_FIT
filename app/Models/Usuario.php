@@ -15,6 +15,8 @@ class Usuario extends Model
 
     public $timestamps = false;
 
+    protected $primaryKey = 'ID';
+
     protected $fillable = [
         'ID',
         'Nombre',
@@ -39,6 +41,8 @@ class Cliente extends Model
 
     public $timestamps = false;
 
+    protected $primaryKey = 'ID';
+
     protected $fillable = [
         'ID',
         'Suscripcion',
@@ -56,6 +60,8 @@ class Instructor extends Model
 
     public $timestamps = false;
 
+    protected $primaryKey = 'ID';
+
     protected $fillable = [
         'ID',
         'Especialidad',
@@ -72,6 +78,8 @@ class Administrativo extends Model
 
     public $timestamps = false;
 
+    protected $primaryKey = 'ID';
+
     protected $fillable = [
         'ID',
         'Cargo',
@@ -86,6 +94,8 @@ class Nutricionista extends Model
     protected $table = 'NUTRICIONISTA';
 
     public $timestamps = false;
+
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'ID',

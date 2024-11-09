@@ -11,6 +11,7 @@ class Reserva extends Model
 
     protected $table = 'RESERVA';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Fecha',

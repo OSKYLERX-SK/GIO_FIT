@@ -13,6 +13,8 @@ class Antecedentes extends Model
 
     public $timestamps = false;
 
+    protected $primaryKey = 'ID';
+
     protected $fillable = [
         'Fecha',
         'Diagnostico',

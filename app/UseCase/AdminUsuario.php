@@ -32,7 +32,7 @@ class AdminUsuario{
     }
 
     public function ActualizarUsuario($id, $nombre, $telefono, $correo, $rola,
-    $rolc, $roli, $roln, $fechanac, $sexo){
+                                        $rolc, $roli, $roln, $fechanac, $sexo){
         $usuario = Usuario::findOrFail($id);
         info($id);
         $usuario->Nombre = $nombre;
@@ -45,6 +45,6 @@ class AdminUsuario{
         $usuario->Fecha_nacimiento = $fechanac;
         $usuario->Sexo = $sexo;
         $usuario->save();
-
+        info($usuario);
     }
 }

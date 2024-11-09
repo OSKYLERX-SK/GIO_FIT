@@ -11,6 +11,7 @@ class Comprobante extends Model
 
     protected $table = 'COMPROBANTE';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Monto',

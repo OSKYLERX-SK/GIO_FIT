@@ -13,6 +13,8 @@ class Seguimiento extends Model
     
     public $timestamps = false;
 
+    protected $primaryKey = 'ID';
+
     protected $fillable = [
         'Fecha',
         'Observaciones',

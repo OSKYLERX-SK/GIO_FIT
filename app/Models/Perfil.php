@@ -11,6 +11,7 @@ class Perfil extends Model
 
     protected $table = 'PERFIL';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
             'Tipo',
