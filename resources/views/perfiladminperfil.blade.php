@@ -65,24 +65,97 @@
     }
 
     function informacion(){
-
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = ` <h1>INFORMACION</h1><br>
+                                    Nombre: {{$nombre}}<br>
+                                    Correo: {{$correo}}<br>
+                                    Telefono: {{$telefono}}<br>
+                                    Sexo: {{$sexo}}<br>
+                                    ID: {{$ID}}<br>`;
     }
 
     function registrar(){
-        
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `   <h1>REGISTRAR PERFIL</h1> <br>
+                    <form action="/perfiladmin/perfil" method="post" id="formulario">
+
+                        <p id="info">{{$info}}</p> 
+                        <label for="ID">ID:</label>
+                        <input type="text" id="ID" name="ID" placeholder="ID" required>
+
+                        <button type="button" onclick="enviar('RegistrarGet')">BUSCAR</button> 
+
+                    </form> `;
     }
 
     function editar(){
-        
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `   <h1>EDITAR PERFIL</h1> <br>
+                    <form action="/perfiladmin/perfil" method="post" id="formulario">
+
+                        <p id="info">{{$info}}</p> 
+                        <label for="ID">ID:</label>
+                        <input type="text" id="ID" name="ID" placeholder="ID" required>
+
+                        <button type="button" onclick="enviar('EditarGet')">BUSCAR</button> 
+                        
+                    </form> `;
     }
 
     function eliminar(){
-        
+        const container = document.getElementById('vistascontainer');
+        container.innerHTMl = ` <h1>ELIMINAR PERFIL</h1>
+                                <form method='post' action='perfiladmin/perfil' id=formulario>
+                                    <p id='info'> {{$info}} </p>
+                                    <label for='ID'>ID:
+                                        <input id='ID' name='ID' placeholder='ID USUARIO' required>
+                                    </label>
+
+                                    <button type='button' onclick='enviar('EliminarGet')'>BUSCAR</button>
+                                </form>`;
     }
 
     function listar(){
-        
+        const container = document.getElementById('vistascontainer');
+        enviar('Listar');
     }
+
+    function enviar(peticion){
+        const container = document.getElementById(vistascontainer);
+        let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        let data = {
+            'ID' : '{{$ID}}',
+            'Peticion' : peticion,
+            '_token' : token,
+        }
+        switch (peticion){
+            case 'RegistrarGet':
+                registrarget();
+                break;
+
+            case 'RegistrarPost':
+                break;
+
+            case 'Listar': 
+                break;
+
+            case 'EditarGet':
+                break;
+
+            case 'EditarPost':
+                break;
+
+            case 'EliminarGet':
+                break;
+
+            case 'EliminarPost':
+                break;
+
+            case 'Listar': 
+                break;
+        }
+    }
+
 </script>
 
 </html>
