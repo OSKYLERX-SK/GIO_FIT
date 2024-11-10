@@ -22,10 +22,10 @@
 
         <div class="botones">
             <button onclick="showform(1)">INFORMACION</button>
-            <button onclick="showform(2)">REGISTRAR USUARIO</button>
-            <button onclick="showform(3)">EDITAR USUARIO</button>
-            <button onclick="showform(4)">ELIMINAR USUARIO</button>
-            <button onclick="showform(5)">VER USUARIO</button>
+            <button onclick="showform(2)">REGISTRAR PERFIL</button>
+            <button onclick="showform(3)">EDITAR PERFIL</button>
+            <button onclick="showform(4)">ELIMINAR PERFIL</button>
+            <button onclick="showform(5)">VER PERFIL</button>
         </div>
     </div>
 
@@ -45,26 +45,43 @@
 
 <script>
     function showform(number) {
-        const formcontainer = document.getElementById('vistascontainer');
-        formbody = '';
         switch (number) {
             case 1:
-                formbody = informacion();
+                informacion();
                 break;
             case 2:
-                formbody = registrar();
+                registrar();
                 break;
             case 3:
-                formbody = editar();
+                editar();
                 break;
             case 4:
-                formbody = eliminar();
+                eliminar();
                 break;
             case 5:
-                formbody = ver();
+                listar();
                 break;
         }
-        formcontainer.innerHTML = formbody;
+    }
+
+    function informacion(){
+
+    }
+
+    function registrar(){
+        
+    }
+
+    function editar(){
+        
+    }
+
+    function eliminar(){
+        
+    }
+
+    function listar(){
+        
     }
 </script>
 
