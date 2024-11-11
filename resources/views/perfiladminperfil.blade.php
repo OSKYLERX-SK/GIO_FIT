@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{asset('css/styleperfiladmin.css')}}">
     <title>PerfilAdministrativo</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
@@ -122,21 +123,21 @@
 
     function enviar(peticion){
         const container = document.getElementById(vistascontainer);
+        let pinfo = document.getElementById('info');
         let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-        let data = {
+        let datos = {
             'ID' : '{{$ID}}',
             'Peticion' : peticion,
             '_token' : token,
         }
         switch (peticion){
             case 'RegistrarGet':
-                registrarget();
                 break;
 
             case 'RegistrarPost':
                 break;
 
-            case 'Listar': 
+            case 'Listar':
                 break;
 
             case 'EditarGet':
@@ -150,10 +151,34 @@
 
             case 'EliminarPost':
                 break;
-
-            case 'Listar': 
-                break;
         }
+        $.ajax({
+            url: 'perfiladmin/perfil',
+            type: 'post',
+            contentType: 'application/json',
+            data: JSON.stringify(datos),
+            headers: {
+                'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
+            }, success: function (response){
+                console.log(JSON.parse(response));
+                let datos = JSON.parse(response);
+                switch (datos['Peticion']){
+                    case 'Listar':
+                        listar(); 
+                        break;
+
+                    case '':
+                        break;
+
+                    default: 
+                        container.reset();
+                        pinfo.innerText = datos['info'];
+                        break;
+                }
+            }, error: function(xhr, status, error){
+                console.error('Error:', error);
+            }
+        });
     }
 
 </script>
