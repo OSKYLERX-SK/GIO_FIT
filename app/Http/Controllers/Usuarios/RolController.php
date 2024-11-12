@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Usuarios;
+
+use App\Http\Controllers\Controller;
 
 class RolController extends Controller
 {

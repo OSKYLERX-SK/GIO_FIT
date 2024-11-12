@@ -1,6 +1,6 @@
 <?php
 
-namespace App\UseCase;
+namespace App\UseCase\Usuarios;
 
 use App\Models\Administrativo;
 use App\Models\Cliente;

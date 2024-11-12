@@ -1,12 +1,14 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Usuarios;
 
+use App\Http\Controllers\Controller;
 use App\Models\Usuario;
-use App\UseCase\AdminUsuario;
-use App\UseCase\AdminPerfil;
-use App\UseCase\AdminTipo;
+use App\UseCase\Usuarios\AdminUsuario;
+use App\UseCase\Administracion\AdminPerfil;
+use App\UseCase\Usuarios\AdminTipo;
 use Illuminate\Http\Request;
+
 
 class UsuarioController extends Controller
 {

@@ -1,15 +1,16 @@
 <?php
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Administracion;
 
+use App\Http\Controllers\Controller;
 use App\Models\Pago;
 use App\Models\Promociones;
 use App\Models\Suscripcion;
-use App\UseCase\AdminComprobante;
-use App\UseCase\AdminPago;
+use App\UseCase\Administracion\AdminComprobante;
+use App\UseCase\Administracion\AdminPago;
 use DateTime;
 use Illuminate\Http\Request;
 
-use function PHPUnit\Framework\isNull;
+//use function PHPUnit\Framework\isNull;
 
 class PagoController extends Controller{
     

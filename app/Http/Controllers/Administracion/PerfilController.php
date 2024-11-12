@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Perfil;
 use App\Models\Usuario;
-use App\UseCase\AdminPerfil;
+use App\UseCase\Administracion\AdminPerfil;
 use Illuminate\Http\Request;
 
 use function Illuminate\Log\log;

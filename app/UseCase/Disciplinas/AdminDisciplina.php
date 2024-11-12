@@ -1,5 +1,5 @@
 <?php
-namespace App\Usecase;
+namespace App\Usecase\Disciplinas;
 
 use App\Models\Disciplina;
 

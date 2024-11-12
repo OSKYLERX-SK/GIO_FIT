@@ -1,5 +1,5 @@
 <?php 
-namespace App\UseCase;
+namespace App\UseCase\Administracion;
 
 use App\Models\Promociones;
 use App\Models\Suscripcion;

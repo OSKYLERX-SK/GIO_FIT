@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\UseCase;
+namespace App\UseCase\Administracion;
 use App\Models\Pago;
 
 class AdminPago{

@@ -1,5 +1,5 @@
 <?php
-namespace App\UseCase;
+namespace App\UseCase\Disciplinas;
 
 use App\Models\Sala;
 
