@@ -7,6 +7,8 @@ use App\Models\Usuario;
 use App\UseCase\AdminPerfil;
 use Illuminate\Http\Request;
 
+use function Illuminate\Log\log;
+
 class PerfilController extends Controller
 {
     public function perfilget($ID=null)
@@ -62,17 +64,20 @@ class PerfilController extends Controller
         $datos = $request->all();
         $peticion = $datos['Peticion'];
         $ID = $datos['ClienteID'];
+        log($ID);
         switch ($peticion){
             case 'RegistrarPost':
-
+                
                 break;
 
-            case 'RegistrarGet': 
-                $perfiles = Perfil::where('UsuarioID', $ID)->where('UsuarioID', '>', 0)->get();
-                if ($perfiles){
-                    $info = 'Perfil encontrado';
-                }else{
+            case 'RegistrarGet':
+                $perfiles = Perfil::where('UsuarioID', $ID)->get();
+                log($perfiles);
+                if (sizeof($perfiles)==0){
                     $info = 'Error-Usuario no existe/sin perfil(es)';
+                    $perfiles = null;
+                }else{
+                    $info = 'Perfil encontrado';
                 }
                 $response = [
                     'Perfiles' => $perfiles,

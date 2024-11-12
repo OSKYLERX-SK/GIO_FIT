@@ -155,7 +155,7 @@
         }
         switch (peticion){
             case 'RegistrarGet':
-                datos['ClienteID'] = document.getElementById('ID');
+                datos['ClienteID'] = document.getElementById('ID').value;
                 break;
 
             case 'RegistrarPost':
@@ -213,7 +213,7 @@
     function registrarget(usuarios){
         const container = document.getElementById('vistascontainer');
         //contendra el cuerpo del html
-        let tipocontent = ''; 
+        let tipocontent = `<option value=' '>N/A</option>`; 
         let tipos = {
             'A': false,
             'C': false,
@@ -222,8 +222,10 @@
         };
         //verifico los tipos de perfiles que ya 
         //existen para evitar crear repetidos
-        usuarios.foreach(usuario => tipos[usuario['Tipo']]= true);
-        for ({key, value} in tipos) {
+        usuarios.forEach(usuario => tipos[usuario['Tipo']]= true);
+
+        for (let key in tipos) {
+            console.log('llave: ' ,key, 'value: ', tipos[key]);
             let rol = '';
             switch (key){
                 case 'A':
@@ -243,21 +245,19 @@
                     break;
             }
             //si no existe se adiciona a las opciones para crear
-            if (!value){ 
+            if (!tipos[key]){ 
                 tipocontent += `<option value='${key}'> ${rol} </option>`;
             }
         }
         //si ya existen todos los perfiles 
-        if (tipocontent==''){
-            tipocontent = '<option>N/A</option>';
-        }
+
 
 
         container.innerHTML = ` <h1>REGISTRAR PERFIL</h1>
                                 <p id='info'> {{$info}} </p>
                                 <form method='post' action='perfiladmin/perfil' id='formulario'>
                                     <label for='ID'> ID:
-                                        <input type='text' id='ID' name='ID' placeholder='ID'>
+                                        <input type='text' id='ID' name='ID' placeholder='ID' value='${usuarios[0]['UsuarioID']}'>
                                     </label>
                                     <label for='Tipo'> Tipo:
                                         <select name='Tipo' id='Tipo' onchange='formmostrar()'>
@@ -273,9 +273,10 @@
     function formmostrar(){
         const select = document.getElementById('Tipo');
         const formcontent = document.getElementById('formcontent');
+
         switch (select.value){
             case 'A':
-                formcontent = `
+                formcontent.innerHTML = `
                     <label for='Cargo'> Cargo:
                         <select name='Cargo' id='Cargo'>
                             <option value='Gerente'>Gerente</option>
@@ -292,31 +293,31 @@
                         </select>
                     </label>
 
-                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>'>
+                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>
                 `;
                 break;
 
             case 'C':
-                formcontent = `
-                <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>'>
+                formcontent.innerHTML = `
+                <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>
                 `;
                 break;
 
             case 'I': 
-                formcontent = `
+                formcontent.innerHTML = `
                     <label for='Especialidad'> Especialidad:
                         <input type='text' name='Especialidad' id='Especialidad' placeholder='Especialidad'>
                     </label>
-                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>'>
+                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>
                 `;
                 break;
             
             case 'N':
-                formcontent = `
+                formcontent.innerHTML = `
                     <label for='Horario'> Horario atencion:
                         <input type='text' name='Horario' id='Horario_atencion' placeholder='Especialidad'>
                     </label>
-                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>'>
+                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>
                 `;
                 break;
 

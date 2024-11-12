@@ -8,8 +8,6 @@ use App\UseCase\AdminPerfil;
 use App\UseCase\AdminTipo;
 use Illuminate\Http\Request;
 
-use function Illuminate\Log\log;
-
 class UsuarioController extends Controller
 {
     //
@@ -211,10 +209,11 @@ class UsuarioController extends Controller
         $datos = $request->all();
 
         $usuarios = Usuario::where('ID','>',0)->get();
-        if ($usuarios){
+        if (sizeof($usuarios)!=0){
             $info = '';
         }else{
             $info = 'No hay usuarios registrados';
+            $usuarios = null;
         }
         $response = [
             'info' => $info,

@@ -89,11 +89,7 @@
         const container = document.getElementById("vistascontainer");
         const data = {
             Peticion: peticion,
-            ID: {
-                {
-                    $ID
-                }
-            },
+            ID: '{{$ID}}',
             _token: token,
         };
 

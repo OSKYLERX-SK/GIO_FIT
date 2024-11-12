@@ -97,6 +97,11 @@
     padding: 10px;
 }
 
+#vistascontainer form select{
+    width: 15%;
+    color: black;
+}
+
 #vistascontainer button{
     width: 20%;
     color: black;
