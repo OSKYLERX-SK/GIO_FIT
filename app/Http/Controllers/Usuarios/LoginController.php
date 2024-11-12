@@ -7,6 +7,8 @@ use App\Models\Perfil;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 
+use Illuminate\Support\Facades\Log;
+
 
 class LoginController extends Controller
 {
@@ -15,6 +17,7 @@ class LoginController extends Controller
         if (!$Rol) {
             $Rol = session('Rol');
         }
+        Log::info('Accedio al login con el rol',['Rol'=>$Rol]);
         return view('login', compact('Rol', 'error'));
     }
 
@@ -54,6 +57,7 @@ class LoginController extends Controller
         if ($perfil) {
             if ($contrasena == $perfil->Contrasena && $bool && $perfil->Estado=='A') {
                 $rolcontroller = new RolController();
+                Log::info('Inicio de sesion exitoso del perfil',['ID'=>$perfil->ID]);
                 return $rolcontroller->index($rol, $id);
             }
             $error = "Contraseña/Rol Incorrecto";

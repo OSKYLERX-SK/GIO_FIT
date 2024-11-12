@@ -7,7 +7,10 @@ use App\Models\Antecedentes;
 use App\Models\Comprobante;
 use App\Models\Usuario;
 use App\Models\Pago;
+//use Illuminate\Container\Attributes\Log;
 use Illuminate\Http\Request;
+
+use Illuminate\Support\Facades\Log;
 
 class ClienteController extends Controller
 {
@@ -16,6 +19,7 @@ class ClienteController extends Controller
     {
         $ID = session('ID');
         if ($ID) {
+            Log::info('Acceso a la vista del clente',['ID'=>$ID]);
             return $this->mostrardatos($ID);
         }
         $ID = '';
@@ -49,6 +53,7 @@ class ClienteController extends Controller
     public function clientepago($id)
     {
         $pagos = Pago::where('ClienteID', $id)->get();
+        Log::info('Mostrando los pagos del cliente');
         if ($pagos->isNotEmpty()) {
             echo json_encode($pagos);
         }else{
@@ -67,12 +72,14 @@ class ClienteController extends Controller
         $sexo = $bd->Sexo;
         $ID = $id;
         $info = '';
+        Log::info('Mostrando los datos del cliente');
         return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
     }
 
     public function clienteantecedente($id)
     {
         $antecedente = Antecedentes::where('ClienteID', $id)->get();
+        Log::info('Mostrando los antecedentes del cliente');
         if ($antecedente->isNotEmpty()) {
             echo json_encode($antecedente);
         }else{
@@ -83,6 +90,7 @@ class ClienteController extends Controller
     public function clientecomprobante($id)
     {
         $comprobante = Comprobante::where('ClienteID', $id)->get();
+        Log::info('Mostrando los comprobantes del cliente');
         if ($comprobante->isNotEmpty()) {
             echo json_encode($comprobante);
         }else{

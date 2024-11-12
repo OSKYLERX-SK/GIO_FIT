@@ -6,11 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 
+use Illuminate\Support\Facades\Log;
+
+
 class AdminController extends Controller
 {
     public function adminget($ID=null)
     {
         if (!$ID){
+            Log::info('Acceso del administrador',['ID'=>$ID]);
             $ID = session('ID');
         }
         if ($ID) {
@@ -36,6 +40,7 @@ class AdminController extends Controller
         $sexo = $bd->Sexo;
         $ID = $ID;
         $info = '';
+        Log::info('Mostrando datos del administrador');
         return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
     }
 

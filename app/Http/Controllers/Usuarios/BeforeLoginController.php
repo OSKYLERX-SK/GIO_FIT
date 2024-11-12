@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Log;
 
 class BeforeLoginController extends Controller
 {
-    //
+    
     public function beforeget()
     {
-        Log::info('Acceso al método beforeget en BeforeLoginController');
+        Log::info('Acceso a la vista beforelogin');
         return view('beforeLogin');
     }
 
@@ -23,7 +23,7 @@ class BeforeLoginController extends Controller
         $datos = $request->all();
         $Rol = $datos['Rol'];
 
-        Log::info('Acceso al método beforepost en BeforeLoginController', ['Rol' => $Rol]);
+        Log::info('De beforelogin obtuvo el rol del perfil', ['Rol' => $Rol]);
         return redirect('/login')->with('Rol',$Rol);
     }
 }
