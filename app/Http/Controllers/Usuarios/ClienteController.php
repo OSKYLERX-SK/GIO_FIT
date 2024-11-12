@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Usuarios;
 
+use App\Http\Controllers\Controller;
 use App\Models\Antecedentes;
-use App\Models\Cliente;
 use App\Models\Comprobante;
 use App\Models\Usuario;
 use App\Models\Pago;

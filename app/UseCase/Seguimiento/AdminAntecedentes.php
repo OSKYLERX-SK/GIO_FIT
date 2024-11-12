@@ -1,5 +1,5 @@
 <?php
-namespace App\UseCase;
+namespace App\UseCase\Seguimiento;
 
 use App\Models\Antecedentes;
 

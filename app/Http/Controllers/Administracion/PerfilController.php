@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Administracion;
 
+use App\Http\Controllers\Controller;
 use App\Models\Perfil;
 use App\Models\Usuario;
-use App\UseCase\AdminPerfil;
+use App\UseCase\Administracion\AdminPerfil;
 use Illuminate\Http\Request;
 
 class PerfilController extends Controller
