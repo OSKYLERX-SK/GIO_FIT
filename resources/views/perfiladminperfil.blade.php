@@ -45,6 +45,7 @@
 </body>
 
 <script>
+
     function showform(number) {
         switch (number) {
             case 1:
@@ -60,7 +61,7 @@
                 eliminar();
                 break;
             case 5:
-                listar();
+                ver();
                 break;
         }
     }
@@ -116,8 +117,29 @@
                                 </form>`;
     }
 
-    function listar(){
+    function ver(){
         const container = document.getElementById('vistascontainer');
+        container.innerHTML = ` 
+                            <div class="table-container">
+                                <h2>LISTA PERFILES</h2>
+                                <p id='info'>{{$info}}</p>
+                                
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Tipo</th>
+                                            <th>Estado</th>
+                                            <th>UsuarioID</th>
+                                            <th>AdminID</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbodycontent">
+
+                                    </tbody>
+                                </table>
+                          </div>
+        `;
         enviar('Listar');
     }
 
@@ -125,6 +147,7 @@
         const container = document.getElementById(vistascontainer);
         let pinfo = document.getElementById('info');
         let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
         let datos = {
             'ID' : '{{$ID}}',
             'Peticion' : peticion,
@@ -132,6 +155,7 @@
         }
         switch (peticion){
             case 'RegistrarGet':
+                datos['ClienteID'] = document.getElementById('ID');
                 break;
 
             case 'RegistrarPost':
@@ -153,7 +177,7 @@
                 break;
         }
         $.ajax({
-            url: 'perfiladmin/perfil',
+            url: '/perfiladmin/perfil',
             type: 'post',
             contentType: 'application/json',
             data: JSON.stringify(datos),
@@ -164,10 +188,15 @@
                 let datos = JSON.parse(response);
                 switch (datos['Peticion']){
                     case 'Listar':
-                        listar(); 
+                        listar(datos['Perfiles']); 
                         break;
 
-                    case '':
+                    case 'RegistrarGet':
+                        if (Array.isArray(datos['Perfiles'])){
+                            registrarget(datos['Perfiles']);
+                        }else{
+                            pinfo.innerHTML = 'Error/No existen perfiles disponibles';
+                        }
                         break;
 
                     default: 
@@ -179,6 +208,141 @@
                 console.error('Error:', error);
             }
         });
+    }
+
+    function registrarget(usuarios){
+        const container = document.getElementById('vistascontainer');
+        //contendra el cuerpo del html
+        let tipocontent = ''; 
+        let tipos = {
+            'A': false,
+            'C': false,
+            'I': false,
+            'N': false,
+        };
+        //verifico los tipos de perfiles que ya 
+        //existen para evitar crear repetidos
+        usuarios.foreach(usuario => tipos[usuario['Tipo']]= true);
+        for ({key, value} in tipos) {
+            let rol = '';
+            switch (key){
+                case 'A':
+                    rol = 'Administrativo';
+                    break;
+
+                case 'C':
+                    rol = 'Cliente';
+                    break;
+
+                case 'I':
+                    rol = 'Instructor';
+                    break;
+
+                case 'N':
+                    rol = 'Nutricionista';
+                    break;
+            }
+            //si no existe se adiciona a las opciones para crear
+            if (!value){ 
+                tipocontent += `<option value='${key}'> ${rol} </option>`;
+            }
+        }
+        //si ya existen todos los perfiles 
+        if (tipocontent==''){
+            tipocontent = '<option>N/A</option>';
+        }
+
+
+        container.innerHTML = ` <h1>REGISTRAR PERFIL</h1>
+                                <p id='info'> {{$info}} </p>
+                                <form method='post' action='perfiladmin/perfil' id='formulario'>
+                                    <label for='ID'> ID:
+                                        <input type='text' id='ID' name='ID' placeholder='ID'>
+                                    </label>
+                                    <label for='Tipo'> Tipo:
+                                        <select name='Tipo' id='Tipo' onchange='formmostrar()'>
+                                            ${tipocontent}
+                                        </select>
+                                    </label>
+                                    <div id='formcontent'>
+
+                                    </div>
+                                </form> `; 
+    }
+
+    function formmostrar(){
+        const select = document.getElementById('Tipo');
+        const formcontent = document.getElementById('formcontent');
+        switch (select.value){
+            case 'A':
+                formcontent = `
+                    <label for='Cargo'> Cargo:
+                        <select name='Cargo' id='Cargo'>
+                            <option value='Gerente'>Gerente</option>
+                            <option value='Supervisor'>Supervisor</option>
+                            <option value='Recepcionista'>Recepcionista</option>
+                        </select>
+                    </label>
+
+                    <label for='Turno'> Turno:
+                        <select name='Turno' id='Turno'>
+                                <option value='Mañana'>Mañana</option>
+                                <option value='Tarde'>Tarde</option>
+                                <option value='Noche'>Noche</option>
+                        </select>
+                    </label>
+
+                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>'>
+                `;
+                break;
+
+            case 'C':
+                formcontent = `
+                <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>'>
+                `;
+                break;
+
+            case 'I': 
+                formcontent = `
+                    <label for='Especialidad'> Especialidad:
+                        <input type='text' name='Especialidad' id='Especialidad' placeholder='Especialidad'>
+                    </label>
+                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>'>
+                `;
+                break;
+            
+            case 'N':
+                formcontent = `
+                    <label for='Horario'> Horario atencion:
+                        <input type='text' name='Horario' id='Horario_atencion' placeholder='Especialidad'>
+                    </label>
+                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>'>
+                `;
+                break;
+
+        }
+
+    }
+
+    function listar(perfiles){
+        const container = document.getElementById('tbodycontent');
+        cuerpo = '';
+        if (Array.isArray(perfiles)){
+            for (i=0; i<perfiles.length;i++){
+                perfil = perfiles[i];
+                console.log(perfil['ID']);
+                cuerpo += ` 
+                    <tr>
+                        <td>${perfil['ID']}</td>
+                        <td>${perfil['Tipo']}</td>
+                        <td>${perfil['Estado']}</td>
+                        <td>${perfil['UsuarioID']}</td>
+                        <td>${perfil['AdminID']}</td>
+                    </tr>
+                `;
+            }
+        }
+        container.innerHTML = cuerpo;
     }
 
 </script>

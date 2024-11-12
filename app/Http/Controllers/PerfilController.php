@@ -28,15 +28,27 @@ class PerfilController extends Controller
         $datos = $request->all();
         $peticion = $datos['Peticion'];
         switch ($peticion) {
-            case 'Registrar': //Registrar Perfil
+            case 'RegistrarPost': //Registrar Perfil
                 $this->registrar($request);
                 break;
 
-            case 'Actualizar':  //Actualizar Perfil
+            case 'RegistrarGet': //Registrar Perfil
+                $this->registrar($request);
+                break;
+
+            case 'EditPost':  //Actualizar Perfil
+                $this->actualizar($request);
+                break;
+            
+            case 'EditGet':  //Actualizar Perfil
                 $this->actualizar($request);
                 break;
 
-            case 'Eliminar':  //Eliminar Perfil
+            case 'EliminarPost':  //Eliminar Perfil
+                $this->eliminar($request);
+                break;
+
+            case 'EliminarGet':  //Eliminar Perfil
                 $this->eliminar($request);
                 break;
 
@@ -48,8 +60,29 @@ class PerfilController extends Controller
 
     public function registrar(Request $request) {
         $datos = $request->all();
-        $admin = new AdminPerfil();
-        $admin->CrearPerfil($datos['Tipo'],$datos['Estado'],$datos['Contrasena'],$datos['UsuarioID'],$datos['AdminID']);
+        $peticion = $datos['Peticion'];
+        $ID = $datos['ClienteID'];
+        switch ($peticion){
+            case 'RegistrarPost':
+
+                break;
+
+            case 'RegistrarGet': 
+                $perfiles = Perfil::where('UsuarioID', $ID)->where('UsuarioID', '>', 0)->get();
+                if ($perfiles){
+                    $info = 'Perfil encontrado';
+                }else{
+                    $info = 'Error-Usuario no existe/sin perfil(es)';
+                }
+                $response = [
+                    'Perfiles' => $perfiles,
+                    'ID' => $datos['ID'],
+                    'info' => $info,
+                    'Peticion' => $peticion,
+                ];
+                echo json_encode($response);
+                break;
+        }
     }
 
     public function actualizar(Request $request) {
@@ -69,7 +102,20 @@ class PerfilController extends Controller
     }
 
     public function listar(Request $request) {
-        
+        $datos = $request->all();
+        $perfiles = Perfil::where('UsuarioID', '>', 0)->get();
+        if (!$perfiles){
+            $info = 'Error - No existen perfiles';
+        }else{
+            $info = 'Perfiles encontrados';
+        }
+        $response = [
+            'ID' => $datos['ID'],
+            'Perfiles' => $perfiles,
+            'Peticion' => $datos['Peticion'],
+            'info' => $info,
+        ];
+        echo json_encode($response);
     }
 
 }

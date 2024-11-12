@@ -158,6 +158,7 @@ class UsuarioController extends Controller
             $usuario->ID = -$ID;
             $usuario->save();
             $info = 'Usuario eliminado exitosamente';
+            //falta eliminar perfiles y eliminar tipos de usuario
         }else{
             $info = 'Error - Usuario no existe';
         }
