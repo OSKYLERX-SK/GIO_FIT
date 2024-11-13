@@ -97,11 +97,6 @@
     padding: 10px;
 }
 
-#vistascontainer form select{
-    width: 15%;
-    color: black;
-}
-
 #vistascontainer button{
     width: 20%;
     color: black;
@@ -139,6 +134,19 @@
     text-align:initial;
     font-size: 1vw;
 }
+
+#formcontent{
+    display: grid;
+    position: relative;
+    width: 100%;
+}
+
+#formulario select{
+    position: relative;
+}
+
+
+
 
 
 

@@ -159,6 +159,24 @@
                 break;
 
             case 'RegistrarPost':
+                let select = document.getElementById('Tipo').value;
+                switch (select){
+                    case 'A':
+                        datos['Cargo'] = document.getElementById('Cargo').value; 
+                        datos['Turno'] = document.getElementById('Turno').value; 
+                        break;
+
+                    case 'C': 
+                        break;
+
+                    case 'I': 
+                        datos['Especialidad'] = document.getElementById('Especialidad');
+                        break;
+
+                    case 'N': 
+                        datos['Horario'] = document.getElementById('Horario');
+                        break;
+                }
                 break;
 
             case 'Listar':
@@ -293,13 +311,13 @@
                         </select>
                     </label>
 
-                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>
+                    <button type='button' onclick="enviar('RegistrarPost')">REGISTRAR</button>
                 `;
                 break;
 
             case 'C':
                 formcontent.innerHTML = `
-                <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>
+                <button type='button' onclick="enviar('RegistrarPost')">REGISTRAR</button>
                 `;
                 break;
 
@@ -308,7 +326,7 @@
                     <label for='Especialidad'> Especialidad:
                         <input type='text' name='Especialidad' id='Especialidad' placeholder='Especialidad'>
                     </label>
-                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>
+                    <button type='button' onclick="enviar('RegistrarPost')">REGISTRAR</button>
                 `;
                 break;
             
@@ -317,7 +335,7 @@
                     <label for='Horario'> Horario atencion:
                         <input type='text' name='Horario' id='Horario_atencion' placeholder='Especialidad'>
                     </label>
-                    <button type='button' onclick='enviar('RegistrarPost')>REGISTRAR</button>
+                    <button type='button' onclick="enviar('RegistrarPost')">REGISTRAR</button>
                 `;
                 break;
 
