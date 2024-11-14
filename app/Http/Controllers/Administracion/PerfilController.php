@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Perfil;
 use App\Models\Usuario;
 use App\UseCase\Administracion\AdminPerfil;
+use App\UseCase\Usuarios\AdminTipo;
 use Illuminate\Http\Request;
 
 use function Illuminate\Log\log;
@@ -68,7 +69,41 @@ class PerfilController extends Controller
         log($ID);
         switch ($peticion){
             case 'RegistrarPost':
-                
+                $usuario = Usuario::find($ID);
+                $admintipo = new AdminTipo();
+                $adminperfil = new AdminPerfil();
+                if ($usuario){
+                    switch ($datos['Tipo']){
+                        case 'A': 
+                            $admintipo->CrearAdmin($ID,$datos['Cargo'], $datos['Turno']);
+                            break;
+
+                        case 'C':
+                            $admintipo->CrearCliente($ID, $datos['Suscripcion'], $datos['Fecha_ini'], $datos['Fecha_fin']);
+                            break;
+
+                        case 'I':
+                            $admintipo->CrearInstructor($ID, $datos['Especialidad']);
+                            break;
+
+                        case 'N':
+                            $admintipo->CrearNutricionista($ID, $datos['Horario']);
+                            break;
+                    }
+                    $adminperfil->CrearPerfil($datos['Tipo'],'A',$datos['Contrasena'],$ID, $datos['ID']);
+                    $info = "Perfil para usuario $ID creado exitosamente";
+                }else{
+                    $info = 'Error - Usuario no existe';
+                } 
+                //envio perfiles para que actualice la lista de tipos de roles que puede crear
+                $perfiles = Perfil::where('UsuarioID', $ID);
+                $response = [
+                    'Perfiles' => $perfiles,
+                    'ID' => $datos['ID'],
+                    'info' => $info,
+                    'Peticion' => $peticion, 
+                ];
+                echo json_encode($response);
                 break;
 
             case 'RegistrarGet':

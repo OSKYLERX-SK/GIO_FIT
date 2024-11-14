@@ -100,7 +100,7 @@
                         <input type="text" id="ID" name="ID" placeholder="ID" required>
 
                         <button type="button" onclick="enviar('EditarGet')">BUSCAR</button> 
-                        
+                      
                     </form> `;
     }
 
@@ -144,7 +144,7 @@
     }
 
     function enviar(peticion){
-        const container = document.getElementById(vistascontainer);
+        const container = document.getElementById('formulario');
         let pinfo = document.getElementById('info');
         let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
@@ -159,22 +159,27 @@
                 break;
 
             case 'RegistrarPost':
-                let select = document.getElementById('Tipo').value;
-                switch (select){
+                datos['ClienteID'] = document.getElementById('ID').value;
+                datos['Contrasena'] = document.getElementById('Contrasena').value;
+                datos['Tipo'] = document.getElementById('Tipo').value;
+                switch (datos['Tipo']){
                     case 'A':
                         datos['Cargo'] = document.getElementById('Cargo').value; 
                         datos['Turno'] = document.getElementById('Turno').value; 
                         break;
 
                     case 'C': 
+                        datos['Suscripcion'] = document.getElementById('Suscripcion').value;
+                        datos['Fecha_ini'] = document.getElementById('Fecha_ini').value;
+                        datos['Fecha_fin'] = document.getElementById('Fecha_fin').value;
                         break;
 
                     case 'I': 
-                        datos['Especialidad'] = document.getElementById('Especialidad');
+                        datos['Especialidad'] = document.getElementById('Especialidad').value;
                         break;
 
                     case 'N': 
-                        datos['Horario'] = document.getElementById('Horario');
+                        datos['Horario'] = document.getElementById('Horario').value;
                         break;
                 }
                 break;
@@ -183,15 +188,19 @@
                 break;
 
             case 'EditarGet':
+                datos['ClienteID'] = document.getElementById('ID').value;
                 break;
 
             case 'EditarPost':
+                datos['ClienteID'] = document.getElementById('ID').value;
                 break;
 
             case 'EliminarGet':
+                datos['ClienteID'] = document.getElementById('ID').value;
                 break;
 
             case 'EliminarPost':
+                datos['ClienteID'] = document.getElementById('ID').value;
                 break;
         }
         $.ajax({
@@ -215,6 +224,10 @@
                         }else{
                             pinfo.innerHTML = 'Error/No existen perfiles disponibles';
                         }
+                        break;
+
+                    case 'RegistrarPost':
+                        registrar(); 
                         break;
 
                     default: 
@@ -243,7 +256,7 @@
         usuarios.forEach(usuario => tipos[usuario['Tipo']]= true);
 
         for (let key in tipos) {
-            console.log('llave: ' ,key, 'value: ', tipos[key]);
+            console.log('llave: ', key, 'value: ', tipos[key]);
             let rol = '';
             switch (key){
                 case 'A':
@@ -267,10 +280,8 @@
                 tipocontent += `<option value='${key}'> ${rol} </option>`;
             }
         }
+        console.log(tipocontent);
         //si ya existen todos los perfiles 
-
-
-
         container.innerHTML = ` <h1>REGISTRAR PERFIL</h1>
                                 <p id='info'> {{$info}} </p>
                                 <form method='post' action='perfiladmin/perfil' id='formulario'>
@@ -285,7 +296,8 @@
                                     <div id='formcontent'>
 
                                     </div>
-                                </form> `; 
+                                </form> 
+                                `; 
     }
 
     function formmostrar(){
@@ -295,6 +307,7 @@
         switch (select.value){
             case 'A':
                 formcontent.innerHTML = `
+                    <form>
                     <label for='Cargo'> Cargo:
                         <select name='Cargo' id='Cargo'>
                             <option value='Gerente'>Gerente</option>
@@ -311,36 +324,58 @@
                         </select>
                     </label>
 
+                    <label for='Contrasena'>Contraseña:
+                        <input type='password' name='Contrasena' id='Contrasena' placeholder='Ingrese su contraseña'>
+                    </label>
+
                     <button type='button' onclick="enviar('RegistrarPost')">REGISTRAR</button>
+                    </form>
                 `;
                 break;
 
             case 'C':
                 formcontent.innerHTML = `
+                <form>
+                <label for='Contrasena'>Contraseña:
+                        <input type='password' name='Contrasena' id='Contrasena' placeholder='Ingrese su contraseña'>
+                </label>
                 <button type='button' onclick="enviar('RegistrarPost')">REGISTRAR</button>
-                `;
+                </form>`;
                 break;
 
             case 'I': 
                 formcontent.innerHTML = `
+                    <form>
                     <label for='Especialidad'> Especialidad:
                         <input type='text' name='Especialidad' id='Especialidad' placeholder='Especialidad'>
                     </label>
+
+                    <label for='Contrasena'>Contraseña:
+                        <input type='password' name='Contrasena' id='Contrasena' placeholder='Ingrese su contraseña'>
+                    </label>
                     <button type='button' onclick="enviar('RegistrarPost')">REGISTRAR</button>
-                `;
+                    </form>`;
                 break;
             
             case 'N':
                 formcontent.innerHTML = `
+                    <form>
                     <label for='Horario'> Horario atencion:
-                        <input type='text' name='Horario' id='Horario_atencion' placeholder='Especialidad'>
+                        <input type='text' name='Horario' id='Horario' placeholder='Horario Atencion'>
                     </label>
+
+                    <label for='Contrasena'>Contraseña:
+                        <input type='password' name='Contrasena' id='Contrasena' placeholder='Ingrese su contraseña'>
+                    </label>
+
                     <button type='button' onclick="enviar('RegistrarPost')">REGISTRAR</button>
-                `;
+                    </form>`;
                 break;
 
+            default:
+                formcontent.innerHTML = '';
+                break;
         }
-
     }
 
     function listar(perfiles){
