@@ -193,6 +193,28 @@
 
             case 'EditarPost':
                 datos['ClienteID'] = document.getElementById('ID').value;
+                datos['Contrasena'] = document.getElementById('Contrasena').value;
+                datos['Tipo'] = document.getElementById('Tipo').value;
+                switch (datos['Tipo']){
+                    case 'A':
+                        datos['Cargo'] = document.getElementById('Cargo').value; 
+                        datos['Turno'] = document.getElementById('Turno').value; 
+                        break;
+
+                    case 'C': 
+                        datos['Suscripcion'] = document.getElementById('Suscripcion').value;
+                        datos['Fecha_ini'] = document.getElementById('Fecha_ini').value;
+                        datos['Fecha_fin'] = document.getElementById('Fecha_fin').value;
+                        break;
+
+                    case 'I': 
+                        datos['Especialidad'] = document.getElementById('Especialidad').value;
+                        break;
+
+                    case 'N': 
+                        datos['Horario'] = document.getElementById('Horario').value;
+                        break;
+                }
                 break;
 
             case 'EliminarGet':
@@ -228,6 +250,10 @@
 
                     case 'RegistrarPost':
                         registrar(); 
+                        break;
+
+                    case 'EditarGet':
+                        editarget($datos['Perfiles']);
                         break;
 
                     default: 
@@ -397,6 +423,11 @@
             }
         }
         container.innerHTML = cuerpo;
+    }
+
+    function editarget(usuarios){
+        const container = document.getElementById('formulario');
+        
     }
 
 </script>

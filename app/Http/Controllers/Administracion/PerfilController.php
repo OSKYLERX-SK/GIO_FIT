@@ -3,6 +3,10 @@
 namespace App\Http\Controllers\Administracion;
 
 use App\Http\Controllers\Controller;
+use App\Models\Administrativo;
+use App\Models\Cliente;
+use App\Models\Instructor;
+use App\Models\Nutricionista;
 use App\Models\Perfil;
 use App\Models\Usuario;
 use App\UseCase\Administracion\AdminPerfil;
@@ -127,19 +131,71 @@ class PerfilController extends Controller
     }
 
     public function actualizar(Request $request) {
-        $admin = new AdminPerfil();
         $datos = $request->all();
-        $perfil = Perfil::where('UsuarioID',$datos['ID'])->where('Tipo',$datos['Tipo'])->get();
-        $admin->ActualizarPerfil($perfil->ID,$perfil->Tipo,$perfil->Estado,$perfil->UsuarioID,$perfil->PerfilID);
+        $ID = $datos['ClienteID'];
+        $peticion = $datos['Peticion'];
+        switch ($peticion){
+            case 'EditarGet': 
+                $perfiles = Perfil::where('UsuarioID', $ID)->get();
+                info($perfiles);
+                //verifico si hay perfiles o no
+                if (sizeof($perfiles)==0){
+                    $info = 'Error - Usuario sin perfiles';
+                }else{
+                    $info = 'Perfiles encontrados exitosamente';
+                }
+                $response = [
+                    'info' => $info,
+                    'ID' => $datos['ID'],
+                    'Peticion' => $peticion,
+                    'Perfiles' => $perfiles,
+                ];
+                echo json_encode($response);
+                break;
+
+            case 'EditarPost':
+                $usuario = Usuario::find($ID);
+                $perfil = Perfil::where('UsuarioID', $ID)->where('Tipo', 'A')->first();
+                if ($usuario){
+                    switch ($datos['Tipo']){
+                        case 'A':
+                            $admin = Administrativo::find($ID);
+                            $admin->Cargo = $datos['Cargo'];
+                            $admin->Turno = $datos['Turno'];
+                            break;
+
+                        case 'C':
+                            $cliente = Cliente::find($ID);
+                            $cliente->Suscripcion = $datos['Suscripcion'];
+                            $cliente->Fecha_ini_mem = $datos['Fecha_ini'];
+                            $cliente->Fecha_fin_mem = $datos['Fecha_fin'];
+                            break;
+
+                        case 'I':
+                            $instructor = Instructor::find($ID);
+                            $instructor->Especialidad = $datos['Especialidad'];
+                            break;
+
+                        case 'N':
+                            $nutricionista = Nutricionista::find($ID);
+                            $nutricionista->Cargo = $datos['Horario'];
+                            break;
+                    }
+                    if ($datos['Contrasena']){
+                        $perfil->Contrasena = $datos['Contrasena'];
+                    }
+                }
+                break;
+        }
     }
 
-    public function eliminar(Request $request) {
+    public function eliminar(Request $request){
           $datos = $request->all();
           $perfil = Perfil::where('UsuarioID',$datos['ID'])->where('Tipo',$datos['Tipo'])->get();
           if($perfil){
             $perfil->Estado='I';
             $perfil->save();
-          }    
+          }
     }
 
     public function listar(Request $request) {
