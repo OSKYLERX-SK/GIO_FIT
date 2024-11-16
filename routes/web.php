@@ -6,10 +6,12 @@ use App\Http\Controllers\Administracion\PerfilController;
 use App\Http\Controllers\Administracion\PromocionesController;
 use App\Http\Controllers\Administracion\SuscripcionController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NutricionistaController;
 use App\Http\Controllers\Usuarios\LoginController;
 use App\Http\Controllers\Usuarios\BeforeLoginController;
 use App\Http\Controllers\Usuarios\ClienteController;
 use App\Http\Controllers\Usuarios\UsuarioController;
+use App\Models\Nutricionista;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
@@ -41,6 +43,9 @@ Route::post('/perfiladmin/promociones', [PromocionesController::class, 'promocio
 
 Route::get('/perfilcliente',[ClienteController::class,'clienteget']);
 Route::post('/perfilcliente',[ClienteController::class,'clientepost']);
+
+Route::get('/perfilnutricionista',[NutricionistaController::class,'nutricionistaget']);
+Route::pos('/perfilnutricionista',[NutricionistaController::class,'nutricionistaposrt']);
 
 
 //Route::get('/login/{rol}', [RolController::class, 'index']);
