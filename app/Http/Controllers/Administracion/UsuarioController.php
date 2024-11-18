@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Usuarios;
+namespace App\Http\Controllers\Administracion;
 
 use App\Http\Controllers\Controller;
 use App\Models\Usuario;
@@ -14,15 +14,18 @@ class UsuarioController extends Controller
 {
     //
 
-    public function usuarioget($ID=null, $info=''){
-        if (!$ID){
-            $ID = session('ID');
+    public function usuarioget($ci=null, $info=''){
+        if (!$ci){
+            $ci = session('ID');
         }
-        $usuario = Usuario::findOrFail($ID);
+        //ID en realidad es el CI
+        $adminusuario = new AdminUsuario();
+        $usuario = $adminusuario->GetUserByCI($ci);
         $nombre = $usuario->Nombre;
         $telefono = $usuario->Telefono;
         $correo = $usuario->Correo;
         $sexo = $usuario->Sexo;
+        $ID = $usuario->CI;
         return view('perfiladminusuario', compact('nombre','correo','sexo','telefono','ID','info'));
     }
 
@@ -58,30 +61,32 @@ class UsuarioController extends Controller
     }
 
     public function registrar(Request $request){
-        $datosusuario = $request->all();
-        $contrasena = $datosusuario['Contrasena'];
-        $roles = $datosusuario['Roles'];
-        $adminid = $datosusuario['ID'];
-        $ID = $datosusuario['ClienteID'];
+        $datos = $request->all();
+        $contrasena = $datos['Contrasena'];
+        $roles = $datos['Roles'];
+        $adminci = $datos['ID'];
+        $ci = $datos['ClienteID'];
+        //obteniendo usuario a partir de CI
+        $adminusuario = new AdminUsuario();
+        $usuario = $adminusuario->GetUserByCI($ci);
 
-        //--------------validacion----------------------
-        $existeusuario = Usuario::find($ID);
-        if ($existeusuario){
+        //--------------validacion----------------------]
+        if ($usuario){
             $info = "Error - Usuario con ese ID ya existe";
             $response = [
-                'ID' => $adminid,
+                'ID' => $adminci,
                 'info' =>$info,
             ];
             echo json_encode($response);
-            return view('perfiladminusuario',compact('ID','info'));
+            //return view('perfiladminusuario',compact('ID','info'));
         }
         //----------------------------------------------
 
-        $nombre = $datosusuario['Nombre'];
-        $telefono = $datosusuario['Telefono'];
-        $sexo = $datosusuario['Sexo'];
-        $correo = $datosusuario['Correo'];
-        $fecha_nac = $datosusuario['Fecha_nacimiento'];
+        $nombre = $datos['Nombre'];
+        $telefono = $datos['Telefono'];
+        $sexo = $datos['Sexo'];
+        $correo = $datos['Correo'];
+        $fecha_nac = $datos['Fecha_nacimiento'];
         $rola= false;
         $rolc= false;
         $roli= false;
@@ -110,39 +115,39 @@ class UsuarioController extends Controller
         $perfil = new AdminPerfil();
         $tiporol= new AdminTipo();
         //manejo de errores
-        if (!$ID || !$adminid){
+        if (!$ci || !$adminci){
             $info = "Error - ID faltantes (AdminID)"; 
             $response = [
-                'ID' => $adminid,
+                'ID' => $adminci,
                 'info' =>$info,
             ];
 
             echo json_encode($response);
-            return view('perfiladminusuario',compact('ID','info'));
+            //return view('perfiladminusuario',compact('ID','info'));
         }
 
         //creacion de perfiles
-        $usuario->CrearUsuario($ID,$nombre, $telefono, $correo, $rola,
+        $usuario->CrearUsuario($ci,$nombre, $telefono, $correo, $rola,
                                 $rolc, $roli, $roln, $fecha_nac, $sexo);
 
         if ($rola){
-            $perfil->CrearPerfil('A', 'A', $contrasena, $ID, $adminid);
-            $tiporol->CrearAdmin($ID, 'administrador', 'none');
+            $perfil->CrearPerfil('A', 'A', $contrasena, $ci, $adminci);
+            $tiporol->CrearAdmin($ci, 'administrador', 'none');
         }
         if ($rolc){
-            $perfil->CrearPerfil('C', 'A', $contrasena, $ID, $adminid);
-            $tiporol->CrearCliente($ID, 'none','2002-02-02','2002-02-02');
+            $perfil->CrearPerfil('C', 'A', $contrasena, $ci, $adminci);
+            $tiporol->CrearCliente($ci, 'none','2002-02-02','2002-02-02');
         }
         if ($roli){
-            $perfil->CrearPerfil('I', 'A', $contrasena, $ID, $adminid);
-            $tiporol->CrearInstructor($ID, 'none');
+            $perfil->CrearPerfil('I', 'A', $contrasena, $ci, $adminci);
+            $tiporol->CrearInstructor($ci, 'none');
         }
         if ($roln){
-            $perfil->CrearPerfil('N', 'A', $contrasena, $ID, $adminid);
-            $tiporol->CrearNutricionista($ID, 'none');
+            $perfil->CrearPerfil('N', 'A', $contrasena, $ci, $adminci);
+            $tiporol->CrearNutricionista($ci, 'none');
         }
         $response = [
-            'ID' => $adminid,
+            'ID' => $adminci,
             'info' =>"Registro exitoso",
         ];
         echo json_encode($response);
@@ -152,10 +157,10 @@ class UsuarioController extends Controller
 
     public function eliminar(Request $request){
         $datos = $request->all();
-        $ID = $datos['ClienteID'];
-        $usuario = Usuario::find($ID);
+        $ci = $datos['ClienteID'];
+        $usuario = Usuario::find($ci);
         if ($usuario){
-            $usuario->ID = -$ID;
+            $usuario->ID = -$ci;
             $usuario->save();
             $info = 'Usuario eliminado exitosamente';
             //falta eliminar perfiles y eliminar tipos de usuario y que no muestre en perfiles
@@ -172,8 +177,8 @@ class UsuarioController extends Controller
 
     public function editar(Request $request){
         $datos = $request->all();
-        $ID = $datos['ClienteID'];
-        $usuario = Usuario::find($ID);
+        $ci = $datos['ClienteID'];
+        $usuario = Usuario::find($ci);
 
         switch ($datos['Peticion']){
             case 'EditarGet':

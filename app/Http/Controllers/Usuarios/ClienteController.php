@@ -7,6 +7,7 @@ use App\Models\Antecedentes;
 use App\Models\Comprobante;
 use App\Models\Usuario;
 use App\Models\Pago;
+use App\UseCase\Usuarios\AdminUsuario;
 //use Illuminate\Container\Attributes\Log;
 use Illuminate\Http\Request;
 
@@ -19,7 +20,7 @@ class ClienteController extends Controller
     {
         $ID = session('ID');
         if ($ID) {
-            Log::info('Acceso a la vista del clente',['ID'=>$ID]);
+            Log::info('Acceso a la vista del cliente',['ID'=>$ID]);
             return $this->mostrardatos($ID);
         }
         $ID = '';
@@ -35,8 +36,11 @@ class ClienteController extends Controller
     public function clientepost(Request $request)
     {
         $datos = $request->all();
-        $id = $datos['ID'];
+        $ci = $datos['ID'];
         $peticion = $datos['Peticion'];
+
+        $adminusuario = new AdminUsuario();
+        $id = $adminusuario->GetIdByCI($ci);
         switch ($peticion) {
             case 'P':
                 $this->clientepago($id);
@@ -56,8 +60,6 @@ class ClienteController extends Controller
         Log::info('Mostrando los pagos del cliente');
         if ($pagos->isNotEmpty()) {
             echo json_encode($pagos);
-        }else{
-            echo json_encode(['ID'=> $id]);
         }
     }
 
@@ -93,9 +95,10 @@ class ClienteController extends Controller
         Log::info('Mostrando los comprobantes del cliente');
         if ($comprobante->isNotEmpty()) {
             echo json_encode($comprobante);
-        }else{
-            echo json_encode(['ID'=>$id]);
         }
+        /* else{
+            echo json_encode(['ID'=>$id]);
+        } */
 
     }
 

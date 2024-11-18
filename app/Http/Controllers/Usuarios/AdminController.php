@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers\Usuarios;
+
+use App\Http\Controllers\Controller;
+use App\UseCase\Usuarios\AdminUsuario;
+use Illuminate\Http\Request;
+
+use Illuminate\Support\Facades\Log;
+
+
+class AdminController extends Controller
+{
+    public function adminget($ci=null)
+    {
+        if (!$ci){
+            Log::info('Acceso administrador',['ID'=>$ci]);
+            $ci = session('ID');
+        }
+        //si exite CI envio los datos de admin
+        if ($ci) {
+            return $this->mostrardatos($ci);
+        }
+        $ID = '';
+        $nombre = '';
+        $telefono = '';
+        $correo = '';
+        $fecha = '';
+        $sexo = '';
+        $info = '';
+        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
+    }
+
+    public function mostrardatos($ci)
+    {
+        $adminusuario = new AdminUsuario();
+        $usuario = $adminusuario->GetIdByCI($ci);
+        $nombre = $usuario->Nombre;
+        $telefono = $usuario->Telefono;
+        $correo = $usuario->Correo;
+        $fecha = $usuario->Fecha_nacimiento;
+        $sexo = $usuario->Sexo;
+        $ID = $usuario->CI;
+        $info = '';
+        Log::info('Mostrando datos del administrador');
+        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
+    }
+
+    public function adminpost(Request $request)
+    {
+        $datos = $request->all();
+        $peticion = $datos['Peticion'];
+        $ci = $datos['ID'];
+
+        //con la peticion del post hago la accion correspondiente
+        switch ($peticion){
+            case 'Usuario':
+                return redirect('/perfiladmin/usuario')->with('ID',$ci);
+                break;
+            case 'Perfil':
+                return redirect('/perfiladmin/perfil')->with('ID',$ci);
+                break;
+            case 'Promociones':
+                return redirect('/perfiladmin/promociones')->with('ID',$ci);
+                break;
+            case 'Suscripcion':
+                return redirect('/perfiladmin/suscripciones')->with('ID',$ci);
+                break;
+            case 'Pago':
+                return redirect('/perfiladmin/pago')->with('ID',$ci);
+                break;
+        }
+        return $this->adminget($ci);
+    }
+
+}

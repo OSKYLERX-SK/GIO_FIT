@@ -3,9 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use App\UseCase\AdminPerfil;
-use App\UseCase\AdminTipo;
-use App\UseCase\AdminUsuario;
+use App\UseCase\Administracion\AdminPerfil;
+use App\UseCase\Usuarios\{AdminTipo, AdminUsuario};
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -23,19 +22,22 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $usuario = new AdminUsuario();
-        $usuario->CrearUsuario(1234,'Messi','7123456', 'ejemplo@gmail.com',1,1,1,1,'2002-02-12','M');
+        $adminusuario = new AdminUsuario();
+        $adminusuario->CrearUsuario(1234,'Messi','7123456', 'ejemplo@gmail.com',1,1,1,1,'2002-02-12','M');
 
-        $admin= new AdminTipo();
-        $admin->CrearAdmin(1234,'na','na');
-        $admin->CrearNutricionista(1234,'na');
-        $admin->CrearCliente(1234,'premium','2002-02-02','2060-02-02');
-        $admin->CrearInstructor(1234,'na');
+        //obteniendo id del usuario creado
+        $id = $adminusuario->GetIdByCI(1234);
 
-        $perfil = new AdminPerfil();
-        $perfil->CrearPerfil('A','A','1234',1234,1234);
-        $perfil->CrearPerfil('C','A','1234',1234,1234);
-        $perfil->CrearPerfil('I','A','1234',1234,1234);
-        $perfil->CrearPerfil('N','A','1234',1234,1234);
+        $admintipo = new AdminTipo();
+        $admintipo->CrearAdmin($id,'na','na');
+        $admintipo->CrearNutricionista($id,'na');
+        $admintipo->CrearCliente($id,'premium','2002-02-02','2060-02-02');
+        $admintipo->CrearInstructor($id,'na');
+
+        $adminperfil = new AdminPerfil();
+        $adminperfil->CrearPerfil('A','A','1234',$id,$id);
+        $adminperfil->CrearPerfil('C','A','1234',$id,$id);
+        $adminperfil->CrearPerfil('I','A','1234',$id,$id);
+        $adminperfil->CrearPerfil('N','A','1234',$id,$id);
     }
 }

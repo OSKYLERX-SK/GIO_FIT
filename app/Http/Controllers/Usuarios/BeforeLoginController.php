@@ -13,7 +13,7 @@ class BeforeLoginController extends Controller
     
     public function beforeget()
     {
-        Log::info('Acceso a la vista beforelogin');
+        Log::info('beforelogin');
         return view('beforeLogin');
     }
 
@@ -23,7 +23,7 @@ class BeforeLoginController extends Controller
         $datos = $request->all();
         $Rol = $datos['Rol'];
 
-        Log::info('De beforelogin obtuvo el rol del perfil', ['Rol' => $Rol]);
+        Log::info('beforelogin - rol obtenido: ', ['Rol' => $Rol]);
         return redirect('/login')->with('Rol',$Rol);
     }
 }

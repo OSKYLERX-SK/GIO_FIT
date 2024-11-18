@@ -16,7 +16,7 @@ class Usuario extends Model
     protected $primaryKey = 'ID';
 
     protected $fillable = [
-        'ID',
+        'CI',
         'Nombre',
         'Telefono',
         'Correo',

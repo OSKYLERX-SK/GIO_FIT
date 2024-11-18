@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Usuarios;
 use App\Http\Controllers\Controller;
 use App\Models\Perfil;
 use App\Models\Usuario;
+use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Log;
@@ -17,7 +18,7 @@ class LoginController extends Controller
         if (!$Rol) {
             $Rol = session('Rol');
         }
-        Log::info('Accedio al login con el rol',['Rol'=>$Rol]);
+        Log::info('Login - rol: ',['Rol'=>$Rol]);
         return view('login', compact('Rol', 'error'));
     }
 
@@ -25,44 +26,46 @@ class LoginController extends Controller
     {
         $datos = $request->all();
         $rol = $datos['Rol'];
-        $id = $datos['UsuarioID'];
+        $ci = $datos['UsuarioID'];
         $contrasena = $datos['Contrasena'];
 
-        //comparacion
-        $perfil = Perfil::where('Tipo', $rol)->where('UsuarioID', $id)->first();
-        if ($perfil) {
-            $usuariobd = Usuario::findOrFail($perfil->UsuarioID);
-        } else {
+        //obtencion de usuario por CI
+        $adminusuario = new AdminUsuario();
+        $usuario = $adminusuario->GetUserByCI($ci);
+
+        //obtencion del perfil correspondiente
+        $perfil = Perfil::where('Tipo', $rol)->where('UsuarioID', $usuario->ID)->first();
+        
+        //validacion
+        if (!$perfil || !$usuario){
             $error = "Usuario Null";
             return $this->loginget($rol, $error);
         }
         
         switch ($rol) {
             case 'C':
-                $bool = $usuariobd->RolC;
+                $bool = $usuario->RolC;
                 break;
             case 'I':
-                $bool = $usuariobd->RolI;
+                $bool = $usuario->RolI;
                 break;
             case 'A':
-                $bool = $usuariobd->RolA;
+                $bool = $usuario->RolA;
                 break;
             case 'N':
-                $bool = $usuariobd->RolN;
+                $bool = $usuario->RolN;
                 break;
             default:
                 $bool = false;
         }
 
-        if ($perfil) {
-            if ($contrasena == $perfil->Contrasena && $bool && $perfil->Estado=='A') {
-                $rolcontroller = new RolController();
-                Log::info('Inicio de sesion exitoso del perfil',['ID'=>$perfil->ID]);
-                return $rolcontroller->index($rol, $id);
-            }
-            $error = "Contraseña/Rol Incorrecto";
-            return $this->loginget($rol, $error);
+        if ($contrasena == $perfil->Contrasena && $bool && $perfil->Estado=='A') {
+            $rolcontroller = new RolController();
+            Log::info('Inicio de sesion exitoso del perfil',['ID'=>$perfil->UsuarioID]);
+            return $rolcontroller->index($rol, $ci);
         }
+        $error = "Contraseña/Rol Incorrecto";
+        return $this->loginget($rol, $error);
     }
 }
 
@@ -72,7 +75,7 @@ class LoginController extends Controller
         use App\Models\Espacio;
 
     // Obtener un espacio por ID
-    $espacio = Espacio::find($id);
+    $espacio = Espacio::find($ci);
 
     // Obtener todos los espacios con una condición
     $espacios = Espacio::where('tipo', 'oficina')->get();

@@ -9,10 +9,10 @@ class AdminUsuario{
     public function __construct(){
     }
     
-    public function CrearUsuario($id, $nombre, $telefono, $correo, $rola,
+    public function CrearUsuario($ci, $nombre, $telefono, $correo, $rola,
     $rolc, $roli, $roln, $fechanac, $sexo){
         $usuario = new Usuario([
-            'ID' => $id,
+            'CI' => $ci,
             'Nombre' => $nombre,
             'Telefono' => $telefono,
             'Correo' => $correo,
@@ -26,15 +26,14 @@ class AdminUsuario{
         $usuario->save();
     }
 
-    public function EliminarUsuario($id){
-        $usuario = Usuario::findOrFail($id);
+    public function EliminarUsuario($ci){
+        $usuario = $this->GetUserByCI($ci);
         $usuario->delete();
     }
 
-    public function ActualizarUsuario($id, $nombre, $telefono, $correo, $rola,
+    public function ActualizarUsuario($ci, $nombre, $telefono, $correo, $rola,
                                         $rolc, $roli, $roln, $fechanac, $sexo){
-        $usuario = Usuario::findOrFail($id);
-        info($id);
+        $usuario = $this->GetUserByCI($ci);
         $usuario->Nombre = $nombre;
         $usuario->Telefono = $telefono;
         $usuario->Correo = $correo;
@@ -45,6 +44,15 @@ class AdminUsuario{
         $usuario->Fecha_nacimiento = $fechanac;
         $usuario->Sexo = $sexo;
         $usuario->save();
-        info($usuario);
+    }
+
+    public function GetIdByCI($CI){
+        $usuario = Usuario::where('CI', $CI)->where('ID','>',0)->orderBy('ID', 'desc')->first();
+        return $usuario->ID;
+    }
+
+    public function GetUserByCI($CI){
+        $usuario = Usuario::where('CI', $CI)->where('ID','>',0)->orderBy('ID', 'desc')->first();
+        return $usuario;
     }
 }

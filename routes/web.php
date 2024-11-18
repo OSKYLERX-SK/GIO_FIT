@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Administracion\{AdminController, PagoController, PerfilController, PromocionesController, SuscripcionController};
-use App\Http\Controllers\Usuarios\{LoginController, BeforeLoginController, ClienteController, NutricionistaController, UsuarioController};
+use App\Http\Controllers\Administracion\{UsuarioController, PagoController, PerfilController, PromocionesController, SuscripcionController};
+use App\Http\Controllers\Usuarios\{LoginController, BeforeLoginController, ClienteController, NutricionistaController, AdminController};
 
 Route::get('/', [HomeController::class, 'index']);
 
@@ -36,7 +36,7 @@ Route::get('/perfilcliente',[ClienteController::class,'clienteget']);
 Route::post('/perfilcliente',[ClienteController::class,'clientepost']);
 
 Route::get('/perfilnutricionista',[NutricionistaController::class,'nutricionistaget']);
-Route::pos('/perfilnutricionista',[NutricionistaController::class,'nutricionistaposrt']);
+Route::pos('/perfilnutricionista',[NutricionistaController::class,'nutricionistapost']);
 
 
 //Route::get('/login/{rol}', [RolController::class, 'index']);
