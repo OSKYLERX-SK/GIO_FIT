@@ -246,7 +246,7 @@
                     case 'RegistrarGet':
                         if (Array.isArray(datos['Perfiles'])){
                             //obtiene los roles no incluidos del usuario
-                            get(datos['Perfiles'], false, 'RegistrarPost', 'REGISTRAR');
+                            get(datos['Perfiles'], false, 'RegistrarPost', 'REGISTRAR', datos['ClienteID']);
                         }else{
                             pinfo.innerHTML = 'Error/No existen perfiles disponibles';
                         }
@@ -260,7 +260,7 @@
 
                     case 'EditarGet':
                         if (Array.isArray(datos['Perfiles'])){
-                            get(datos['Perfiles'], true, 'EditarPost', 'EDITAR');
+                            get(datos['Perfiles'], true, 'EditarPost', 'EDITAR', datos['ClienteID']);
                         }else {
                             pinfo.innerHTML = 'Error/No existen perfiles disponibles';
                         }
@@ -273,7 +273,7 @@
 
                     case 'EliminarGet': 
                         if (Array.isArray(datos['Perfiles'])){
-                            get(datos['Perfiles'], true, 'EliminarPost', 'ELIMINAR');
+                            get(datos['Perfiles'], true, 'EliminarPost', 'ELIMINAR', datos['ClienteID']);
                         }else {
                             pinfo.innerHTML = 'Error/No existen perfiles disponibles';
                         }
@@ -295,7 +295,7 @@
         });
     }
 
-    function get(usuarios, incluye, peticionbutton, peticion){ 
+    function get(usuarios, incluye, peticionbutton, peticion, ClienteID){ 
         //usuarios es un array de perfiles, inex es un bool que incluye o excluye
         const container = document.getElementById('vistascontainer');
         //contendra el cuerpo del html
@@ -338,7 +338,7 @@
                                 <p id='info'> {{$info}} </p>
                                 <form method='post' action='perfiladmin/perfil' id='formulario'>
                                     <label for='ID'> ID:
-                                        <input type='text' id='ID' name='ID' placeholder='ID' value='${usuarios[0]['UsuarioID']}' required readonly>
+                                        <input type='text' id='ID' name='ID' placeholder='ID' value='${ClienteID}' required readonly>
                                     </label>
                                     <label for='Tipo'> Tipo:
                                         <select name='Tipo' id='Tipo' onchange='formmostrar("${peticionbutton}", "${peticion}")'>

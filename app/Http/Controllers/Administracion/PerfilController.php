@@ -8,8 +8,6 @@ use App\UseCase\Administracion\AdminPerfil;
 use App\UseCase\Usuarios\{AdminUsuario, AdminTipo};
 use Illuminate\Http\Request;
 
-use function Illuminate\Log\log;
-
 class PerfilController extends Controller
 {
     public function perfilget($ci=null)
@@ -73,7 +71,6 @@ class PerfilController extends Controller
 
             case 'RegistrarGet':
                 $perfiles = Perfil::where('UsuarioID', $ID)->where('ID', '>', 0)->get();
-                log($perfiles);
 
                 if (sizeof($perfiles)==0){
                     $info = 'Error-Usuario no existe/sin perfil(es)';
@@ -85,13 +82,15 @@ class PerfilController extends Controller
                     'Perfiles' => $perfiles,
                     'ID' => $datos['ID'],
                     'info' => $info,
+                    'ClienteID' => $datos['ClienteID'],
                     'Peticion' => $peticion,
                 ];
                 echo json_encode($response);
                 break;
             
             case 'RegistrarPost':
-                $usuario = Usuario::find($ID);
+                $usuario = $adminusuario->GetUserByCI($datos['ClienteID']);
+                $adminid = $adminusuario->GetIdByCI($datos['ID']);
                 $admintipo = new AdminTipo();
                 $adminperfil = new AdminPerfil();
                 if ($usuario){
@@ -119,7 +118,7 @@ class PerfilController extends Controller
                     //actualizo el cambio en usuario
                     $usuario->save();
                     //creo el perfil
-                    $adminperfil->CrearPerfil($datos['Tipo'],'A',$datos['Contrasena'],$ID, $datos['ID']);
+                    $adminperfil->CrearPerfil($datos['Tipo'],'A',$datos['Contrasena'],$ID, $adminid);
                     //solo info para enviar
                     $info = "Perfil para usuario $ID creado";
                 }else{
@@ -131,6 +130,7 @@ class PerfilController extends Controller
                     'Perfiles' => $perfiles,
                     'ID' => $datos['ID'],
                     'info' => $info,
+                    'ClienteID' => $datos['ClienteID'],
                     'Peticion' => $peticion, 
                 ];
                 echo json_encode($response);
@@ -140,13 +140,13 @@ class PerfilController extends Controller
 
     public function actualizar(Request $request) {
         $datos = $request->all();
-        $ID = $datos['ClienteID'];
         $peticion = $datos['Peticion'];
+        $adminusuario = new AdminUsuario();
+        $ID = $adminusuario->GetIdByCI($datos['ClienteID']);
 
         switch ($peticion){
             case 'EditarGet': 
                 $perfiles = Perfil::where('UsuarioID', $ID)->where('ID', '>', 0)->get();
-                info($perfiles);
                 //verifico si hay perfiles o no
                 if (sizeof($perfiles)==0){
                     $info = 'Error - Usuario sin perfiles';
@@ -158,12 +158,13 @@ class PerfilController extends Controller
                     'ID' => $datos['ID'],
                     'Peticion' => $peticion,
                     'Perfiles' => $perfiles,
+                    'ClienteID' => $datos['ClienteID'],
                 ];
                 echo json_encode($response);
                 break;
 
             case 'EditarPost':
-                $usuario = Usuario::find($ID);
+                $usuario = $adminusuario->GetUserByCI($datos['ClienteID']);
                 $perfil = Perfil::where('UsuarioID', $ID)->where('Tipo', $datos['Tipo'])->where('ID', '>', 0)->first();
                 $admintipo = new AdminTipo();
 
@@ -212,7 +213,8 @@ class PerfilController extends Controller
     public function eliminar(Request $request){
         $datos = $request->all();
         $peticion = $datos['Peticion'];
-        $ID = $datos['ClienteID'];
+        $adminusuario= new AdminUsuario();
+        $ID = $adminusuario->GetIdByCI($datos['ClienteID']);
 
         switch ($peticion){
             case 'EliminarGet':
@@ -227,13 +229,14 @@ class PerfilController extends Controller
                     'info' => $info,
                     'Peticion' => $peticion,
                     'Perfiles' => $perfiles,
+                    'ClienteID' => $datos['ClienteID'],
                 ];
                 echo json_encode($response);
                 break;
 
             case 'EliminarPost': 
-                $perfil = Perfil::where('UsuarioID', $ID)->where('Tipo', $datos['Tipo'])->where('ID','>',0)->first();
-                $usuario = Usuario::find($ID);
+                $perfil = Perfil::where('UsuarioID', $ID)->where('Tipo', $datos['Tipo'])->where('ID','>',0)->orderBy('ID','desc')->first();
+                $usuario = $adminusuario->GetUserByCI($datos['ClienteID']);
                 $admintipo = new AdminTipo();
                 if ($perfil && $usuario){
                     switch ($datos['Tipo']){
@@ -248,7 +251,7 @@ class PerfilController extends Controller
                             break;
 
                         case 'I':
-                            $admintipo->Eliminarinstructor($ID);
+                            $admintipo->EliminarInstructor($ID);
                             $usuario->RolI = 0;
                             break;
 
