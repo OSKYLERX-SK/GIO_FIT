@@ -11,19 +11,22 @@ class AdminUsuario{
     
     public function CrearUsuario($ci, $nombre, $telefono, $correo, $rola,
     $rolc, $roli, $roln, $fechanac, $sexo){
-        $usuario = new Usuario([
-            'CI' => $ci,
-            'Nombre' => $nombre,
-            'Telefono' => $telefono,
-            'Correo' => $correo,
-            'RolA' => $rola,
-            'RolC' => $rolc,
-            'RolI' => $roli,
-            'RolN' => $roln,
-            'Fecha_Nacimiento' => $fechanac,
-            'Sexo' => $sexo,
-        ]);
-        $usuario->save();
+        $validacion = Usuario::where('CI', $ci)->where('ID', '>', 0)->orderBy('ID', 'desc')->first();
+        if ($validacion==null){
+            $usuario = new Usuario([
+                'CI' => $ci,
+                'Nombre' => $nombre,
+                'Telefono' => $telefono,
+                'Correo' => $correo,
+                'RolA' => $rola,
+                'RolC' => $rolc,
+                'RolI' => $roli,
+                'RolN' => $roln,
+                'Fecha_Nacimiento' => $fechanac,
+                'Sexo' => $sexo,
+            ]);
+            $usuario->save();
+        }
     }
 
     public function EliminarUsuario($ci){
@@ -48,7 +51,10 @@ class AdminUsuario{
 
     public function GetIdByCI($CI){
         $usuario = Usuario::where('CI', $CI)->where('ID','>',0)->orderBy('ID', 'desc')->first();
-        return $usuario->ID;
+        if ($usuario){
+            return $usuario->ID;
+        }
+        return null;
     }
 
     public function GetUserByCI($CI){

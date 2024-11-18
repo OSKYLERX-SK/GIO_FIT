@@ -84,7 +84,7 @@
                     
                     <p id="info">{{$info}}</p> 
                     <label for="ID">ID:</label>
-                    <input type="text" id="ID" name="ID" placeholder="ID" required>
+                    <input type="text" id="ID" name="ID" placeholder="CI" required>
 
                     <label for="Nombre">Nombre:</label>
                     <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" required>
@@ -131,7 +131,7 @@
                     
         			<p id="info">{{$info}}</p> 
                     <label for="ID">ID:</label>
-                    <input type="text" id="ID" name="ID" placeholder="ID" required>
+                    <input type="text" id="ID" name="ID" placeholder="CI" required>
                     <button type="button" onclick="enviar('EditarGet')" id="editarget">BUSCAR</button>
                 
                 </form>
@@ -144,7 +144,7 @@
                                 <form action="/perfiladmin/usuario" method="post" id="formulario">
                                     <p id="info"> {{$info}} </p>
                                     <label for="ID">Usuario a eliminar: </label>
-                                    <input type="text" id="ID" name="ID" placeholder="ID">
+                                    <input type="text" id="ID" name="ID" placeholder="CI">
                                     <button type="button" onclick="enviar('Eliminar')" >ELIMINAR</button>
                                 </form>
                                  `; //D de Delete
@@ -159,6 +159,7 @@
                                 <thead>
                                     <tr>
                                         <th>ID</th>
+                                        <th>CI</th>
                                         <th>Nombre</th>
                                         <th>Correo</th>
                                         <th>Telefono</th>
@@ -272,6 +273,7 @@
                 cuerpo += `
                     <tr>
                         <td>${usuario['ID']}</td>
+                        <td>${usuario['CI']}</td>
                         <td>${usuario['Nombre']}</td>
                         <td>${usuario['Correo']}</td>
                         <td>${usuario['Telefono']}</td>
@@ -296,7 +298,7 @@
                     
         			<p id="info">{{$info}}</p> 
                     <label for="ID">ID:</label>
-                    <input type="text" id="ID" name="ID" placeholder="ID" value="${usuario['ID']}" required>
+                    <input type="text" id="ID" name="ID" placeholder="CI" value="${usuario['CI']}" required readonly>
 
                     <label for="Nombre">Nombre:</label>
                     <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" value="${usuario['Nombre']}" required>

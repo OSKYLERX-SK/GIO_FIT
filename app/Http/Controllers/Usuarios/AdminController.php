@@ -34,7 +34,7 @@ class AdminController extends Controller
     public function mostrardatos($ci)
     {
         $adminusuario = new AdminUsuario();
-        $usuario = $adminusuario->GetIdByCI($ci);
+        $usuario = $adminusuario->GetUserByCI($ci);
         $nombre = $usuario->Nombre;
         $telefono = $usuario->Telefono;
         $correo = $usuario->Correo;

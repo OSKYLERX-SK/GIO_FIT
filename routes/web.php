@@ -36,7 +36,7 @@ Route::get('/perfilcliente',[ClienteController::class,'clienteget']);
 Route::post('/perfilcliente',[ClienteController::class,'clientepost']);
 
 Route::get('/perfilnutricionista',[NutricionistaController::class,'nutricionistaget']);
-Route::pos('/perfilnutricionista',[NutricionistaController::class,'nutricionistapost']);
+Route::post('/perfilnutricionista',[NutricionistaController::class,'nutricionistapost']);
 
 
 //Route::get('/login/{rol}', [RolController::class, 'index']);

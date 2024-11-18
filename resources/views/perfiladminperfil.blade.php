@@ -338,7 +338,7 @@
                                 <p id='info'> {{$info}} </p>
                                 <form method='post' action='perfiladmin/perfil' id='formulario'>
                                     <label for='ID'> ID:
-                                        <input type='text' id='ID' name='ID' placeholder='ID' value='${usuarios[0]['UsuarioID']}'>
+                                        <input type='text' id='ID' name='ID' placeholder='ID' value='${usuarios[0]['UsuarioID']}' required readonly>
                                     </label>
                                     <label for='Tipo'> Tipo:
                                         <select name='Tipo' id='Tipo' onchange='formmostrar("${peticionbutton}", "${peticion}")'>

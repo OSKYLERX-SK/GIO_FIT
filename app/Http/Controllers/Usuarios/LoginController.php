@@ -33,12 +33,18 @@ class LoginController extends Controller
         $adminusuario = new AdminUsuario();
         $usuario = $adminusuario->GetUserByCI($ci);
 
-        //obtencion del perfil correspondiente
-        $perfil = Perfil::where('Tipo', $rol)->where('UsuarioID', $usuario->ID)->first();
-        
-        //validacion
-        if (!$perfil || !$usuario){
+        //validacion si existe usuario
+        if (!$usuario){
             $error = "Usuario Null";
+            return $this->loginget($rol, $error);
+        }
+
+        //obtencion del perfil correspondiente
+        $perfil = Perfil::where('Tipo', $rol)->where('UsuarioID', $usuario->ID)->where('ID','>',0)->orderBy('ID','desc')->first();
+        info("perfil: $perfil \n usuario: $usuario");
+        //validacion
+        if (!$perfil){
+            $error = "Perfil Null";
             return $this->loginget($rol, $error);
         }
         

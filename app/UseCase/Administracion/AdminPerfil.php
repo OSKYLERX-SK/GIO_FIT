@@ -3,6 +3,7 @@
 namespace App\UseCase\Administracion;
 
 use App\Models\Perfil;
+use App\UseCase\Usuarios\AdminUsuario;
 
 class AdminPerfil {
 
@@ -20,13 +21,13 @@ class AdminPerfil {
         $perfil->save();
     }
 
-    public function EliminarPerfil($id){
-        $perfil = Perfil::find($id);
+    public function EliminarPerfil($ci){
+        $perfil = $this->GetPerfilByCI($ci);
         $perfil->delete();
     }
 
-    public function ActualizarPerfil($id, $tipo, $estado, $usuarioid, $adminid){
-        $perfil = Perfil::find($id);
+    public function ActualizarPerfil($ci, $tipo, $estado, $usuarioid, $adminid){
+        $perfil = $this->GetPerfilByCI($ci);
         $perfil->Tipo = $tipo;
         $perfil->Estado = $estado;
         $perfil->UsuarioID = $usuarioid;
@@ -50,6 +51,20 @@ class AdminPerfil {
         $perfil = Perfil::findOrFail($id);
         $perfil->Estado = $estado;
         $perfil->save();
+    }
+
+    public function GetIdByCI($CI){
+        $adminusuario = new AdminUsuario();
+        $usuario = $adminusuario->GetUserByCI($CI); 
+        $perfil = Perfil::where('UsuarioID', $usuario->ID)->where('ID', '>', 0)->orderBy('ID', 'desc')->first();
+        return $perfil->ID;
+    }
+
+    public function GetPerfilByCI($CI){
+        $adminusuario = new AdminUsuario();
+        $usuario = $adminusuario->GetUserByCI($CI); 
+        $perfil = Perfil::where('UsuarioID', $usuario->ID)->where('ID', '>', 0)->orderBy('ID', 'desc')->first();
+        return $perfil;
     }
 
 }

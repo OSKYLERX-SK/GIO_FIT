@@ -5,24 +5,26 @@ namespace App\Http\Controllers\Administracion;
 use App\Http\Controllers\Controller;
 use App\Models\{Usuario, Perfil};
 use App\UseCase\Administracion\AdminPerfil;
-use App\UseCase\Usuarios\AdminTipo;
+use App\UseCase\Usuarios\{AdminUsuario, AdminTipo};
 use Illuminate\Http\Request;
 
 use function Illuminate\Log\log;
 
 class PerfilController extends Controller
 {
-    public function perfilget($ID=null)
+    public function perfilget($ci=null)
     {
-        if (!$ID){
-            $ID = session('ID');
+        if (!$ci){
+            $ci = session('ID');
         }
-        $usuario = Usuario::findOrFail($ID);
+        $adminusuario = new AdminUsuario();
+        $usuario = $adminusuario->GetUserByCI($ci);
         $nombre = $usuario->Nombre;
         $telefono = $usuario->Telefono;
         $correo = $usuario->Correo;
         $sexo = $usuario->Sexo;
         $info = '';
+        $ID = $ci;
         return view('perfiladminperfil', compact('nombre','correo','sexo','telefono','ID','info'));
     }
 
@@ -64,8 +66,9 @@ class PerfilController extends Controller
     public function registrar(Request $request) {
         $datos = $request->all();
         $peticion = $datos['Peticion'];
-        $ID = $datos['ClienteID'];
-        log($ID);
+        $adminusuario = new AdminUsuario();
+        $ID = $adminusuario->GetIdByCI($datos['ClienteID']);
+        
         switch ($peticion){
 
             case 'RegistrarGet':

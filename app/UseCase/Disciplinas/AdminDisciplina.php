@@ -1,10 +1,11 @@
 <?php
-namespace App\Usecase\Disciplinas;
+namespace App\UseCase\Disciplinas;
 
 use App\Models\Disciplina;
 
 class AdminDisciplina{
     function __construct(){
+
     }
 
     public function CrearDisciplina($nombre, $grupo, $cupo, $salaid){
