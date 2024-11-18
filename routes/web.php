@@ -1,16 +1,9 @@
 <?php
 
-use App\Http\Controllers\Administracion\AdminController;
-use App\Http\Controllers\Administracion\PagoController;
-use App\Http\Controllers\Administracion\PerfilController;
-use App\Http\Controllers\Administracion\PromocionesController;
-use App\Http\Controllers\Administracion\SuscripcionController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\Usuarios\LoginController;
-use App\Http\Controllers\Usuarios\BeforeLoginController;
-use App\Http\Controllers\Usuarios\ClienteController;
-use App\Http\Controllers\Usuarios\UsuarioController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Administracion\{AdminController, PagoController, PerfilController, PromocionesController, SuscripcionController};
+use App\Http\Controllers\Usuarios\{LoginController, BeforeLoginController, ClienteController, UsuarioController};
 
 Route::get('/', [HomeController::class, 'index']);
 

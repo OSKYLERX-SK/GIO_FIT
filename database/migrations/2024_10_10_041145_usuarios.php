@@ -13,7 +13,8 @@ return new class extends Migration
     {
         //
         Schema::create('USUARIO', function (Blueprint $table) {
-            $table->integer('ID')->primary();
+            $table->integer('ID', true)->primary()->startingValue(20000);
+            $table->integer('CI');
             $table->string('Nombre', 40);
             $table->string('Telefono', 8)->nullable();
             $table->string('Correo', 40);

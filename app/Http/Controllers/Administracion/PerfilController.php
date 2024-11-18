@@ -3,12 +3,7 @@
 namespace App\Http\Controllers\Administracion;
 
 use App\Http\Controllers\Controller;
-use App\Models\Administrativo;
-use App\Models\Cliente;
-use App\Models\Instructor;
-use App\Models\Nutricionista;
-use App\Models\Perfil;
-use App\Models\Usuario;
+use App\Models\{Usuario, Perfil};
 use App\UseCase\Administracion\AdminPerfil;
 use App\UseCase\Usuarios\AdminTipo;
 use Illuminate\Http\Request;
@@ -72,6 +67,26 @@ class PerfilController extends Controller
         $ID = $datos['ClienteID'];
         log($ID);
         switch ($peticion){
+
+            case 'RegistrarGet':
+                $perfiles = Perfil::where('UsuarioID', $ID)->where('ID', '>', 0)->get();
+                log($perfiles);
+
+                if (sizeof($perfiles)==0){
+                    $info = 'Error-Usuario no existe/sin perfil(es)';
+                    $perfiles = null;
+                }else{
+                    $info = 'Perfil encontrado';
+                }
+                $response = [
+                    'Perfiles' => $perfiles,
+                    'ID' => $datos['ID'],
+                    'info' => $info,
+                    'Peticion' => $peticion,
+                ];
+                echo json_encode($response);
+                break;
+            
             case 'RegistrarPost':
                 $usuario = Usuario::find($ID);
                 $admintipo = new AdminTipo();
@@ -79,7 +94,7 @@ class PerfilController extends Controller
                 if ($usuario){
                     switch ($datos['Tipo']){
                         case 'A': 
-                            $admintipo->CrearAdmin($ID,$datos['Cargo'], $datos['Turno']);
+                            $admintipo->CrearAdmin($ID, $datos['Cargo'], $datos['Turno']);
                             $usuario->RolA = 1;
                             break;
 
@@ -98,36 +113,22 @@ class PerfilController extends Controller
                             $usuario->RolN = 1;
                             break;
                     }
+                    //actualizo el cambio en usuario
+                    $usuario->save();
+                    //creo el perfil
                     $adminperfil->CrearPerfil($datos['Tipo'],'A',$datos['Contrasena'],$ID, $datos['ID']);
-                    $info = "Perfil para usuario $ID creado exitosamente";
+                    //solo info para enviar
+                    $info = "Perfil para usuario $ID creado";
                 }else{
                     $info = 'Error - Usuario no existe';
-                } 
+                }
                 //envio perfiles para que actualice la lista de tipos de roles que puede crear
-                $perfiles = Perfil::where('UsuarioID', $ID);
+                $perfiles = Perfil::where('UsuarioID', $ID)->where('ID','>', 0)->get();
                 $response = [
                     'Perfiles' => $perfiles,
                     'ID' => $datos['ID'],
                     'info' => $info,
                     'Peticion' => $peticion, 
-                ];
-                echo json_encode($response);
-                break;
-
-            case 'RegistrarGet':
-                $perfiles = Perfil::where('UsuarioID', $ID)->get();
-                log($perfiles);
-                if (sizeof($perfiles)==0){
-                    $info = 'Error-Usuario no existe/sin perfil(es)';
-                    $perfiles = null;
-                }else{
-                    $info = 'Perfil encontrado';
-                }
-                $response = [
-                    'Perfiles' => $perfiles,
-                    'ID' => $datos['ID'],
-                    'info' => $info,
-                    'Peticion' => $peticion,
                 ];
                 echo json_encode($response);
                 break;
@@ -138,9 +139,10 @@ class PerfilController extends Controller
         $datos = $request->all();
         $ID = $datos['ClienteID'];
         $peticion = $datos['Peticion'];
+
         switch ($peticion){
             case 'EditarGet': 
-                $perfiles = Perfil::where('UsuarioID', $ID)->get();
+                $perfiles = Perfil::where('UsuarioID', $ID)->where('ID', '>', 0)->get();
                 info($perfiles);
                 //verifico si hay perfiles o no
                 if (sizeof($perfiles)==0){
@@ -159,40 +161,38 @@ class PerfilController extends Controller
 
             case 'EditarPost':
                 $usuario = Usuario::find($ID);
-                $perfil = Perfil::where('UsuarioID', $ID)->where('Tipo', $datos['Tipo'])->first();
+                $perfil = Perfil::where('UsuarioID', $ID)->where('Tipo', $datos['Tipo'])->where('ID', '>', 0)->first();
+                $admintipo = new AdminTipo();
+
                 if ($usuario){
                     switch ($datos['Tipo']){
                         case 'A':
-                            $admin = Administrativo::find($ID);
-                            $admin->Cargo = $datos['Cargo'];
-                            $admin->Turno = $datos['Turno'];
-                            $usuario->RolA = 1;
+                            $admintipo->ActualizarAdmin($ID, $datos['Cargo'], $datos['Turno']);
+                            //$usuario->RolA = 1;
                             break;
 
                         case 'C':
-                            $cliente = Cliente::find($ID);
-                            $cliente->Suscripcion = $datos['Suscripcion'];
-                            $cliente->Fecha_ini_mem = $datos['Fecha_ini'];
-                            $cliente->Fecha_fin_mem = $datos['Fecha_fin'];
-                            $usuario->RolC = 1;
+                            $admintipo->ActualizarCliente($ID, $datos['Suscripcion'], $datos['Fecha_ini'], $datos['Fecha_fin']);
+                            //$usuario->RolC = 1;
                             break;
 
                         case 'I':
-                            $instructor = Instructor::find($ID);
-                            $instructor->Especialidad = $datos['Especialidad'];
-                            $usuario->RolI = 1;
+                            $admintipo->ActualizarInstructor($ID, $datos['Especialidad']);
+                            //$usuario->RolI = 1;
                             break;
 
                         case 'N':
-                            $nutricionista = Nutricionista::find($ID);
-                            $nutricionista->Cargo = $datos['Horario'];
-                            $usuario->RolN = 1;
+                            $admintipo->ActualizarNutricionista($ID, $datos['Horario']);
+                            //$usuario->RolN = 1;
                             break;
                     }
+                    //si se escribio alguna contrasena para cambiar la cambiara
                     if ($datos['Contrasena']){
                         $perfil->Contrasena = $datos['Contrasena'];
+                        $perfil->save();
                     }
-                    $info = 'Perfil editado exitosamente';
+                    // solo info para enviar
+                    $info = 'Perfil editado';
                 } else {
                     $info = 'Error - No se encuentra ID del usuario';
                 }
@@ -210,9 +210,10 @@ class PerfilController extends Controller
         $datos = $request->all();
         $peticion = $datos['Peticion'];
         $ID = $datos['ClienteID'];
+
         switch ($peticion){
             case 'EliminarGet':
-                $perfiles = Perfil::where('UsuarioID', $ID)->get();
+                $perfiles = Perfil::where('UsuarioID', $ID)->where('ID', '>', 0)->get();
                 if (sizeof($perfiles)==0){
                     $info = 'Error - No hay perfiles a mostrar';
                 }else{
@@ -228,14 +229,55 @@ class PerfilController extends Controller
                 break;
 
             case 'EliminarPost': 
+                $perfil = Perfil::where('UsuarioID', $ID)->where('Tipo', $datos['Tipo'])->where('ID','>',0)->first();
+                $usuario = Usuario::find($ID);
+                $admintipo = new AdminTipo();
+                if ($perfil && $usuario){
+                    switch ($datos['Tipo']){
+                        case 'A':
+                            $admintipo->EliminarAdmin($ID);
+                            $usuario->RolA = 0;
+                            break;
 
+                        case 'C':
+                            $admintipo->EliminarCliente($ID);
+                            $usuario->RolC = 0;
+                            break;
+
+                        case 'I':
+                            $admintipo->Eliminarinstructor($ID);
+                            $usuario->RolI = 0;
+                            break;
+
+                        case 'N':
+                            $admintipo->EliminarNutricionista($ID);
+                            $usuario->RolN = 0;
+                            break;
+                    }
+                    $perfil->ID = -($perfil->ID);
+
+                    //guardo pequenos cambios 
+                    $usuario->save();
+                    $perfil->save();
+
+                    $info = 'Perfil eliminado exitosamente';
+                }else{
+                    $info = 'Error - No existe el perfil';
+                }
+                $response = [
+                    //ID del administrador
+                    'ID' => $datos['ID'],
+                    'Peticion' => $peticion,
+                    'info' => $info,
+                ];
+                echo json_encode($response);
                 break;
         }
     }
 
     public function listar(Request $request) {
         $datos = $request->all();
-        $perfiles = Perfil::where('UsuarioID', '>', 0)->where('Estado', 'A')->get();
+        $perfiles = Perfil::where('UsuarioID', '>', 0)->where('ID','>',0)->get();
         if (!$perfiles){
             $info = 'Error - No existen perfiles';
         }else{

@@ -33,7 +33,13 @@ class AdminTipo{
         $usuario->Suscripcion = $sus;
         $usuario->Fecha_ini_mem = $fecha_ini_mem;
         $usuario->Fecha_fin_mem = $fecha_fin_mem;
+        $usuario->save();
         // nada que implementar aun
+    }
+
+    public function GetCliente($id){
+        $usuario = Cliente::find($id);
+        return $usuario;
     }
 
     public function CrearAdmin($id, $cargo, $turno){
@@ -57,6 +63,11 @@ class AdminTipo{
         $usuario->save();
     }
 
+    public function GetAdmin($id){
+        $usuario = Administrativo::find($id);
+        return $usuario;
+    }
+
     public function CrearInstructor($id, $especialidad){
         $usuario = new Instructor([
             'ID' => $id,
@@ -76,6 +87,11 @@ class AdminTipo{
         $usuario->save();
     }
 
+    public function GetInstructor($id){
+        $usuario = Instructor::find($id);
+        return $usuario;
+    }
+
     public function CrearNutricionista($id, $horario){
         $usuario = new Nutricionista([
             'ID' => $id,
@@ -93,6 +109,11 @@ class AdminTipo{
         $usuario = Nutricionista::findOrFail($id);
         $usuario->Horario_atencion = $horario;
         $usuario->save();
+    }
+    
+    public function GetNutricionista($id){
+        $usuario = Nutricionista::find($id);
+        return $usuario;
     }
 
 

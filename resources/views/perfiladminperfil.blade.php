@@ -43,7 +43,7 @@
                 ID: {{$ID}}<br>
         </div>
     </div>
-
+    <!-- revisar comillas simples y dobles en los otros blade.php de admin -->
 </body>
 
 <script>
@@ -108,14 +108,14 @@
 
     function eliminar(){
         const container = document.getElementById('vistascontainer');
-        container.innerHTMl = ` <h1>ELIMINAR PERFIL</h1>
-                                <form method='post' action='perfiladmin/perfil' id=formulario>
+        container.innerHTML = ` <h1>ELIMINAR PERFIL</h1>
+                                <form action='/perfiladmin/perfil' method='post' id=formulario>
                                     <p id='info'> {{$info}} </p>
                                     <label for='ID'>ID:
                                         <input id='ID' name='ID' placeholder='ID USUARIO' required>
                                     </label>
 
-                                    <button type='button' onclick='enviar('EliminarGet')'>BUSCAR</button>
+                                    <button type='button' onclick="enviar('EliminarGet')">BUSCAR</button>
                                 </form>`;
     }
 
@@ -225,6 +225,7 @@
 
             case 'EliminarPost':
                 datos['ClienteID'] = document.getElementById('ID').value;
+                datos['Tipo'] = document.getElementById('Tipo').value;
                 break;
         }
         $.ajax({
@@ -278,6 +279,11 @@
                         }
                         break;
 
+                    case 'EliminarPost':
+                        eliminar();
+                        pinfo.innerHTML = datos['info'];
+                        break;
+
                     default: 
                         container.reset();
                         pinfo.innerText = datos['info'];
@@ -289,23 +295,21 @@
         });
     }
 
-    function get(usuarios, inex, peticionbutton, peticion){ 
+    function get(usuarios, incluye, peticionbutton, peticion){ 
         //usuarios es un array de perfiles, inex es un bool que incluye o excluye
         const container = document.getElementById('vistascontainer');
         //contendra el cuerpo del html
         let tipocontent = `<option value=' '>N/A</option>`; 
         let tipos = {
-            'A': inex,
-            'C': inex,
-            'I': inex,
-            'N': inex,
+            'A': incluye,
+            'C': incluye,
+            'I': incluye,
+            'N': incluye,
         };
         //verifico los tipos de perfiles que ya existen
-        console.log(usuarios);
-        usuarios.forEach(usuario => tipos[usuario['Tipo']]= !inex);
+        usuarios.forEach(usuario => tipos[usuario['Tipo']]= !incluye);
 
         for (let key in tipos) {
-            console.log('llave: ', key, 'value: ', tipos[key]);
             let rol = '';
             switch (key){
                 case 'A':
@@ -329,7 +333,6 @@
                 tipocontent += `<option value='${key}'> ${rol} </option>`;
             }
         }
-        console.log(tipocontent);
         //si ya existen todos los perfiles 
         container.innerHTML = ` <h1>${peticion} PERFIL</h1>
                                 <p id='info'> {{$info}} </p>
@@ -345,8 +348,7 @@
                                     <div id='formcontent'>
 
                                     </div>
-                                </form> 
-                                `; 
+                                </form>`; 
     }
 
     function formmostrar(peticionbutton, peticion){
@@ -439,11 +441,9 @@
                     break;
             }
         }else{
-            formcontent.innerHTML = `
-                <form>
-                    <button type='button' onclick='enviar("${peticionbutton}")'>${peticion}</button>
-                </form>  
-            `;
+            formcontent.innerHTML = `<form>
+                                        <button type='button' onclick='enviar("${peticionbutton}")'>${peticion}</button>
+                                     </form>`;
         }
     }
 
