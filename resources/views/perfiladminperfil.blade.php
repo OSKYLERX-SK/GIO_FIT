@@ -84,8 +84,8 @@
                     <form action="/perfiladmin/perfil" method="post" id="formulario">
 
                         <p id="info">{{$info}}</p> 
-                        <label for="ID">ID:</label>
-                        <input type="text" id="ID" name="ID" placeholder="ID" required>
+                        <label for="ID">CI:</label>
+                        <input type="text" id="ID" name="ID" placeholder="CI" required>
 
                         <button type="button" onclick="enviar('RegistrarGet')">BUSCAR</button> 
 

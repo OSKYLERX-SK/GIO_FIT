@@ -11,10 +11,10 @@ use Illuminate\Support\Facades\Log;
 
 class AdminController extends Controller
 {
-    public function adminget($ci=null)
+    public function adminget($ci = null)
     {
-        if (!$ci){
-            Log::info('Acceso administrador',['ID'=>$ci]);
+        if (!$ci) {
+            Log::info('Acceso administrador', ['ID' => $ci]);
             $ci = session('ID');
         }
         //si exite CI envio los datos de admin
@@ -53,24 +53,26 @@ class AdminController extends Controller
         $ci = $datos['ID'];
 
         //con la peticion del post hago la accion correspondiente
-        switch ($peticion){
+        switch ($peticion) {
             case 'Usuario':
-                return redirect('/perfiladmin/usuario')->with('ID',$ci);
+                return redirect('/perfiladmin/usuario')->with('ID', $ci);
                 break;
             case 'Perfil':
-                return redirect('/perfiladmin/perfil')->with('ID',$ci);
+                return redirect('/perfiladmin/perfil')->with('ID', $ci);
                 break;
             case 'Promociones':
-                return redirect('/perfiladmin/promociones')->with('ID',$ci);
+                return redirect('/perfiladmin/promociones')->with('ID', $ci);
                 break;
             case 'Suscripcion':
-                return redirect('/perfiladmin/suscripciones')->with('ID',$ci);
+                return redirect('/perfiladmin/suscripciones')->with('ID', $ci);
                 break;
             case 'Pago':
-                return redirect('/perfiladmin/pago')->with('ID',$ci);
+                return redirect('/perfiladmin/pago')->with('ID', $ci);
+                break;
+            case 'Disicplinas':
+                return redirect('/perfiladmin/disciplinas')->with('ID', $ci);
                 break;
         }
         return $this->adminget($ci);
     }
-
 }
