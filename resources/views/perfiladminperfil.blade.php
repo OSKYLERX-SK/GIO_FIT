@@ -84,8 +84,9 @@
                     <form action="/perfiladmin/perfil" method="post" id="formulario">
 
                         <p id="info">{{$info}}</p> 
-                        <label for="ID">ID:</label>
-                        <input type="text" id="ID" name="ID" placeholder="ID" required>
+                        <label for="ID">CI:
+                            <input type="text" id="ID" name="ID" placeholder="CI" required>
+                        </label>
 
                         <button type="button" onclick="enviar('RegistrarGet')">BUSCAR</button> 
 
@@ -98,8 +99,9 @@
                     <form action="/perfiladmin/perfil" method="post" id="formulario">
 
                         <p id="info">{{$info}}</p> 
-                        <label for="ID">ID:</label>
-                        <input type="text" id="ID" name="ID" placeholder="ID" required>
+                        <label for="ID">CI:
+                            <input type="text" id="ID" name="ID" placeholder="CI" required>
+                        </label>
 
                         <button type="button" onclick="enviar('EditarGet')">BUSCAR</button> 
                       
@@ -111,8 +113,8 @@
         container.innerHTML = ` <h1>ELIMINAR PERFIL</h1>
                                 <form action='/perfiladmin/perfil' method='post' id=formulario>
                                     <p id='info'> {{$info}} </p>
-                                    <label for='ID'>ID:
-                                        <input id='ID' name='ID' placeholder='ID USUARIO' required>
+                                    <label for='ID'>CI:
+                                        <input id='ID' name='ID' placeholder='CI USUARIO' required>
                                     </label>
 
                                     <button type='button' onclick="enviar('EliminarGet')">BUSCAR</button>

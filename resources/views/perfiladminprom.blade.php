@@ -255,7 +255,7 @@
 
                     case 'EditarGet': 
                         if (datos['Promocion']){
-                            //aqui la logica necesaria
+                            
                         }else{
                             let pinfo = datos['info'];
                         }

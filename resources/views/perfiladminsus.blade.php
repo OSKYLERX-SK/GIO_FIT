@@ -48,27 +48,66 @@
 
 <script>
     function showform(number) {
-        const formcontainer = document.getElementById('vistascontainer');
-        formbody = '';
         switch (number) {
             case 1:
-                formbody = informacion();
+                informacion();
                 break;
             case 2:
-                formbody = registrar();
+                registrar();
                 break;
             case 3:
-                formbody = editar();
+                editar();
                 break;
             case 4:
-                formbody = eliminar();
+                eliminar();
                 break;
             case 5:
-                formbody = ver();
+                ver();
                 break;
         }
-        formcontainer.innerHTML = formbody;
     }
+
+    function informacion(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>INFORMACION</h1>
+            <br>
+                Nombre: {{$nombre}}<br>
+                Correo: {{$correo}}<br>
+                Telefono: {{$telefono}}<br>
+                Sexo: {{$sexo}}<br>
+                ID: {{$ID}}<br>
+        `;
+    }
+
+    function registrar(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>REGISTRAR SUSCRIPCION</h1>
+            <br>
+            <p id='info'>{{$info}}</p>
+            <form>
+                <
+            </form>
+        `;
+    }
+
+    function editar(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = ``;
+    }
+
+    function eliminar(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = ``;
+    }
+
+    function ver(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = ``;
+    }
+
+
 </script>
 
 </html>
