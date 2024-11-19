@@ -58,7 +58,7 @@ class DisciplinasController extends Controller{
         $datos = $request->all();
         $admindis = new AdminDisciplina();
         $sala = new AdminSala();
-        
+        $datossala = $sala->GetSalaByID($datos['IDsala']);
         //$admindis->CrearDisciplina($datos['Nombre'],$datos['Grupo'],,$datos['Sala'])
         
     }

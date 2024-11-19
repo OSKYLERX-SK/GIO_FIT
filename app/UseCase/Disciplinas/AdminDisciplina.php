@@ -32,4 +32,8 @@ class AdminDisciplina{
         $disci->save();
     }
 
+    public function GetDisciplina(){
+        
+    }
+
 }

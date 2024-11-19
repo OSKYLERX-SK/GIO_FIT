@@ -81,7 +81,7 @@
     function anadir(){
         const container = document.getElementById('vistascontainer');
         container.innerHTML = `   <h1>REGISTRAR PERFIL</h1> <br>
-                    <form action="/perfiladmin/perfil" method="post" id="formulario">
+                    <form action="/perfiladmin/disciplinas" method="post" id="formulario">
 
                         <p id="info">{{$info}}</p> 
                         <label for="Nombre">Nombre:</label>
@@ -89,7 +89,7 @@
                         <label for="Grupo">Grupo:</label>
                         <input type="text" id="Grupo" name="Grupo" placeholder="Grupo" required>
                         <label for="Sala">Sala:</label>
-                        <input type="number" id="Sala" name="Sala" placeholder="Sala" required>
+                        <input type="number" id="IDsala" name="Sala" placeholder="Sala" required>
                         <button type="button" onclick="enviar('AnadirGet')">AÑADIR</button> 
 
                     </form> `;
