@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{asset('css/styleperfiladmin.css')}}">
     <title>PerfilAdministrativo</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
@@ -22,10 +23,10 @@
 
         <div class="botones">
             <button onclick="showform(1)">INFORMACION</button>
-            <button onclick="showform(2)">REGISTRAR USUARIO</button>
-            <button onclick="showform(3)">EDITAR USUARIO</button>
-            <button onclick="showform(4)">ELIMINAR USUARIO</button>
-            <button onclick="showform(5)">VER USUARIO</button>
+            <button onclick="showform(2)">REGISTRAR PROMOCION</button>
+            <button onclick="showform(3)">EDITAR PROMOCION</button>
+            <button onclick="showform(4)">ELIMINAR PROMOCION</button>
+            <button onclick="showform(5)">VER PROMOCIONES</button>
         </div>
     </div>
 
@@ -48,27 +49,245 @@
 
 <script>
     function showform(number) {
-        const formcontainer = document.getElementById('vistascontainer');
-        formbody = '';
         switch (number) {
             case 1:
-                formbody = informacion();
+                informacion();
                 break;
             case 2:
-                formbody = registrar();
+                registrar();
                 break;
             case 3:
-                formbody = editar();
+                editar();
                 break;
             case 4:
-                formbody = eliminar();
+                eliminar();
                 break;
             case 5:
-                formbody = ver();
+                ver();
                 break;
         }
-        formcontainer.innerHTML = formbody;
     }
+
+    function informacion(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>INFORMACION</h1>
+            <br>
+                Nombre: {{$nombre}}<br>
+                Correo: {{$correo}}<br>
+                Telefono: {{$telefono}}<br>
+                Sexo: {{$sexo}}<br>
+                ID: {{$ID}}<br>
+        `;
+    }
+
+    function registrar(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>REGISTRAR PROMOCION</h1>
+            <br>
+            <p id='info'>{{$info}}</p>
+                <form>
+                    <label for='Nombre'>Nombre:
+                        <input type='text' name='Nombre' id='Nombre' placeholder='Nombre Promocion' required>
+                    </label>
+
+                    <label for='Tipo'>Tipo descuento:
+                        <select id='Tipo' name='Tipo'>
+                            <option value='Unitario'>Unitario</option>
+                            <option value='Porcentual'>Porcentual</option>
+                        </select>
+                    </label>
+
+                    <label for='Valor'>Valor:
+                        <input type='number' name='Valor' id='Valor' placeholder='Valor' required>
+                    </label>
+
+                    <label for='Estado'>Estado:
+                        <select id='Estado' name='Estado'>
+                            <option value='A'>Activo</option>
+                            <option value='I'>Inactivo</option>
+                        </select>
+                    </label>
+
+                    <label for='Fecha_ini'>Fecha inicio:
+                        <input type='date' name='Fecha_ini' id='Fecha_ini' placeholder='Fecha de inicio' required>
+                    </label>
+
+                    <label for='Fecha_fin'>Fecha fin:
+                        <input type='date' name='Fecha_fin' id='Fecha_fin' placeholder='Fecha de finalizacion' required>
+                    </label>
+
+                    <label for='Descripcion'>Descripcion:
+                        <input type='date' name='Descripcion' id='Descripcion' placeholder='Descripcion'>
+                    </label>
+
+                    <button type='button' onclick='enviar("Registrar")'>REGISTRAR</button>
+                </form>
+            `;
+    }
+
+    function editar(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>EDITAR PROMOCION</h1>
+            <br>
+            <p id='info'>{{$info}}</p>
+                <form>
+                    <label for='ID'>ID:
+                        <input type='number' name='ID' id='ID' placeholder='ID' required>
+                    </label>
+
+                    <button type='button' onclick='enviar("EditarGet")'>EDITAR</button>
+                </form>
+            `;
+    }
+
+    function eliminar(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>ELIMINAR PROMOCION</h1>
+            <br>
+            <p id='info'>{{$info}}</p>
+                <form>
+                    <label for='ID'>ID:
+                        <input type='number' name='ID' id='ID' placeholder='ID' required>
+                    </label>
+
+                    <button type='button' onclick='enviar("Eliminar")'>ELIMINAR</button>
+                </form>
+            `;
+    }
+
+    function ver(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `<div class="table-container">
+                            <h2>LISTA PROMOCIONES</h2>
+                            <p id="info">{{$info}}</p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Tipo</th>
+                                        <th>Valor</th>
+                                        <th>Estado</th>
+                                        <th>Fecha Inicio</th>
+                                        <th>Fecha Fin</th>
+                                        <th>Descripcion</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodycontent">
+
+                                </tbody>
+                            </table>
+                          </div>`;
+        enviar('Listar');
+    }
+
+    function enviar(peticion){
+        let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+		
+        let data = {
+			'_token': token,
+			'ID': '{{$ID}}',
+			'Peticion': peticion,
+		};
+
+        switch (peticion){
+            case 'Registrar': 
+                data['PromoID'] = document.getElementById('ID').value;
+                data['Nombre'] = document.getElementById('Nombre').value;
+                data['Tipo'] = document.getElementById('Tipo').value;
+                data['Valor'] = document.getElementById('Valor').value;
+                data['Estado'] = document.getElementById('Estado').value;
+                data['Fecha_ini'] = document.getElementById('Fecha_ini').value;
+                data['Fecha_fin'] = document.getElementById('Fecha_fin').value;
+                data['Descripcion'] = document.getElementById('Descripcion').value;
+                break;
+
+            case 'EditarGet': 
+                data['PromoID'] = document.getElementById('ID').value;
+                break;
+
+            case 'EditarPost':
+                data['PromoID'] = document.getElementById('ID').value;
+                data['Nombre'] = document.getElementById('Nombre').value;
+                data['Tipo'] = document.getElementById('Tipo').value;
+                data['Valor'] = document.getElementById('Valor').value;
+                data['Estado'] = document.getElementById('Estado').value;
+                data['Fecha_ini'] = document.getElementById('Fecha_ini').value;
+                data['Fecha_fin'] = document.getElementById('Fecha_fin').value;
+                data['Descripcion'] = document.getElementById('Descripcion').value;
+                break; 
+
+            case 'Eliminar': 
+                data['PromoID'] = document.getElementById('ID').value;
+                break; 
+
+            case 'Listar': 
+                break;
+        }
+        //antes de esto va la la preparacion de los datos (variable data)
+        //que se enviara al servidor.
+
+        //con ajax se envia la informacion al servidor y se espera por una 
+        //respuesta (success(response) o error(xhr,status, error))
+        $.ajax({
+            url: '/perfiladmin/promociones',
+            type: 'post',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            headers: {
+            'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
+            },
+            success: function (response) {
+                //Si todo ok, esta funcion se ejecuta y aqui se obtiene la respuesta del servidor
+                let datos = JSON.parse(response);
+                console.log('Exito', datos);
+                let pinfo = document.getElementById('info');
+
+                switch (datos['Peticion']){
+                    case 'Registrar': 
+                        registrar();
+                        pinfo.innerHTML = datos['info'];
+                        break;
+
+                    case 'EditarGet': 
+                        if (datos['Promocion']){
+                            //aqui la logica necesaria
+                        }else{
+                            let pinfo = datos['info'];
+                        }
+                        break;
+
+                    case 'EditarPost':
+                        editar();
+                        pinfo.innerHTML = datos['info'];
+                        break;
+
+                    case 'Eliminar':
+                        eliminar();
+                        pinfo.innerHTML = datos['info'];
+                        break;
+
+                    case 'Listar': 
+                        if (Array.isArray(datos['Promociones'])){
+                            ver(datos['Promociones']);
+                        }else{
+                            pinfo.innerHTML = datos['info'];
+                        }
+                        break;
+                }
+            },
+            error: function (jqXHR, textStatus, error){
+                //Si algo falla, esta funcion se ejecuta y se obtiene el error 
+                console.error('Error:', error);
+            },
+        });
+
+    }
+
 </script>
 
 </html>

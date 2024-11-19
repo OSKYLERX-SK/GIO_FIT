@@ -7,6 +7,7 @@ use App\Models\Promociones;
 use App\Models\Suscripcion;
 use App\UseCase\Administracion\AdminComprobante;
 use App\UseCase\Administracion\AdminPago;
+use App\UseCase\Usuarios\AdminUsuario;
 use DateTime;
 use Illuminate\Http\Request;
 
@@ -15,7 +16,16 @@ use Illuminate\Http\Request;
 class PagoController extends Controller{
     
     public function pagoget(){
-        return view('perfiladminpago');
+        $ci = session('ID');
+        $adminusuario = new AdminUsuario();
+        $usuario = $adminusuario->GetUserByCI($ci);
+        $nombre = $usuario->Nombre;
+        $telefono = $usuario->Telefono;
+        $correo = $usuario->Correo;
+        $sexo = $usuario->Sexo;
+        $info = '';
+        $ID = $ci;
+        return view('perfiladminpago', compact('nombre','correo','sexo','telefono','ID','info'));
     }
 
     public function pagopost(Request $request){

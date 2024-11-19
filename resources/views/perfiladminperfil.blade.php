@@ -147,7 +147,6 @@
 
     function enviar(peticion){
         const container = document.getElementById('formulario');
-        let pinfo = document.getElementById('info');
         let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
         let datos = {
@@ -237,7 +236,9 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             }, success: function (response){
                 console.log(JSON.parse(response));
+                let pinfo = document.getElementById('info');
                 let datos = JSON.parse(response);
+                
                 switch (datos['Peticion']){
                     case 'Listar':
                         listar(datos['Perfiles']); 

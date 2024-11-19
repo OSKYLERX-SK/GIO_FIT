@@ -42,4 +42,9 @@ class AdminPromociones
         $promo->Descripcion = $descrip;
         $promo->save();
     }
+
+    public function GetObjByID($id){
+        $promo = Promociones::where('ID', $id)->where('ID','>',0)->orderBy('ID', 'desc')->first();
+        return $promo;
+    }
 }
