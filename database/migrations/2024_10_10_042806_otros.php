@@ -13,7 +13,7 @@ return new class extends Migration
     {
         //
         Schema::create('PROMOCIONES', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(10000);
             $table->string('Nombre', 20);
             $table->string('Tipo', 20);
             $table->decimal('Valor');
@@ -24,7 +24,7 @@ return new class extends Migration
         });
 
         Schema::create('SUSCRIPCION', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(1);
             $table->string('Membresia', 20);
             $table->string('Plan', 10);
             $table->string('Descripcion', 40);
@@ -32,7 +32,7 @@ return new class extends Migration
         });
 
         Schema::create('PAGO', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(50000);
             $table->string('Metodo_de_pago',1);
             $table->date('Fecha');
             $table->decimal('Monto_total');
@@ -49,7 +49,7 @@ return new class extends Migration
         });
 
         Schema::create('COMPROBANTE', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(7000);
             $table->decimal('Monto');
             $table->date('Fecha_ini_mem');
             $table->date('Fecha_fin_mem');
