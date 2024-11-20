@@ -126,9 +126,9 @@
         container.innerHTML = ` 
                             <div class="table-container">
                                 <h2>LISTA PERFILES</h2>
-                                <p id='info'>{{$info}}</p>
                                 
                                 <table>
+                                <p id='info'>{{$info}}</p>
                                     <thead>
                                         <tr>
                                             <th>ID</th>
@@ -238,8 +238,8 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             }, success: function (response){
                 console.log(JSON.parse(response));
-                let pinfo = document.getElementById('info');
-                let datos = JSON.parse(response);
+                pinfo = document.getElementById('info');
+                datos = JSON.parse(response);
                 
                 switch (datos['Peticion']){
                     case 'Listar':
@@ -338,8 +338,8 @@
         }
         //si ya existen todos los perfiles 
         container.innerHTML = ` <h1>${peticion} PERFIL</h1>
-                                <p id='info'> {{$info}} </p>
                                 <form method='post' action='perfiladmin/perfil' id='formulario'>
+                                <p id='info'> {{$info}} </p>
                                     <label for='ID'> ID:
                                         <input type='text' id='ID' name='ID' placeholder='ID' value='${ClienteID}' required readonly>
                                     </label>
