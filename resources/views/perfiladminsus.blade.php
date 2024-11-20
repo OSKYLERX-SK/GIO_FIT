@@ -87,7 +87,21 @@
             <br>
             <p id='info'>{{$info}}</p>
             <form>
-                <
+                <label for='Membresia'>Membresia:
+                    <input type='text' name='Membresia' id='Membresia' placeholder='Membresia' required>
+                </label>
+
+                <label for='Plan'>Plan:
+                    
+                </label>
+
+                <label for='Descripcion'>Membresia:
+                    <input type='text' name='Membresia' id='Membresia' placeholder='Membresia' required>
+                </label>
+                  
+                <label for='Precio'>Precio:
+                    <input type='number' step='0.01' name='Precio' id='Precio' placeholder='Ejemplo: 321.50' required>
+                </label>
             </form>
         `;
     }
