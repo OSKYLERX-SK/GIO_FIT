@@ -86,8 +86,8 @@
         container.innerHTML = `
             <h1>REGISTRAR PROMOCION</h1>
             <br>
-            <p id='info'>{{$info}}</p>
-                <form>
+                <form id='formulario'>
+                    <p id='info'>{{$info}}</p>
                     <label for='Nombre'>Nombre:
                         <input type='text' name='Nombre' id='Nombre' placeholder='Nombre Promocion' required>
                     </label>
@@ -119,7 +119,7 @@
                     </label>
 
                     <label for='Descripcion'>Descripcion:
-                        <input type='date' name='Descripcion' id='Descripcion' placeholder='Descripcion'>
+                        <input type='text' name='Descripcion' id='Descripcion' placeholder='Descripcion'>
                     </label>
 
                     <button type='button' onclick='enviar("Registrar")'>REGISTRAR</button>
@@ -132,8 +132,8 @@
         container.innerHTML = `
             <h1>EDITAR PROMOCION</h1>
             <br>
-            <p id='info'>{{$info}}</p>
-                <form>
+                <form id='formulario'>
+                    <p id='info'>{{$info}}</p>
                     <label for='ID'>ID:
                         <input type='number' name='ID' id='ID' placeholder='ID' required>
                     </label>
@@ -148,8 +148,8 @@
         container.innerHTML = `
             <h1>ELIMINAR PROMOCION</h1>
             <br>
-            <p id='info'>{{$info}}</p>
-                <form>
+                <form id='formulario'>
+                    <p id='info'>{{$info}}</p>
                     <label for='ID'>ID:
                         <input type='number' name='ID' id='ID' placeholder='ID' required>
                     </label>
@@ -163,8 +163,8 @@
         const container = document.getElementById('vistascontainer');
         container.innerHTML = `<div class="table-container">
                             <h2>LISTA PROMOCIONES</h2>
-                            <p id="info">{{$info}}</p>
                             <table>
+                                <p id="info">{{$info}}</p>
                                 <thead>
                                     <tr>
                                         <th>ID</th>
@@ -195,8 +195,7 @@
 		};
 
         switch (peticion){
-            case 'Registrar': 
-                data['PromoID'] = document.getElementById('ID').value;
+            case 'Registrar':
                 data['Nombre'] = document.getElementById('Nombre').value;
                 data['Tipo'] = document.getElementById('Tipo').value;
                 data['Valor'] = document.getElementById('Valor').value;
@@ -243,38 +242,41 @@
             },
             success: function (response) {
                 //Si todo ok, esta funcion se ejecuta y aqui se obtiene la respuesta del servidor
-                let datos = JSON.parse(response);
+                datos = JSON.parse(response);
                 console.log('Exito', datos);
-                let pinfo = document.getElementById('info');
 
                 switch (datos['Peticion']){
-                    case 'Registrar': 
-                        registrar();
+                    case 'Registrar':
+                        pinfo = document.getElementById('info');
                         pinfo.innerHTML = datos['info'];
                         break;
 
                     case 'EditarGet': 
                         if (datos['Promocion']){
-                            //aqui la logica necesaria
+                            get(datos['Promocion']);
                         }else{
+                            pinfo = document.getElementById('info');
                             let pinfo = datos['info'];
                         }
                         break;
 
                     case 'EditarPost':
                         editar();
+                        pinfo = document.getElementById('info');
                         pinfo.innerHTML = datos['info'];
                         break;
 
                     case 'Eliminar':
                         eliminar();
+                        pinfo = document.getElementById('info');
                         pinfo.innerHTML = datos['info'];
                         break;
 
                     case 'Listar': 
                         if (Array.isArray(datos['Promociones'])){
-                            ver(datos['Promociones']);
+                            listar(datos['Promociones']);
                         }else{
+                            pinfo = document.getElementById('info');
                             pinfo.innerHTML = datos['info'];
                         }
                         break;
@@ -286,6 +288,77 @@
             },
         });
 
+    }
+
+    function get(promocion){
+        let container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>EDITAR PROMOCION</h1>
+            <br>
+            <form id='formulario'>
+                    <p id='info'>{{$info}}</p>
+                    <labe for='ID'>ID:
+                        <input type='text' name='ID' id='ID' value="${promocion['ID']}" required readonly>
+                    </label>
+
+                    <label for='Nombre'>Nombre:
+                        <input type='text' name='Nombre' id='Nombre' placeholder='Nombre Promocion' value="${promocion['Nombre']}" required>
+                    </label>
+
+                    <label for='Tipo'>Tipo descuento:
+                        <select id='Tipo' name='Tipo' value="${promocion['Tipo']}">
+                            <option value='Unitario'>Unitario</option>
+                            <option value='Porcentual'>Porcentual</option>
+                        </select>
+                    </label>
+
+                    <label for='Valor'>Valor:
+                        <input type='number' name='Valor' id='Valor' placeholder='Valor' value="${promocion['Valor']}" required>
+                    </label>
+
+                    <label for='Estado'>Estado:
+                        <select id='Estado' name='Estado' value="${promocion['Estado']}">
+                            <option value='A'>Activo</option>
+                            <option value='I'>Inactivo</option>
+                        </select>
+                    </label>
+
+                    <label for='Fecha_ini'>Fecha inicio:
+                        <input type='date' name='Fecha_ini' id='Fecha_ini' placeholder='Fecha de inicio' value="${promocion['Fecha_ini']}" required>
+                    </label>
+
+                    <label for='Fecha_fin'>Fecha fin:
+                        <input type='date' name='Fecha_fin' id='Fecha_fin' placeholder='Fecha de finalizacion' value="${promocion['Fecha_fin']}" required>
+                    </label>
+
+                    <label for='Descripcion'>Descripcion:
+                        <input type='text' name='Descripcion' id='Descripcion' placeholder='Descripcion' value="${promocion['Descripcion']}">
+                    </label>
+
+                    <button type='button' onclick='enviar("EditarPost")'>EDITAR</button>
+            </form>
+        `;
+    }
+
+    function listar(promociones){
+        let container = document.getElementById('tbodycontent');
+        let cuerpo = '';
+        for (let i=0; i<promociones.length; i++){
+            let promocion = promociones[i];
+            cuerpo+=`
+                <tr>
+                    <td>${promocion['ID']}</td>
+                    <td>${promocion['Nombre']}</td>
+                    <td>${promocion['Tipo']}</td>
+                    <td>${promocion['Valor']}</td>
+                    <td>${promocion['Estado']}</td>
+                    <td>${promocion['Fecha_ini']}</td>
+                    <td>${promocion['Fecha_fin']}</td>
+                    <td>${promocion['Descripcion']}</td>
+                </tr>
+            `;
+        }
+        container.innerHTML = cuerpo;
     }
 
 </script>

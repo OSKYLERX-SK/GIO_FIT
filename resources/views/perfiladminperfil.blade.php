@@ -84,8 +84,10 @@
                     <form action="/perfiladmin/perfil" method="post" id="formulario">
 
                         <p id="info">{{$info}}</p> 
-                        <label for="ID">CI:</label>
-                        <input type="text" id="ID" name="ID" placeholder="CI" required>
+
+                        <label for="ID">CI:
+                            <input type="text" id="ID" name="ID" placeholder="CI" required>
+                        </label>
 
                         <button type="button" onclick="enviar('RegistrarGet')">BUSCAR</button> 
 
@@ -98,8 +100,9 @@
                     <form action="/perfiladmin/perfil" method="post" id="formulario">
 
                         <p id="info">{{$info}}</p> 
-                        <label for="ID">ID:</label>
-                        <input type="text" id="ID" name="ID" placeholder="ID" required>
+                        <label for="ID">CI:
+                            <input type="text" id="ID" name="ID" placeholder="CI" required>
+                        </label>
 
                         <button type="button" onclick="enviar('EditarGet')">BUSCAR</button> 
                       
@@ -111,8 +114,8 @@
         container.innerHTML = ` <h1>ELIMINAR PERFIL</h1>
                                 <form action='/perfiladmin/perfil' method='post' id=formulario>
                                     <p id='info'> {{$info}} </p>
-                                    <label for='ID'>ID:
-                                        <input id='ID' name='ID' placeholder='ID USUARIO' required>
+                                    <label for='ID'>CI:
+                                        <input id='ID' name='ID' placeholder='CI USUARIO' required>
                                     </label>
 
                                     <button type='button' onclick="enviar('EliminarGet')">BUSCAR</button>
@@ -124,9 +127,9 @@
         container.innerHTML = ` 
                             <div class="table-container">
                                 <h2>LISTA PERFILES</h2>
-                                <p id='info'>{{$info}}</p>
                                 
                                 <table>
+                                <p id='info'>{{$info}}</p>
                                     <thead>
                                         <tr>
                                             <th>ID</th>
@@ -236,8 +239,8 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             }, success: function (response){
                 console.log(JSON.parse(response));
-                let pinfo = document.getElementById('info');
-                let datos = JSON.parse(response);
+                pinfo = document.getElementById('info');
+                datos = JSON.parse(response);
                 
                 switch (datos['Peticion']){
                     case 'Listar':
@@ -336,8 +339,8 @@
         }
         //si ya existen todos los perfiles 
         container.innerHTML = ` <h1>${peticion} PERFIL</h1>
-                                <p id='info'> {{$info}} </p>
                                 <form method='post' action='perfiladmin/perfil' id='formulario'>
+                                <p id='info'> {{$info}} </p>
                                     <label for='ID'> ID:
                                         <input type='text' id='ID' name='ID' placeholder='ID' value='${ClienteID}' required readonly>
                                     </label>

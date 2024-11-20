@@ -33,45 +33,9 @@ class AdminSuscripcion{
 
         $sus->save();
     }
-}
 
-class AdminPromociones{
-    function __construct()
-    {
-        echo "Instancia AdminPromociones creada \n";
+    public function getObjByID($id){
+        $sus = Suscripcion::where('ID', $id)->first();
+        return $sus;
     }
-
-    public function CrearPromocion($nombre, $tipo, $valor, $estado, $fecha_ini,
-                                   $fecha_fin, $descripcion){
-        $prom = new Promociones([
-            'Nombre' => $nombre, 
-            'Tipo' => $tipo,
-            'Valor' => $valor,
-            'Estado' => $estado,
-            'Fecha_ini' => $fecha_ini,
-            'Fecha_fin' => $fecha_fin,
-            'Descripcion' => $descripcion,
-        ]);
-        $prom->save();
-    }
-
-    public function EliminarPromocion($id){
-        $prom = Promociones::find($id);
-        $prom->delete();
-    }
-
-    public function ActualizarPromocion($id,$nombre, $tipo, $valor, $estado, $fecha_ini,
-                                        $fecha_fin, $descripcion){
-        $prom = Promociones::find($id);
-        $prom->Nombre = $nombre;
-        $prom->Tipo = $tipo;
-        $prom->Valor = $valor;
-        $prom->Estado = $estado;
-        $prom->Fecha_ini = $fecha_ini;
-        $prom->Fecha_fin = $fecha_fin;
-        $prom->Descripcion = $descripcion;
-
-        $prom->save();
-    }
-
 }

@@ -44,7 +44,7 @@ class AdminPromociones
     }
 
     public function GetObjByID($id){
-        $promo = Promociones::where('ID', $id)->where('ID','>',0)->orderBy('ID', 'desc')->first();
+        $promo = Promociones::where('ID', $id)->first();
         return $promo;
     }
 }
