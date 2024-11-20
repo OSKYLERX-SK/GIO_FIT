@@ -255,7 +255,7 @@
 
                     case 'EditarGet': 
                         if (datos['Promocion']){
-                            
+                            get(datos['Promocion']);
                         }else{
                             let pinfo = datos['info'];
                         }
@@ -273,7 +273,7 @@
 
                     case 'Listar': 
                         if (Array.isArray(datos['Promociones'])){
-                            ver(datos['Promociones']);
+                            listar(datos['Promociones']);
                         }else{
                             pinfo.innerHTML = datos['info'];
                         }
@@ -286,6 +286,77 @@
             },
         });
 
+    }
+
+    function get(promocion){
+        let container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>EDITAR PROMOCION</h1>
+            <br>
+            <p id='info'>{{$info}}</p>
+            <form>
+                    <labe for='ID'>ID:
+                        <input type='text' name='ID' id='ID' value="${promocion['ID']}" required readonly>
+                    </label>
+
+                    <label for='Nombre'>Nombre:
+                        <input type='text' name='Nombre' id='Nombre' placeholder='Nombre Promocion' value="${promocion['Nombre']}" required>
+                    </label>
+
+                    <label for='Tipo'>Tipo descuento:
+                        <select id='Tipo' name='Tipo' value="${promocion['Tipo']}">
+                            <option value='Unitario'>Unitario</option>
+                            <option value='Porcentual'>Porcentual</option>
+                        </select>
+                    </label>
+
+                    <label for='Valor'>Valor:
+                        <input type='number' name='Valor' id='Valor' placeholder='Valor' value="${promocion['Valor']}" required>
+                    </label>
+
+                    <label for='Estado'>Estado:
+                        <select id='Estado' name='Estado' value="${promocion['Estado']}">
+                            <option value='A'>Activo</option>
+                            <option value='I'>Inactivo</option>
+                        </select>
+                    </label>
+
+                    <label for='Fecha_ini'>Fecha inicio:
+                        <input type='date' name='Fecha_ini' id='Fecha_ini' placeholder='Fecha de inicio' value="${promocion['Fecha_ini']}" required>
+                    </label>
+
+                    <label for='Fecha_fin'>Fecha fin:
+                        <input type='date' name='Fecha_fin' id='Fecha_fin' placeholder='Fecha de finalizacion' value="${promocion['Fecha_fin']}" required>
+                    </label>
+
+                    <label for='Descripcion'>Descripcion:
+                        <input type='date' name='Descripcion' id='Descripcion' placeholder='Descripcion' value="${promocion['Descripcion']}">
+                    </label>
+
+                    <button type='button' onclick='enviar("EditarPost")'>EDITAR</button>
+            </form>
+        `;
+    }
+
+    function listar(promociones){
+        let container = documen.getElementById('tbodycontent');
+        let cuerpo = '';
+        for (let i=0; i<promociones.length; i++){
+            let promocion = promociones[i];
+            cuerpo+=`
+                <tr>
+                    <td>${promocion['ID']}</td>
+                    <td>${promocion['Nombre']}</td>
+                    <td>${promocion['Tipo']}</td>
+                    <td>${promocion['Valor']}</td>
+                    <td>${promocion['Estado']}</td>
+                    <td>${promocion['Fecha_ini']}</td>
+                    <td>${promocion['Fecha_fin']}</td>
+                    <td>${promocion['Descripcion']}</td>
+                </tr>
+            `;
+        }
+        container.innerHTML = cuerpo;
     }
 
 </script>

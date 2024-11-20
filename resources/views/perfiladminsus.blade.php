@@ -88,11 +88,22 @@
             <p id='info'>{{$info}}</p>
             <form>
                 <label for='Membresia'>Membresia:
-                    <input type='text' name='Membresia' id='Membresia' placeholder='Membresia' required>
+                    <select id='Membresia'>
+                        <option value='Premium'>Premium</option>
+                        <option value='Estandar'>Estandar</option>
+                        <option value='Basica'>Basica</option>
+                    </select>
                 </label>
 
                 <label for='Plan'>Plan:
-                    
+                    <select id='Plan'>
+                        <option value='Anual'>Anual</option>
+                        <option value='Semestral'>Semestral</option>
+                        <option value='Trimestral'>Trimestral</option>
+                        <option value='Mensual'>Mensual</option>
+                        <option value='Semanal'>Semanal</option>
+                        <option value='Diario'>Diario</option>
+                    </select>
                 </label>
 
                 <label for='Descripcion'>Membresia:
@@ -108,17 +119,192 @@
 
     function editar(){
         const container = document.getElementById('vistascontainer');
-        container.innerHTML = ``;
+        container.innerHTML = `
+            <h1>EDITAR SUSCRIPCION</h1>
+            <br>
+            <p id='info'>{{$info}}</p>
+            <form>
+                <label for='ID'>ID:
+                    <input id='ID' name='ID' placeholder='ID' required>
+                </label>
+                <button type='button' onclick='enviar("EditarGet")'>BUSCAR</button>
+            </form>
+        `;
     }
 
     function eliminar(){
         const container = document.getElementById('vistascontainer');
-        container.innerHTML = ``;
+        container.innerHTML = `
+            <h1>ELIMINAR SUSCRIPCION</h1>
+            <br>
+            <p id='info'>{{$info}}</p>
+            <form>
+                <label for='ID'>ID:
+                    <input id='ID' name='ID' placeholder='ID' required>
+                </label>
+                <button type='button' onclick='enviar("Eliminar")'>BUSCAR</button>
+            </form>
+        `;
     }
 
     function ver(){
         const container = document.getElementById('vistascontainer');
-        container.innerHTML = ``;
+        container.innerHTML = `
+            <h1>LISTAR SUSCRIPCIONES</h1>
+            <br>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>MEMBRESIA</th>
+                        <th>PLAN</th>
+                        <th>DESCRIPCION</th>
+                        <th>PRECIO</th>
+                    </tr>
+                </thead>
+                <tbody id='tbodycontent'>
+
+                </tbody>
+            </table>
+        `;
+        enviar('Listar');
+    }
+
+    function enviar(peticion){
+        let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        let data = {
+            'ID' : '{{$ID}}',
+            'Peticion' : peticion,
+            '_token' : token,
+        };
+
+        switch (peticion){
+            case 'Registrar': 
+                break;
+            
+            case 'EditarGet': 
+                break;
+
+            case 'EditarPost': 
+                break;
+
+            case 'Eliminar': 
+                break;
+
+            case 'Listar': 
+                break;
+        }
+
+        $.ajax({
+            url: '/perfiladmin/suscripcion',
+            type: 'post',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            headers: {
+                'X-CSRF-TOKEN': token
+            },
+            success : function(response){
+                pinfo = document.getElementById('info');
+                console.log(JSON.parse(response));
+                datos = JSON.parse(response);
+                switch (datos['Peticion']){
+                    case 'Registrar':
+                        registrar();
+                        pinfo.innerHTML = datos['info'];
+                        break;
+
+                    case 'EditarGet':
+                        if (datos['Suscripcion']){
+                            get(datos['Suscripcion']);
+                        }else{
+                            pinfo.innerHTML = datos['info'];
+                        }
+                        break;
+
+                    case 'EditarPost':
+                        editar();
+                        pinfo.innerHTML = datos['info'];
+                        break;
+
+                    case 'Eliminar':
+                        eliminar();
+                        pinfo.innerHTML = datos['info'];
+                        break;
+                        
+                    case 'Listar':
+                        if (Array.isArray(datos['Suscripciones'])){
+                            listar();
+                        }else{
+                            pinfo.innerHTML= datos['info'];
+                        }
+                        break;
+                }
+            },
+            error: function(xhr,status,error){
+                console.error(error);
+            },
+        });
+    }
+
+    function get(suscripcion){
+        let container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>EDITAR SUSCRIPCION</h1>
+            <br>
+            <p id='info'>{{$info}}</p>
+            <form>
+                <label for='ID'>ID:
+                    <input name='ID' id='ID' placeholder='ID' value='${suscripcion["ID"]}' required readonly>
+                </label>
+
+                <label for='Membresia'>Memebresia:
+                    <select id='Membresia' name='Membresia' value='${suscripcion["Membresia"]}'>
+                        <option value='Premium'>Premium</option>
+                        <option value='Estandar'>Estandar</option>
+                        <option value='Basica'>Basica</option>
+                    </select>
+                </label>
+
+                <label for='Plan'>Plan:
+                    <select name='Plan' id='Plan' value='${suscripcion["Plan"]}'>
+                        <option value='Anual'>Anual</option>
+                        <option value='Semestral'>Semestral</option>
+                        <option value='Trimestral'>Trimestral</option>
+                        <option value='Mensual'>Mensual</option>
+                        <option value='Semanal'>Semanal</option>
+                        <option value='Diario'>Diario</option>
+                    </select>
+                </label>
+
+                <label for='Descripcion'>Descripcion:
+                    <input name='Descripcion' id='Descripcion' placeholder='Descripcion' value='${suscripcion["Descripcion"]}'>
+                </label>
+
+                <label for='Precio'>Precio:
+                    <input type='number' step='0.01' name='Precio' id='Precio' placeholder='Ejemplo 321.50' value='${suscripcion["Precio"]}'>
+                </label>
+
+                <button type='button' onclick="enviar('EditarPost')">EDITAR</button>
+            </form>
+        `;
+    }
+
+    function listar(suscripciones){
+        let container =  document.getElementById('tbodycontent');
+        let cuerpo = '';
+        for (let i=0; i<suscripciones.length; i++) {
+            let suscripcion = suscripciones[i];
+            cuerpo += ` 
+                <tr>
+                    <td>${suscripcion['ID']}</td>
+                    <td>${suscripcion['Membresia']}</td>
+                    <td>${suscripcion['Plan']}</td>
+                    <td>${suscripcion['Descripcion']}</td>
+                    <td>${suscripcion['Precio']}</td>
+                </tr>            
+            `;
+        }
+        container.innerHTML = cuerpo;
     }
 
 
