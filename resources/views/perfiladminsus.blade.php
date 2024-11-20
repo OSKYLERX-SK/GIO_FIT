@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{asset('css/styleperfiladmin.css')}}">
     <title>PerfilAdministrativo</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
@@ -22,10 +23,10 @@
 
         <div class="botones">
             <button onclick="showform(1)">INFORMACION</button>
-            <button onclick="showform(2)">REGISTRAR USUARIO</button>
-            <button onclick="showform(3)">EDITAR USUARIO</button>
-            <button onclick="showform(4)">ELIMINAR USUARIO</button>
-            <button onclick="showform(5)">VER USUARIO</button>
+            <button onclick="showform(2)">REGISTRAR SUSCRIPCION</button>
+            <button onclick="showform(3)">EDITAR SUSCRIPCION</button>
+            <button onclick="showform(4)">ELIMINAR SUSCRIPCION</button>
+            <button onclick="showform(5)">VER SUSCRIPCIONES</button>
         </div>
     </div>
 
@@ -106,13 +107,15 @@
                     </select>
                 </label>
 
-                <label for='Descripcion'>Membresia:
-                    <input type='text' name='Membresia' id='Membresia' placeholder='Membresia' required>
+                <label for='Descripcion'>Descripcion:
+                    <input type='text' name='Descripcion' id='Descripcion' placeholder='Descripcion' required>
                 </label>
                   
                 <label for='Precio'>Precio:
                     <input type='number' step='0.01' name='Precio' id='Precio' placeholder='Ejemplo: 321.50' required>
                 </label>
+
+                <button type='button' onclick='enviar("Registrar")'>REGISTRAR</button>
             </form>
         `;
     }
@@ -180,15 +183,26 @@
 
         switch (peticion){
             case 'Registrar': 
+                data['Membresia']= document.getElementById('Membresia').value;
+                data['Plan']= document.getElementById('Plan').value;
+                data['Descripcion']= document.getElementById('Descripcion').value;
+                data['Precio']= document.getElementById('Precio').value;
                 break;
             
             case 'EditarGet': 
+                data['SusID'] = document.getElementById('ID').value;
                 break;
 
             case 'EditarPost': 
+                data['SusID'] = document.getElementById('ID').value;
+                data['Membresia']= document.getElementById('Membresia').value;
+                data['Plan']= document.getElementById('Plan').value;
+                data['Descripcion']= document.getElementById('Descripcion').value;
+                data['Precio']= document.getElementById('Precio').value;
                 break;
 
             case 'Eliminar': 
+                data['SusID'] = document.getElementById('ID').value;
                 break;
 
             case 'Listar': 
@@ -196,7 +210,7 @@
         }
 
         $.ajax({
-            url: '/perfiladmin/suscripcion',
+            url: '/perfiladmin/suscripciones',
             type: 'post',
             contentType: 'application/json',
             data: JSON.stringify(data),
@@ -233,7 +247,7 @@
                         
                     case 'Listar':
                         if (Array.isArray(datos['Suscripciones'])){
-                            listar();
+                            listar(datos['Suscripciones']);
                         }else{
                             pinfo.innerHTML= datos['info'];
                         }
@@ -292,6 +306,8 @@
     function listar(suscripciones){
         let container =  document.getElementById('tbodycontent');
         let cuerpo = '';
+        console.log(suscripciones.length);
+        console.log(suscripciones);
         for (let i=0; i<suscripciones.length; i++) {
             let suscripcion = suscripciones[i];
             cuerpo += ` 
@@ -301,7 +317,7 @@
                     <td>${suscripcion['Plan']}</td>
                     <td>${suscripcion['Descripcion']}</td>
                     <td>${suscripcion['Precio']}</td>
-                </tr>            
+                    </tr>            
             `;
         }
         container.innerHTML = cuerpo;

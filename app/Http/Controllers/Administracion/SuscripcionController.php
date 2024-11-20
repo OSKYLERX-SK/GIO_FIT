@@ -6,29 +6,32 @@ use App\Http\Controllers\Controller;
 use App\Models\Suscripcion;
 use App\Models\Usuario;
 use App\UseCase\Administracion\AdminSuscripcion;
+use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
 class SuscripcionController extends Controller
 {
-    public function suscripcionget($ID = null)
+    public function suscripcionget($ci = null)
     {
-        if (!$ID) {
-            $ID = session('ID');
+        if (!$ci) {
+            $ci = session('ID');
         }
-        $usuario = Usuario::findOrFail($ID);
+        $adminusuario = new AdminUsuario();
+        $usuario = $adminusuario->getUserByCI($ci);
         $nombre = $usuario->Nombre;
         $telefono = $usuario->Telefono;
         $correo = $usuario->Correo;
         $sexo = $usuario->Sexo;
         $info = '';
+        $ID = $ci;
         return view('perfiladminsus', compact('nombre', 'correo', 'sexo', 'telefono', 'ID', 'info'));
     }
 
     public function suscripcionpost(Request $request)
     {
-        $datoss = $request->all();
-        $peticion = $datoss['Peticion'];
-        $ID = $datoss['$ID'];
+        $datos = $request->all();
+        $peticion = $datos['Peticion'];
+        $ID = $datos['ID'];
         switch ($peticion) {
             case 'Registrar':
                 $this->crear($request);
@@ -49,7 +52,6 @@ class SuscripcionController extends Controller
             case 'Listar':
                 $this->listar($request);
         }
-        return $this->suscripcionget($ID);
     }
 
     public function crear(Request $request){
