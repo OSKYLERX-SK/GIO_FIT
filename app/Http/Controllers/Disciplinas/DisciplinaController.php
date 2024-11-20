@@ -7,12 +7,11 @@ use App\Models\Disciplina;
 use App\UseCase\Disciplinas\AdminDisciplina;
 use App\UseCase\Disciplinas\AdminSala;
 use App\UseCase\Usuarios\AdminUsuario;
-use Illuminate\HTTP\Request;
+use Illuminate\Http\Request;
 
-use function Illuminate\Log\log;
+class DisciplinaController extends Controller {
 
-class DisciplinasController extends Controller{
-    public function disciplinaget($ci=null)
+    public function disget($ci=null)
     {
         if (!$ci){
             $ci = session('ID');
@@ -28,7 +27,7 @@ class DisciplinasController extends Controller{
         return view('perfiladmindisciplinas', compact('nombre','correo','sexo','telefono','ID','info'));
     }
 
-    public function disciplinapost(Request $request)
+    public function dispost(Request $request)
     {
         $datos = $request->all();
         $peticion = $datos['Peticion'];
@@ -48,7 +47,7 @@ class DisciplinasController extends Controller{
                 break;
         }
     }
-
+    
     public function anadir(Request $request) {
         $datos = $request->all();
         $admindis = new AdminDisciplina();
@@ -91,4 +90,5 @@ class DisciplinasController extends Controller{
         ];
         echo json_encode($response);
     }
+        
 }
