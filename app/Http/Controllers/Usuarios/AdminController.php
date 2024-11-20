@@ -69,7 +69,7 @@ class AdminController extends Controller
             case 'Pago':
                 return redirect('/perfiladmin/pago')->with('ID', $ci);
                 break;
-            case 'Disicplinas':
+            case 'Disciplinas':
                 return redirect('/perfiladmin/disciplinas')->with('ID', $ci);
                 break;
         }

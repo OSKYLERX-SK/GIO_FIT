@@ -32,8 +32,9 @@ class AdminDisciplina{
         $disci->save();
     }
 
-    public function GetDisciplina(){
-        
+    public function GetDisciplinaByID($id){
+        $sala = Disciplina::find($id);
+        return $sala;
     }
 
 }

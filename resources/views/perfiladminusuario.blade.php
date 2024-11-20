@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{asset('css/styleperfiladmin.css')}}">
+    <link rel="stylesheet" href="{{ asset('css/styleperfiladmin.css') }}">
     <title>PerfilAdministrativo</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
@@ -35,11 +35,11 @@
         <div id="vistascontainer">
             <h1>INFORMACION</h1>
             <br>
-                Nombre: {{$nombre}}<br>
-                Correo: {{$correo}}<br>
-                Telefono: {{$telefono}}<br>
-                Sexo: {{$sexo}}<br>
-                ID: {{$ID}}<br>
+            Nombre: {{ $nombre }}<br>
+            Correo: {{ $correo }}<br>
+            Telefono: {{ $telefono }}<br>
+            Sexo: {{ $sexo }}<br>
+            ID: {{ $ID }}<br>
         </div>
     </div>
 
@@ -70,11 +70,11 @@
     function informacion() {
         const container = document.getElementById("vistascontainer");
         container.innerHTML = ` <h1>INFORMACION</h1><br>
-                                Nombre: {{$nombre}}<br> 
-                                Correo: {{$correo}}<br> 
-                                Telefono: {{$telefono}}<br>
-                                Sexo: {{$sexo}}<br>
-                                ID: {{$ID}} `;
+                                Nombre: {{ $nombre }}<br> 
+                                Correo: {{ $correo }}<br> 
+                                Telefono: {{ $telefono }}<br>
+                                Sexo: {{ $sexo }}<br>
+                                ID: {{ $ID }} `;
     }
 
     function registrar() {
@@ -82,7 +82,7 @@
         container.innerHTML = `  <h1>REGISTRAR USUARIO</h1> <br>
                     <form action="/perfiladmin/usuario" method="post" id="formulario">
                     
-                    <p id="info">{{$info}}</p> 
+                    <p id="info">{{ $info }}</p> 
                     <label for="ID">ID:</label>
                     <input type="text" id="ID" name="ID" placeholder="CI" required>
 
@@ -125,11 +125,11 @@
 
     function editar() {
         const container = document.getElementById("vistascontainer");
-        
+
         container.innerHTML = ` <h1>EDITAR USUARIO</h1> <br>
                 <form action="/perfiladmin/usuario" method="post" id="formulario">
                     
-        			<p id="info">{{$info}}</p> 
+        			<p id="info">{{ $info }}</p> 
                     <label for="ID">ID:</label>
                     <input type="text" id="ID" name="ID" placeholder="CI" required>
                     <button type="button" onclick="enviar('EditarGet')" id="editarget">BUSCAR</button>
@@ -138,11 +138,11 @@
                     `; //U de Update
     }
 
-    function eliminar(){
+    function eliminar() {
         const container = document.getElementById("vistascontainer");
         container.innerHTML = ` <h1>ELIMINAR USUARIO</h1>
                                 <form action="/perfiladmin/usuario" method="post" id="formulario">
-                                    <p id="info"> {{$info}} </p>
+                                    <p id="info"> {{ $info }} </p>
                                     <label for="ID">Usuario a eliminar: </label>
                                     <input type="text" id="ID" name="ID" placeholder="CI">
                                     <button type="button" onclick="enviar('Eliminar')" >ELIMINAR</button>
@@ -150,11 +150,11 @@
                                  `; //D de Delete
     }
 
-    function ver(){
+    function ver() {
         const container = document.getElementById('vistascontainer');
         container.innerHTML = `<div class="table-container">
                             <h2>LISTA USUARIOS</h2>
-                            <p id="info">{{$info}}</p>
+                            <p id="info">{{ $info }}</p>
                             <table>
                                 <thead>
                                     <tr>
@@ -178,72 +178,72 @@
                           </div>`;
         enviar('Listar');
     }
-    
-    function enviar(peticion){
-			let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-			let data = {
-				'_token': token,
-				'ID': '{{$ID}}',
-				'Peticion': peticion,
-			};
-			switch (peticion){
-				case 'Registrar':
-					data['ClienteID']= document.getElementById('ID').value;
-                    data['Nombre']= document.getElementById('Nombre').value;
-					data['Telefono']= document.getElementById('Telefono').value;
-					data['Correo']= document.getElementById('Correo').value;
-					data['Fecha_nacimiento']= document.getElementById('Fecha_nacimiento').value;
-					data['Contrasena']= document.getElementById('Contrasena').value;
-					data['Sexo'] = document.querySelector('input[name="Sexo"]:checked')?.value;
 
-                    const Seleccionados = document.querySelectorAll('input[name="Roles[]"]:checked');
-                    const rolesSeleccionados = [];
-                    Seleccionados.forEach(function(checkbox) {
-                        rolesSeleccionados.push(checkbox.value);
-                    });
-                    data['Roles'] = rolesSeleccionados;
-					break;
-					
-				case 'EditarPost':
-					data['ClienteID']= document.getElementById('ID').value;
-                    data['Nombre']= document.getElementById('Nombre').value;
-					data['Telefono']= document.getElementById('Telefono').value;
-					data['Correo']= document.getElementById('Correo').value;
-					data['Fecha_nacimiento']= document.getElementById('Fecha_nacimiento').value;
-					data['Sexo'] = document.querySelector('input[name="Sexo"]:checked')?.value;
-					break;
+    function enviar(peticion) {
+        let token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        let data = {
+            '_token': token,
+            'ID': '{{ $ID }}',
+            'Peticion': peticion,
+        };
+        switch (peticion) {
+            case 'Registrar':
+                data['ClienteID'] = document.getElementById('ID').value;
+                data['Nombre'] = document.getElementById('Nombre').value;
+                data['Telefono'] = document.getElementById('Telefono').value;
+                data['Correo'] = document.getElementById('Correo').value;
+                data['Fecha_nacimiento'] = document.getElementById('Fecha_nacimiento').value;
+                data['Contrasena'] = document.getElementById('Contrasena').value;
+                data['Sexo'] = document.querySelector('input[name="Sexo"]:checked')?.value;
 
-                case 'EditarGet':
-					data['ClienteID']= document.getElementById('ID').value;
-					break;
-					
-				case 'Eliminar':
-					data['ClienteID']= document.getElementById('ID').value;
-					break;
-					
-				case 'Listar':
-					break
-			}
-      $.ajax({
-      	url: '/perfiladmin/usuario',
-      	type: 'post',
-      	contentType: 'application/json',
-      	data: JSON.stringify(data),
-		headers: {
-           'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
-        },
-        success: function(response) {
+                const Seleccionados = document.querySelectorAll('input[name="Roles[]"]:checked');
+                const rolesSeleccionados = [];
+                Seleccionados.forEach(function(checkbox) {
+                    rolesSeleccionados.push(checkbox.value);
+                });
+                data['Roles'] = rolesSeleccionados;
+                break;
+
+            case 'EditarPost':
+                data['ClienteID'] = document.getElementById('ID').value;
+                data['Nombre'] = document.getElementById('Nombre').value;
+                data['Telefono'] = document.getElementById('Telefono').value;
+                data['Correo'] = document.getElementById('Correo').value;
+                data['Fecha_nacimiento'] = document.getElementById('Fecha_nacimiento').value;
+                data['Sexo'] = document.querySelector('input[name="Sexo"]:checked')?.value;
+                break;
+
+            case 'EditarGet':
+                data['ClienteID'] = document.getElementById('ID').value;
+                break;
+
+            case 'Eliminar':
+                data['ClienteID'] = document.getElementById('ID').value;
+                break;
+
+            case 'Listar':
+                break
+        }
+        $.ajax({
+            url: '/perfiladmin/usuario',
+            type: 'post',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            headers: {
+                'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
+            },
+            success: function(response) {
                 let recibido = JSON.parse(response);
                 console.log('Éxito:', recibido);
-                switch (recibido['Peticion']){
+                switch (recibido['Peticion']) {
                     case 'Listar':
-                        listarusuario(recibido['usuarios']); 
+                        listarusuario(recibido['usuarios']);
                         break;
 
                     case 'EditarGet':
-                        if (recibido['usuario']){
+                        if (recibido['usuario']) {
                             editarget(recibido['usuario']);
-                        }else{
+                        } else {
                             let infoparrafo = document.getElementById('info');
                             infoparrafo.innerText = recibido['info'];
                         }
@@ -256,19 +256,19 @@
                         formulario.reset();
                         break;
                 }
-        },
-        error: function(xhr, status, error) {
+            },
+            error: function(xhr, status, error) {
                 console.error('Error:', error);
-        }
-      });
+            }
+        });
     }
 
-    function listarusuario(datos){
+    function listarusuario(datos) {
         const container = document.getElementById('tbodycontent');
         cuerpo = '';
         console.log(datos);
-        if (Array.isArray(datos)){
-            for (let i=0;i<datos.length;i++){
+        if (Array.isArray(datos)) {
+            for (let i = 0; i < datos.length; i++) {
                 let usuario = datos[i];
                 cuerpo += `
                     <tr>
@@ -290,13 +290,13 @@
         container.innerHTML = cuerpo;
     }
 
-    function editarget(usuario){
+    function editarget(usuario) {
         const container = document.getElementById("vistascontainer");
         container.innerHTML = `
                 <h1>EDITAR USUARIO</h1> <br>
                 <form action="/perfiladmin/usuario" method="post" id="formulario">
                     
-        			<p id="info">{{$info}}</p> 
+        			<p id="info">{{ $info }}</p> 
                     <label for="ID">ID:</label>
                     <input type="text" id="ID" name="ID" placeholder="CI" value="${usuario['CI']}" required readonly>
 
@@ -329,13 +329,12 @@
         `;
         let checkboxes = document.getElementsByName('Sexo');
         checkboxes.forEach(checkbox => checkbox.checked = false);
-        if (usuario['Sexo']=='M'){
+        if (usuario['Sexo'] == 'M') {
             checkboxes[0].checked = true;
-        }else{
+        } else {
             checkboxes[1].checked = true;
         }
     }
-
 </script>
 
 
