@@ -86,8 +86,8 @@
         container.innerHTML = `
             <h1>REGISTRAR SUSCRIPCION</h1>
             <br>
+            <form id='formulario'>
             <p id='info'>{{$info}}</p>
-            <form>
                 <label for='Membresia'>Membresia:
                     <select id='Membresia'>
                         <option value='Premium'>Premium</option>
@@ -125,8 +125,8 @@
         container.innerHTML = `
             <h1>EDITAR SUSCRIPCION</h1>
             <br>
+            <form id='formulario'>
             <p id='info'>{{$info}}</p>
-            <form>
                 <label for='ID'>ID:
                     <input id='ID' name='ID' placeholder='ID' required>
                 </label>
@@ -140,8 +140,8 @@
         container.innerHTML = `
             <h1>ELIMINAR SUSCRIPCION</h1>
             <br>
+            <form id='formulario'>
             <p id='info'>{{$info}}</p>
-            <form>
                 <label for='ID'>ID:
                     <input id='ID' name='ID' placeholder='ID' required>
                 </label>
@@ -153,9 +153,10 @@
     function ver(){
         const container = document.getElementById('vistascontainer');
         container.innerHTML = `
-            <h1>LISTAR SUSCRIPCIONES</h1>
+            <h1>LISTA SUSCRIPCIONES</h1>
             <br>
             <table>
+            <p id='info'>{{$info}}</p>
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -218,12 +219,13 @@
                 'X-CSRF-TOKEN': token
             },
             success : function(response){
-                pinfo = document.getElementById('info');
                 console.log(JSON.parse(response));
-                datos = JSON.parse(response);
+                let datos = JSON.parse(response);
+
                 switch (datos['Peticion']){
                     case 'Registrar':
                         registrar();
+                        pinfo = document.getElementById('info');
                         pinfo.innerHTML = datos['info'];
                         break;
 
@@ -231,17 +233,20 @@
                         if (datos['Suscripcion']){
                             get(datos['Suscripcion']);
                         }else{
+                            pinfo = document.getElementById('info');
                             pinfo.innerHTML = datos['info'];
                         }
                         break;
 
                     case 'EditarPost':
                         editar();
+                        pinfo = document.getElementById('info');
                         pinfo.innerHTML = datos['info'];
                         break;
 
                     case 'Eliminar':
                         eliminar();
+                        pinfo = document.getElementById('info');
                         pinfo.innerHTML = datos['info'];
                         break;
                         
@@ -249,6 +254,7 @@
                         if (Array.isArray(datos['Suscripciones'])){
                             listar(datos['Suscripciones']);
                         }else{
+                            pinfo = document.getElementById('info');
                             pinfo.innerHTML= datos['info'];
                         }
                         break;
@@ -265,8 +271,8 @@
         container.innerHTML = `
             <h1>EDITAR SUSCRIPCION</h1>
             <br>
+            <form id='formulario'>
             <p id='info'>{{$info}}</p>
-            <form>
                 <label for='ID'>ID:
                     <input name='ID' id='ID' placeholder='ID' value='${suscripcion["ID"]}' required readonly>
                 </label>
