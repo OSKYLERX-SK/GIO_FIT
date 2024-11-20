@@ -218,7 +218,7 @@
                 break;
 
             case 'Eliminar':
-                data['ClienteID'] = document.getElementById('ID').value;
+                data['Cliente   ID'] = document.getElementById('ID').value;
                 break;
 
             case 'Listar':

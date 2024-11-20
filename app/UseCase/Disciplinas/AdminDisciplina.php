@@ -33,8 +33,8 @@ class AdminDisciplina{
     }
 
     public function GetDisciplinaByID($id){
-        $sala = Disciplina::find($id);
-        return $sala;
+        $disci = Disciplina::where('ID', $id)->first();
+        return $disci;
     }
 
 }
