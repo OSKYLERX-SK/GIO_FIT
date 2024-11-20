@@ -12,7 +12,9 @@
 <body>
     <div class="dashboard">
 
-        <h1>Perfil Administrativo</h1>
+        <div class=contenido>
+            <h1>Perfil Administrativo</h1>
+        </div>
         <div class="base">
             <button>Cerrar Sesion</button>
             <button>HOME</button>
@@ -32,12 +34,12 @@
     <div class="vistas">
         <div id="vistascontainer">
             <h1>INFORMACION</h1>
-            <brr>
-                <h2>Nombre: {{$nombre}}</h2><br>
-                <h2>Correo: {{$correo}}</h2><br>
-                <h2>Telefono: {{$telefono}}</h2><br>
-                <h2>Sexo: {{$sexo}}</h2><br>
-                <h2>ID: {{$ID}}</h2><br>
+            <br>
+                Nombre: {{$nombre}}<br>
+                Correo: {{$correo}}<br>
+                Telefono: {{$telefono}}<br>
+                Sexo: {{$sexo}}<br>
+                ID: {{$ID}}<br>
         </div>
     </div>
 
@@ -46,27 +48,80 @@
 
 <script>
     function showform(number) {
-        const formcontainer = document.getElementById('vistascontainer');
-        formbody = '';
         switch (number) {
             case 1:
-                formbody = informacion();
+                informacion();
                 break;
             case 2:
-                formbody = registrar();
+                registrar();
                 break;
             case 3:
-                formbody = editar();
+                editar();
                 break;
             case 4:
-                formbody = eliminar();
+                eliminar();
                 break;
             case 5:
-                formbody = ver();
+                ver();
                 break;
         }
-        formcontainer.innerHTML = formbody;
     }
+
+    function informacion(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>INFORMACION</h1>
+            <br>
+                Nombre: {{$nombre}}<br>
+                Correo: {{$correo}}<br>
+                Telefono: {{$telefono}}<br>
+                Sexo: {{$sexo}}<br>
+                ID: {{$ID}}<br>
+        `;
+    }
+
+    function registrar(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>REGISTRAR SUSCRIPCION</h1>
+            <br>
+            <p id='info'>{{$info}}</p>
+            <form>
+                <label for='Membresia'>Membresia:
+                    <input type='text' name='Membresia' id='Membresia' placeholder='Membresia' required>
+                </label>
+
+                <label for='Plan'>Plan:
+                    
+                </label>
+
+                <label for='Descripcion'>Membresia:
+                    <input type='text' name='Membresia' id='Membresia' placeholder='Membresia' required>
+                </label>
+                  
+                <label for='Precio'>Precio:
+                    <input type='number' step='0.01' name='Precio' id='Precio' placeholder='Ejemplo: 321.50' required>
+                </label>
+            </form>
+        `;
+    }
+
+    function editar(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = ``;
+    }
+
+    function eliminar(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = ``;
+    }
+
+    function ver(){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = ``;
+    }
+
+
 </script>
 
 </html>

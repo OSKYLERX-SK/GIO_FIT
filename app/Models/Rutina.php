@@ -11,6 +11,7 @@ class Rutina extends Model
 
     protected $table = 'RUTINA';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Nombre', 

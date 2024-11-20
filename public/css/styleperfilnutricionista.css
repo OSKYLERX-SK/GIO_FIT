@@ -1,0 +1,98 @@
+.dashboard{
+    display: grid;
+    position: fixed;
+    width: 30%;
+    height: 100%;
+    left: 0%;
+    top: 0%;
+    background-color:#ffd700;
+    text-align: center;
+    text-justify: auto;
+}
+
+.base{
+    position: absolute;
+    bottom: 1%;
+    left: 10%;
+    width: 100%;
+    display: grid;
+    gap: 10px;
+}
+
+.base button{
+    color: white;
+    background-color: black;
+    border-radius: 10px;
+    border-color: transparent;
+    font-size: large;
+    width: 80%;
+}
+
+
+.botones{
+    display: grid;
+    position: relative;
+    bottom: 50%;
+}
+
+.botones button{
+    background-color: transparent;
+    border-color: transparent;
+    font-weight: bold;
+    font-size: large;
+}
+
+.botones button:hover{
+    background-color: #b89f3c;
+}
+
+.base button:hover{
+    background-color: #7c734f;
+}
+
+.vistas {
+    display: grid;
+    position: fixed;
+    width: 70%;
+    height: 100%;
+    right: 0%;
+    top: 0%;
+    text-align: center;
+    background-color: black;
+    color: white;
+    overflow-y: scroll;
+}
+
+.vistas h1{
+    font-family:Arial, sans-serif ;
+}
+
+.dashboard h1{
+    font-family:Arial, sans-serif ;
+}
+
+#vistascontainer{
+    display: grid;
+    text-align: center;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+#searchInput {
+    width: 80%; /* Ocupa el ancho del contenedor */
+    padding: 10px; /* Espaciado interno */
+    margin: 20px auto 10px; /* Espaciado superior e inferior */
+    font-size: 1.2vw; /* Tamaño de fuente */
+    border: 1px solid #ccc; /* Borde del input */
+    border-radius: 5px; /* Bordes redondeados */
+    display: block; /* Asegura que esté en una línea nueva */
+    background-color: white; /* Fondo blanco */
+    color: black; /* Texto negro */
+    height: 5%;
+}
+
+
+
+

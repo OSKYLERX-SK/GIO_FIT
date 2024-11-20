@@ -11,6 +11,7 @@ class Horario extends Model
 
     protected $table = 'HORARIO';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Dia',

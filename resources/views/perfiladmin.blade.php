@@ -11,12 +11,12 @@
 
 <body>
     <div class="dashboard">
-        <h1>Perfil Administrativo</h1>
         <div class=contenido>
-            <div class="base">
-                <button>Cerrar Sesion</button>
-                <button>HOME</button>
-            </div>
+            <h1>Perfil Administrativo</h1>
+        </div>
+        <div class="base">
+            <button>Cerrar Sesion</button>
+            <button>HOME</button>
         </div>
 
         <div class="botones">
@@ -35,12 +35,12 @@
     <div class="vistas">
         <div id="vistascontainer">
             <h1>INFORMACION</h1>
-            <brr>
-                <h2>Nombre: {{$nombre}}</h2><br>
-                <h2>Correo: {{$correo}}</h2><br>
-                <h2>Telefono: {{$telefono}}</h2><br>
-                <h2>Sexo: {{$sexo}}</h2><br>
-                <h2>ID: {{$ID}}</h2><br>
+            <br>
+                Nombre: {{$nombre}}<br>
+                Correo: {{$correo}}<br>
+                Telefono: {{$telefono}}<br>
+                Sexo: {{$sexo}}<br>
+                ID: {{$ID}}<br>
         </div>
     </div>
 

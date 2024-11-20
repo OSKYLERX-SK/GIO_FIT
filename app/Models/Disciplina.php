@@ -11,6 +11,7 @@ class Disciplina extends Model
 
     protected $table = 'DISCIPLINA';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Nombre',

@@ -11,6 +11,7 @@ class Detalle_Rutina extends Model
 
     protected $table = 'DETALLE_RUTINA';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Dia',

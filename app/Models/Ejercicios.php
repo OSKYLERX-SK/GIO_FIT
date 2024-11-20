@@ -11,6 +11,7 @@ class Ejercicios extends Model
 
     protected $table = 'EJERCICIOS';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Nombre',

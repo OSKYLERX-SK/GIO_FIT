@@ -2,30 +2,26 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    display: flex;
 }
 
 /* Estilo general para el cuerpo */
-body {
-    font-family: Arial, sans-serif; /* Fuente general */
-    margin: 0;
-    padding: 0;
-    background-color: black; /* Fondo negro */
-    display: flex; /* Flexbox para diseño de lado a lado */
-    height: 100%; /* Altura completa de la ventana */
-}
 
 /* Barra lateral */
 .sidebar {
     background-color: #ffd700;
-    width: 40%;
-    display: flex;
+    display: grid;
     align-items: center;
     justify-content: center;
     height: 100%;
+    position: absolute;
+    left: 0%;
+    top: 0%;
+    width: 20%;
 }
 
-.sidebar h1 {
-    font-size: 70px; /* Tamaño de fuente grande para el logo */
+.sidebar titulo {
+    font-size: 100%; /* Tamaño de fuente grande para el logo */
     font-weight: bold; /* Negrita */
     color: black; /* Color del texto */
     margin-top: 10%; /* Sin márgenes */
@@ -42,6 +38,11 @@ body {
     flex: 1;
     padding: 20px;
     flex-wrap: wrap; /* Para que las tarjetas se ajusten en pantallas pequeñas */
+    position: absolute;
+    left: 15%;
+    width: 85%;
+    height: 100%;
+    background-color: black;
 }
 
 /* Tarjetas de los roles */

@@ -11,6 +11,7 @@ class Suscripcion extends Model
 
     protected $table = 'SUSCRIPCION';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Membresia',

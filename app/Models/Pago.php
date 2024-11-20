@@ -11,6 +11,7 @@ class Pago extends Model
 
     protected $table = 'PAGO';
     public $timestamps = false;
+    protected $primaryKey = 'ID';
 
     protected $fillable = [
         'Metodo_de_pago',

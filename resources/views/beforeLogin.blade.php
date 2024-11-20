@@ -10,14 +10,17 @@
 
 <body>
     <div class="sidebar">
-        <h1>N<br>
-            O<br>
-            V<br>
-            A<br>
-            F<br>
-            I<br>
-            T
-        </h1>
+        <div class="titulo">
+            <h1>
+                N<br>
+                O<br>
+                V<br>
+                A<br>
+                F<br>
+                I<br>
+                T<br>
+            </h1>
+        </div>
     </div>
 
     <!--  -->

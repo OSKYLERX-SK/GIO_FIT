@@ -2,7 +2,11 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
+
+use function Illuminate\Log\log;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,5 +24,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
+        /*
+        DB::listen(function ($query) {
+            // Loguear la consulta completa
+            Log::info(
+                "Consulta SQL: {$query->sql}, Valores: " . implode(', ', $query->bindings) . ", Tiempo: {$query->time} ms"
+            );
+        });
+        */
+        
+        
     }
 }
