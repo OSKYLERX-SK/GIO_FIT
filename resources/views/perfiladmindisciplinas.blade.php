@@ -24,7 +24,7 @@
         <div class="botones">
             <button onclick="showform(1)">INFORMACION</button>
             <button onclick="showform(2)">AÑADIR DISCIPLINA</button>
-            <button onclick="showform(3)">EDITAR DISPLINA</button>
+            <button onclick="showform(3)">EDITAR DISCIPLINA</button>
             <button onclick="showform(4)">ELIMINAR DISCIPLINA</button>
             <button onclick="showform(5)">VER DISCIPLINAS</button>
         </div>
@@ -80,7 +80,7 @@
     function anadir() {
         const container = document.getElementById('vistascontainer');
         container.innerHTML = `   <h>AÑADIR DISCIPLINA</h1> <br>
-                    <form action="/perfiladmin/disciplinas" method="post" id="formulario">
+                    <form id="formulario">
 
                         <p id="info">{{ $info }}</p> 
                         <label for="Nombre">Nombre:</label>
@@ -88,7 +88,7 @@
                         <label for="Grupo">Grupo:</label>
                         <input type="text" id="Grupo" name="Grupo" placeholder="Grupo" required>
                         <label for="Sala">Sala:</label>
-                        <input type="text" id="IDSala" name="Sala" placeholder="Sala" required>
+                        <input type="text" id="SalaID" name="Sala" placeholder="Sala" required>
                         <button type="button" onclick="enviar('Anadir')">AÑADIR</button> 
 
                     </form> `;
@@ -98,10 +98,10 @@
         const container = document.getElementById("vistascontainer");
 
         container.innerHTML = ` <h1>EDITAR DISCIPLINA</h1> <br>
-                <form action="/perfiladmin/disciplinas" method="post" id="formulario">
+                <form  id="formulario">
                     
         			<p id="info">{{ $info }}</p> 
-                    <label for="DisciID">ID:</label>
+                    <label for="ID">ID:</label>
                     <input type="text" id="ID" name="ID" placeholder="DisciplinaID" required>
                     <button type="button" onclick="enviar('EditarGet')">BUSCAR</button>
                 
@@ -112,13 +112,14 @@
     function eliminar() {
         const container = document.getElementById('vistascontainer');
         container.innerHTML = ` <h1>ELIMINAR DISCPLINA</h1>
-                                <form action='/perfiladmin/disciplinas' method='post' id=formulario>
+                                <form  id=formulario>
                                     <p id='info'> {{ $info }} </p>
-                                    <label for='DisciID'>ID:
-                                        <input id='DisciID' name='DisciID' placeholder='DisciplinaID' required>
+
+                                    <label for='ID'>ID:
+                                        <input id='ID' name='ID' placeholder='DisciplinaID' required>
                                     </label>
 
-                                    <button type='button' onclick="enviar('Eliminar')">BUSCAR</button>
+                                    <button type='button' onclick="enviar('Eliminar')">ELIMINAR</button>
                                 </form>`;
     }
 
@@ -155,12 +156,12 @@
             '_token': token,
             'ID': '{{ $ID }}',
             'Peticion': peticion,
-        }
+        };
         switch (peticion) {
             case 'Anadir':
                 data['Nombre'] = document.getElementById('Nombre').value;
                 data['Grupo'] = document.getElementById('Grupo').value;
-                data['IDSala'] = document.getElementById('IDSala').value;
+                data['SalaID'] = document.getElementById('SalaID').value;
                 break;
 
             case 'Listar':
@@ -179,7 +180,7 @@
                 break;
 
             case 'Eliminar':
-                data['DisciID'] = document.getElementById('DisciID').value;
+                data['DisciID'] = document.getElementById('ID').value;
                 break;
         }
         console.log(data);
