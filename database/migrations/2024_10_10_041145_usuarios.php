@@ -36,9 +36,9 @@ return new class extends Migration
 
         Schema::create('CLIENTE', function (Blueprint $table) {
             $table->integer('ID')->primary();
-            $table->string('Suscripcion', 10);
-            $table->date('Fecha_ini_mem');
-            $table->date('Fecha_fin_mem');
+            $table->string('Suscripcion', 10)->nullable();
+            $table->date('Fecha_ini_mem')->nullable();
+            $table->date('Fecha_fin_mem')->nullable();
             //$table->date('Fecha_de_nacimiento');
             $table->foreign('ID')->references('ID')->on('USUARIO')->onUpdate('cascade');
         });

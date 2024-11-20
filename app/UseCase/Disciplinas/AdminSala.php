@@ -27,4 +27,9 @@ class AdminSala{
         $sala->Capacidad = $capacidad;
         $sala->save();
     }
+
+    public function GetSalaByID($id){
+        $sala = Sala::find($id);
+        return $sala;
+    }
 }

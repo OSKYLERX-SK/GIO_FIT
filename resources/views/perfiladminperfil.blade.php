@@ -84,6 +84,7 @@
                     <form action="/perfiladmin/perfil" method="post" id="formulario">
 
                         <p id="info">{{$info}}</p> 
+
                         <label for="ID">CI:
                             <input type="text" id="ID" name="ID" placeholder="CI" required>
                         </label>

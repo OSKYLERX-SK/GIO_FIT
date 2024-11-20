@@ -32,4 +32,9 @@ class AdminDisciplina{
         $disci->save();
     }
 
+    public function GetDisciplinaByID($id){
+        $disci = Disciplina::where('ID', $id)->first();
+        return $disci;
+    }
+
 }

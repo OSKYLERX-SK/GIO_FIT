@@ -33,20 +33,20 @@ return new class extends Migration
         });
 
         Schema::create('RUTINA', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(100);
             $table->string('Nombre', 20);
             $table->string('Descripcion', 255);
         });
 
         Schema::create('EJERCICIOS', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(500);
             $table->string('Nombre', 30);
             $table->string('Descripcion', 255);
             
         });
 
         Schema::create('DETALLE_RUTINA', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(6000);
             $table->string('Dia',9);
             $table->string('Repeticiones',2);
             $table->string('Serie',2);
@@ -60,7 +60,7 @@ return new class extends Migration
         });
 
         Schema::create('SALA', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(1);
             $table->string('Descripcion',100);
             $table->integer('Capacidad');
         });
@@ -75,7 +75,7 @@ return new class extends Migration
         });
 
         Schema::create('HORARIO', function (Blueprint $table){
-            $table->bigInteger('ID', true);
+            $table->bigInteger('ID', true)->startingValue(15000);
             $table->string('Dia', 9);
             $table->time('Hora_Inicial');
             $table->time('Hora_Final');
@@ -87,7 +87,7 @@ return new class extends Migration
         });
 
         Schema::create('RESERVA', function (Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(800);
             $table->date('Fecha');
             $table->string('Estado', 1);
 
@@ -101,7 +101,7 @@ return new class extends Migration
         });
 
         Schema::create('SEGUIMIENTO', function(Blueprint $table){
-            $table->bigInteger('ID', true)->primary();
+            $table->bigInteger('ID', true)->primary()->startingValue(1500);
             $table->date('Fecha');
             $table->text('Observaciones');
             $table->text('Objetivo');
