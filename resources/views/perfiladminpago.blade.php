@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{asset('css/styleperfiladmin.css')}}">
     <title>PerfilAdministrativo</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
@@ -61,7 +62,7 @@
                 eliminar();
                 break;
             case 5:
-                verpagos();
+                ver();
                 break;
         }
     }
@@ -83,10 +84,9 @@
             <br>
             <form id='formulario'>
                 <p id='info'>{{$info}}</p>
-
-                <select id='select'>
-                    <option value=' '>NA</option>
-                </select>
+                <div id='vistasus'>AQUI VAN LAS SUSCRIPCIONES</div>
+                <div id='vistapromo'>AQUI VAN LAS PROMOCIONES</div>
+                <div id='vistabutton'>AQUI BOTON</div>
             </form> 
         `;
         enviar('GenerarGet');
@@ -109,9 +109,40 @@
         `;
     }
 
+    function eliminar() {
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>ELIMINAR PAGO</h1>
+            <br>
+            <form id='formulario'>
+                <p id='info'>{{$info}}</p>
+
+                <label for='ID'>ID:
+                    <input name='ID' id='ID' placeholder='ID Pago' required>
+                </label>
+
+                <button type='button' onclick='enviar["Eliminar"]'>ELIMINAR</button>
+            </form> 
+        `;
+    }
+
     function ver(){
-        /// funcion para ver los comprobantes 
-        editar('Listar');
+        const container=document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>LISTAR</h1>
+            <br>
+            <form>
+                <p id='info'>{{$info}}</p>
+                <label for='PagoComp'>Pago/Comprobante: 
+                    <select name='PagoComp' id='PagoComp'>
+                        <option value='Pago'>Pago</option>
+                        <option value='Comprobante'>Comprobante</option>
+                    </select>
+                </label>
+
+                <button type='button' onclick='enviar("Listar")'>LISTAR</button>
+            </form>
+        `;        
     }
 
     function enviar(peticion) {
@@ -129,7 +160,8 @@
                 break;
 
             case 'GenerarPost': 
-                data['PagoID'] = document.getElementById('ID').value;
+                data['SuscripcionID'] = document.getElementById('Suscripcion').value;
+                data['PromocionID'] = document.getElementById('Promocion').value;
                 break;
 
             case 'Eliminar': 
@@ -145,12 +177,12 @@
                 break;
 
             case 'Listar': 
-                data['Pago-Comprobante'] = document.getElementById('Pago-Comprobante').value;
+                data['PagoComp'] = document.getElementById('PagoComp').value;
                 break;
         }
 
         $.ajax({
-            url: '/perfilcliente', // Cambia esto por la URL a la que deseas enviar los datos
+            url: '/perfiladmin/pago', // Cambia esto por la URL a la que deseas enviar los datos
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify(data), // Convierte el objeto a JSON
@@ -158,10 +190,12 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             },
             success: function(response) {
-                dato = JSON.parse(response);
+                console.log(response);
+                datos = JSON.parse(response);
 
                 switch (datos['Peticion']){
                     case 'GenerarGet': 
+                        get(datos['Suscripciones'], datos['Promociones']);
                         break;
 
                     case 'GenerarPost': 
@@ -177,7 +211,6 @@
                         editar();
                         pinfo = document.getElementById('info');
                         pinfo.innerHTML = datos['info'];
-
                         break; 
 
                     case 'Eliminar':
@@ -187,7 +220,13 @@
                         break; 
 
                     case 'Listar': 
-                        listar(datos['Objetos'], datos['PagoComp']);
+                        if (Array.isArray()){
+                            listar(datos['Objetos'], datos['PagoComp']);
+                        }else{
+                            pinfo = document.getElementById('info');
+                            pinfo.innerHTML = datos['info'];
+                        }
+                        break;
                 }
             },
             error: function(xhr, status, error) {
@@ -275,6 +314,49 @@
                 break;
         }
         container.innerHTML = cuerpo;
+    }
+
+    function get(suscripciones, promociones){
+        const suscontainer = document.getElementById('vistasus');
+        const promocontainer = document.getElementById('vistapromo');
+        const buttoncontainer = document.getElementById('vistabutton');
+        cuerposus ='';
+        cuerpopromo = '';
+        suscripciones.foreach(suscripcion => {
+            cuerposus += `
+                    <div id='card'>
+                        <p>ID: ${suscripcion['ID']}</p>
+                        <p>ID: ${suscripcion['Membresia']}</p>
+                        <p>ID: ${suscripcion['Plan']}</p>
+                        <p>ID: ${suscripcion['Descripcion']}</p>
+                        <p>ID: ${suscripcion['Precio']}</p>
+
+                        <label for='Suscripcion'>Seleccionar:
+                            <input type='radio' name='Suscripcion' id='Suscripcion' value='${suscripcion['ID']}'>
+                        </label>
+                    </div>
+            `;
+        });
+        promociones.foreach(promocion => {
+            if (promocion['Estado']=='A'){
+                cuerpopromo += `
+                        <div id='card'>
+                            <p>ID: ${promocion['ID']}</p>
+                            <p>ID: ${promocion['Nombre']}</p>
+                            <p>ID: ${promocion['Tipo']}</p>
+                            <p>ID: ${promocion['Valor']}</p>
+                            <p>ID: ${promocion['Descripcion']}</p>
+
+                            <label for='Promocion'>Seleccionar:
+                                <input type='radio' name='Promocion' id='Promocion' value='${promocion['ID']}'>
+                            </label>
+                        </div>
+                `;
+            }
+        });
+        suscontainer.innerHTML = cuerposus;
+        promocontainer.innerHTML = cuerpopromo;
+        buttoncontainer.innerHTML = `<button type="button" onclick='enviar("GenerarPost")'>GENERAR</button>`;
     }
 </script>
 

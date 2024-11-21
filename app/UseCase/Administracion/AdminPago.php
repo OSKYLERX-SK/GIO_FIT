@@ -9,7 +9,7 @@ class AdminPago{
     function __construct(){
     }
 
-    public function CrearPago($metodopago, $fecha, $monto, $clienteid, $adminid, $promoid, $suscripid){
+    public function CrearPago($metodopago, $fecha, $monto, $clienteid, $adminid, $promoid, $suscripid, $estado_pago){
         $pago = new Pago([
             'Metodo_de_pago' => $metodopago,
             'Fecha' => $fecha,
@@ -18,6 +18,7 @@ class AdminPago{
             'AdministradorID' => $adminid,
             'PromocionesID' => $promoid,
             'SuscripcionID' => $suscripid,
+            'Estado_pago' => $estado_pago,
         ]);
         $pago->save();
     }
@@ -27,7 +28,7 @@ class AdminPago{
         $pago->delete();
     }
 
-    public function ActualizarPago($id, $metodopago, $fecha, $monto, $clienteid, $adminid, $promoid, $suscripid){
+    public function ActualizarPago($id, $metodopago, $fecha, $monto, $clienteid, $adminid, $promoid, $suscripid, $estado_pago){
         $pago = Pago::findOrFail($id);
         $pago->Metodo_de_pago = $metodopago;
         $pago->Fecha = $fecha;
@@ -36,7 +37,18 @@ class AdminPago{
         $pago->AdministradorID = $adminid;
         $pago->PromocionesID = $promoid;
         $pago->SuscripcionID = $suscripid;
+        $pago->Estado_pago = $estado_pago;
         $pago->save();
+    }
+
+    public function GetObjByID($id){
+        $pago = Pago::where('ID', $id)->first();
+        return $pago;
+    }
+
+    public function GetAllObj(){
+        $pagos = Pago::where('ID','>',0)->get();
+        return $pagos;
     }
 
 }

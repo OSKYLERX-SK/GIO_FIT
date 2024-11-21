@@ -21,6 +21,7 @@ class Pago extends Model
         'AdministradorID',
         'PromocionesID',
         'SuscripcionID',
+        'Estado_pago',
     ];
     
 }
