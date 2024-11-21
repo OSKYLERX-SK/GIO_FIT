@@ -69,6 +69,8 @@ class PagoController extends Controller
         $datos=$request->all();
         $adminsus = new AdminSuscripcion();
         $adminprom = new AdminPromociones();
+        $adminpago = new AdminPago();
+        $adminusuario = new AdminUsuario();
 
         switch ($datos['Peticion']){
             case 'GenerarGet': 
@@ -90,8 +92,50 @@ class PagoController extends Controller
                 break; 
 
             case 'GenerarPost': 
-                break;
+                if ($datos['PromocionID']){
+                    $promo = $adminprom->GetObjByID($datos['PromocionID']);
+                }else{
+                    $promo = null;
+                }
+                $suscripcion = $adminsus->getObjByID($datos['SuscripcionID']);
+                $date = date('Y-m-d');
+                if ($promo){
+                    switch ($promo->Tipo){
+                        case 'Porcentual': 
+                            $monto = $suscripcion->Precio - ($suscripcion->Precio*($promo->Valor/100));
+                            break;
 
+                        case 'Entero': 
+                            $monto = $suscripcion->Precio - $promo->Valor;
+                            //evitando numeros negativos en los montos
+                            if ($monto<0){
+                                //establezo un valor minimo para evitar pagos por cero
+                                $monto = 10;
+                            }
+                            break;
+                    }
+                }else{
+                    $monto = $suscripcion->Precio;
+                }
+                $clienteid = $adminusuario->GetIdByCI($datos['ClienteID']);
+                $adminid = $adminusuario->GetIdByCI($datos['ID']);
+                $adminpago->CrearPago(
+                    $datos['Metodo_de_pago'],
+                    $date,
+                    $monto,
+                    $clienteid,
+                    $adminid,
+                    $suscripcion->ID,
+                    $datos['Estado'],
+                    $promo
+                );
+                $response = [
+                    'ID' => $datos['ID'],
+                    'Peticion' => $datos['Peticion'],
+                    'info' => 'Generado con exito',
+                ];
+                echo json_encode($response);
+                break;
         }
     }
 
@@ -101,20 +145,38 @@ class PagoController extends Controller
 
         switch ($datos['Peticion']){
             case 'EditarGet': 
+                $pago = $adminpago->GetObjByID($datos['PagoID']);
+                if ($pago){
+                    $info = '';
+                }else{
+                    $info = 'Error-ID invalido';
+                }
+                $response = [
+                    'ID' => $datos['ID'],
+                    'Peticion' => $datos['Peticion'],
+                    'info' => $info,
+                ];
+                echo json_encode($response);
+                break;
+
+            case 'EditarPost': 
                 $adminpago->ActualizarPago(
                     $datos['PagoID'],
-                    $datos['Metodo_pago'],
+                    $datos['Metodo_de_pago'],
                     $datos['Fecha'],
                     $datos['Monto'],
                     $datos['ClienteID'],
                     $datos['AdminID'],
-                    $datos['PromoID'],
-                    $datos['SusID'],
-                    $datos['Estado_pago']
+                    $datos['SuscripcionID'],
+                    $datos['Estado'],
+                    $datos['PromocionID']
                 );
-                break;
-
-            case 'EditarPost': 
+                $response = [
+                    'ID' => $datos['ID'],
+                    'Peticion' => $datos['Peticion'],
+                    'info' => 'Editado exitosamente',
+                ];
+                echo json_encode($response);
                 break;
         }
 
@@ -136,6 +198,7 @@ class PagoController extends Controller
             'Peticion' => $datos['Peticion'],
             'info' => $info,
         ];
+        echo json_encode($response);
     }
 
     public function listar(Request $request)
@@ -172,62 +235,3 @@ class PagoController extends Controller
         echo json_encode($response);
     }
 }
-
-/*$adminpago = new AdminPago();
-        $admincomprobante = new AdminComprobante();
-        $datos = $request->all();
-        $susid = $datos['SuscripcionID'];
-        $metodopago = $datos['Metodo_de_pago'];
-        $clienteid = $datos['ClienteID'];
-        $adminid = $datos['ID'];
-        $fecha_ini = $datos['Fecha_ini'];
-        $suscripcion = Suscripcion::findOrFail($susid);
-
-        //definiendo monto dependiendo si existe promocion o no
-        if(!$datos['PromocionesID']){ //promoid existe
-            $monto = $suscripcion->Precio;
-        }else{
-            $promoid = $datos['PromocionesID'];
-            $promo = Promociones::findOrFail($promoid);
-            switch ($promo->Tipo){
-                case 'Porcentual':
-                    $monto = $suscripcion->Precio - ($suscripcion->Precio * ($promo->Valor/100));
-                
-                case 'Decimal':
-                    $monto = $suscripcion->Precio - $promo->Valor;
-            }
-        }
-        //creando pago y comprobante
-        $adminpago->CrearPago($metodopago, date('Y-m-d'), $monto, 
-                              $clienteid, $adminid, $promoid, $susid);
-        $pago = Pago::where('Fecha', date('Y-m-d'))->where('ClienteID',$clienteid)->first();
-        $pagoid = $pago->ID;
-        //verificando cantidad de dias contiene el plan
-        switch ($suscripcion->Plan){
-            case 'Diario':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+1 days');
-                break;
-
-            case 'Semanal':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+7 days');
-                break;
-
-            case 'Mensual':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+31 days');
-                break;
-
-            case 'Semestral':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+178 days');
-                break;
-
-            case 'Anual':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+356 days');
-                break;
-        }
-        $admincomprobante->CrearComprobante($monto, $fecha_ini, 
-                                            $fecha_fin, $susid, $pagoid, $clienteid, $promoid); */

@@ -141,8 +141,13 @@
     width: 100%;
 }
 
+
 #formulario select{
     position: relative;
+}
+
+#formulario button{
+    display: grid;
 }
 
 #vistasus{
@@ -159,8 +164,13 @@
     left:55%;
 }
 
-#card{
-    text-align: ;
+#separador{
+    position: absolute;
+    width: 100%;
+    top: 100%;
+}
+
+.card{
     border-radius: 3%;
     background-color: #ffd700;
     color:black;
@@ -170,7 +180,6 @@
     font-size: 1.2vw;
     text-align:center;
 }
-
 
 
 

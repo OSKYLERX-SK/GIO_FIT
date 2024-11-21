@@ -9,7 +9,7 @@ class AdminPago{
     function __construct(){
     }
 
-    public function CrearPago($metodopago, $fecha, $monto, $clienteid, $adminid, $promoid, $suscripid, $estado_pago){
+    public function CrearPago($metodopago, $fecha, $monto, $clienteid, $adminid, $suscripid, $estado_pago, $promoid=null){
         $pago = new Pago([
             'Metodo_de_pago' => $metodopago,
             'Fecha' => $fecha,
@@ -28,7 +28,7 @@ class AdminPago{
         $pago->delete();
     }
 
-    public function ActualizarPago($id, $metodopago, $fecha, $monto, $clienteid, $adminid, $promoid, $suscripid, $estado_pago){
+    public function ActualizarPago($id, $metodopago, $fecha, $monto, $clienteid, $adminid, $suscripid, $estado_pago, $promoid=null){
         $pago = Pago::findOrFail($id);
         $pago->Metodo_de_pago = $metodopago;
         $pago->Fecha = $fecha;

@@ -84,8 +84,27 @@
             <br>
             <form id='formulario'>
                 <p id='info'>{{$info}}</p>
-                <div id='vistasus'>AQUI VAN LAS SUSCRIPCIONES</div>
-                <div id='vistapromo'>AQUI VAN LAS PROMOCIONES</div>
+
+                <label for='ID'>CI Cliente:
+                    <input type='number' name='ID' id='ID' placeholder='CI' required>
+                </label>
+
+
+                <input type='hidden' id='Estado' required> 
+
+                <label for='Metodo'>Metodo de pago:
+                    <select id='Metodo' name='Metodo' onchange='cambiar()'>
+                        <option value='E'>NA</option>
+                        <option value='T'>Tarjeta</option>
+                        <option value='E'>Efectivo</option>
+                    </select>
+                </label>
+
+                <div id='separador'>
+                    <div id='vistasus'>AQUI VAN LAS SUSCRIPCIONES</div>
+                    <div id='vistapromo'>AQUI VAN LAS PROMOCIONES</div>
+                </div>
+
                 <div id='vistabutton'>AQUI BOTON</div>
             </form> 
         `;
@@ -160,12 +179,20 @@
                 break;
 
             case 'GenerarPost': 
-                let sus = document.getElementsByName('Suscripcion');
-                let promo = document.getElementsByName('Promocion');
-                checkedpromo = promo.querySelectorAll('input[type="radio"]:checked');
-                checkedsus = sus.querySelectorAll('input[type="radio"]:checked');
-                data['SuscripcionID'] = checkedsus? checkedsus.value : 'Vacio';
-                data['PromocionID'] = checkedpromo? checkedpromo.value : 'Vacio';
+                let sus = document.getElementById('Suscripcion');
+                let promo = document.getElementById('Promocion');
+                checkedpromo = promo.querySelector('input[type="radio"]:checked');
+                checkedsus = sus.querySelector('input[type="radio"]:checked');
+                data['SuscripcionID'] = checkedsus? checkedsus.value : null;
+                data['PromocionID'] = checkedpromo? checkedpromo.value : null;
+                if (data['SuscripcionID']==null){
+                    pinfo = document.getElementById('info');
+                    pinfo.innerHTML = 'Error-Seleccione una suscripcion';
+                }
+                data['ClienteID'] = document.getElementById('ID').value;
+                data['Estado'] = document.getElementById('Estado').value;
+                data['Metodo_de_pago'] = document.getElementById('Metodo').value;
+                break;
 
             case 'Eliminar': 
                 data['PagoID'] = document.getElementById('ID').value;
@@ -323,12 +350,16 @@
         const suscontainer = document.getElementById('vistasus');
         const promocontainer = document.getElementById('vistapromo');
         const buttoncontainer = document.getElementById('vistabutton');
-        cuerposus ='<h4>SUSCRIPCIONES</h4><br>';
-        cuerpopromo = '<h4>PROMOCIONES</h4><br>';
+        let required = '';
+        cuerposus ='<h4>SUSCRIPCIONES</h4>';
+        cuerpopromo = '<h4>PROMOCIONES</h4>';
         for (let i=0; i<suscripciones.length; i++){
             let suscripcion = suscripciones[i]; 
+            if (i==suscripciones.length){
+                required = 'required';
+            }
             cuerposus += `
-                    <div id='card'>
+                    <div class='card'>
                         <p>ID: ${suscripcion['ID']}</p>
                         <p>Membresia: ${suscripcion['Membresia']}</p>
                         <p>Plan: ${suscripcion['Plan']}</p>
@@ -336,7 +367,7 @@
                         <p>Precio: ${suscripcion['Precio']}</p>
 
                         <label for='Suscripcion'>Seleccionar:
-                            <input type='radio' name='Suscripcion' value='${suscripcion['ID']}'>
+                            <input type='radio' name='Suscripcion' value='${suscripcion['ID']}' ${required}>
                         </label>
                     </div>
             `;
@@ -345,7 +376,7 @@
             let promocion = promociones[i];
             if (promocion['Estado']=='A'){
                 cuerpopromo += `
-                        <div id='card'>
+                        <div class='card'>
                             <p>ID: ${promocion['ID']}</p>
                             <p>Nombre: ${promocion['Nombre']}</p>
                             <p>Tipo: ${promocion['Tipo']}</p>
@@ -359,9 +390,23 @@
                 `;
             }
         }
-        suscontainer.innerHTML = cuerposus;
-        promocontainer.innerHTML = cuerpopromo;
-        buttoncontainer.innerHTML = `<button type="button" onclick='enviar("GenerarPost")'>GENERAR</button>`;
+        suscontainer.innerHTML = `<div id='Suscripcion'>${cuerposus}</div>`;
+        promocontainer.innerHTML = `<div id='Promocion'>${cuerpopromo}</div>`;
+        buttoncontainer.innerHTML = `                           
+                    <button type="button" onclick='enviar("GenerarPost")'>GENERAR</button>
+        `;
+    }
+
+    function cambiar(){
+        //actualiza el estado
+        let estado = '';
+        if (document.getElementById('Metodo').value=='T'){
+            estado = 'Pendiente';
+        }else{
+            estado = 'Realizado';
+        }
+        let Estado = document.getElementById('Estado');
+        Estado.value = estado;
     }
 </script>
 

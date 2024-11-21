@@ -94,7 +94,7 @@
 
                     <label for='Tipo'>Tipo descuento:
                         <select id='Tipo' name='Tipo'>
-                            <option value='Unitario'>Unitario</option>
+                            <option value='Entero'>Entero</option>
                             <option value='Porcentual'>Porcentual</option>
                         </select>
                     </label>
@@ -297,7 +297,7 @@
             <br>
             <form id='formulario'>
                     <p id='info'>{{$info}}</p>
-                    <labe for='ID'>ID:
+                    <label for='ID'>ID:
                         <input type='text' name='ID' id='ID' value="${promocion['ID']}" required readonly>
                     </label>
 
@@ -307,7 +307,7 @@
 
                     <label for='Tipo'>Tipo descuento:
                         <select id='Tipo' name='Tipo' value="${promocion['Tipo']}">
-                            <option value='Unitario'>Unitario</option>
+                            <option value='Entero'>Entero</option>
                             <option value='Porcentual'>Porcentual</option>
                         </select>
                     </label>
