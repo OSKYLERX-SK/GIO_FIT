@@ -22,5 +22,5 @@ class Pago extends Model
         'PromocionesID',
         'SuscripcionID',
     ];
-
+    
 }

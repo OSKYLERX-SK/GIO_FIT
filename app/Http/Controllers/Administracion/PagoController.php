@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Administracion;
 
 use App\Http\Controllers\Controller;
@@ -10,11 +11,13 @@ use App\UseCase\Administracion\AdminPago;
 use App\UseCase\Usuarios\AdminUsuario;
 use DateTime;
 use Illuminate\Http\Request;
+use Stripe\Stripe;
 
 //use function PHPUnit\Framework\isNull;
 
-class PagoController extends Controller{
-    
+class PagoController extends Controller
+{
+
     public function pagoget(){
         $ci = session('ID');
         $adminusuario = new AdminUsuario();
@@ -29,30 +32,33 @@ class PagoController extends Controller{
     }
 
     public function pagopost(Request $request){
+        Stripe::setApiKey(config('service.stripe.secret'));
+        /*
         $datos = $request->all();
         $peticion = $datos['Peticion'];
         $id = $datos['ID'];
         switch($peticion){
-            case 'R':
+            case 'GenerearGet':
                 $this->registrar($request);
                 break;
             
-            case 'U':
+            case 'GenerarPost':
                 $this->editar($request);
                 break;
 
-            case 'D':
+            case 'Eliminar':
                 $this->eliminar($request);
                 break;
             
-            case 'S':
+            case 'Listar':
                 $this->listar($request);
                 break;
         }
+        */
     }
 
     public function registrar(Request $request){
-        $adminpago = new AdminPago();
+        /*$adminpago = new AdminPago();
         $admincomprobante = new AdminComprobante();
         $datos = $request->all();
         $susid = $datos['SuscripcionID'];
@@ -109,7 +115,7 @@ class PagoController extends Controller{
                 break;
         }
         $admincomprobante->CrearComprobante($monto, $fecha_ini, 
-                                            $fecha_fin, $susid, $pagoid, $clienteid, $promoid);
+                                            $fecha_fin, $susid, $pagoid, $clienteid, $promoid); */
     }
 
     public function editar(Request $request){
