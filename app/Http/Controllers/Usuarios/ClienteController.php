@@ -66,7 +66,8 @@ class ClienteController extends Controller
 
     public function mostrardatos($id)
     {
-        $bd = Usuario::find($id);
+        $adminusuario = new AdminUsuario();
+        $bd = $adminusuario->GetUserByCI($id);
         $nombre = $bd->Nombre;
         $telefono = $bd->Telefono;
         $correo = $bd->Correo;
