@@ -47,4 +47,8 @@ class AdminPromociones
         $promo = Promociones::where('ID', $id)->first();
         return $promo;
     }
+
+    public function GetAllObj(){
+        return Promociones::where('ID','>',0)->get();
+    }
 }

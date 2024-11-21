@@ -38,4 +38,9 @@ class AdminSuscripcion{
         $sus = Suscripcion::where('ID', $id)->first();
         return $sus;
     }
+
+    public function GetAllObj(){
+        $sus = Suscripcion::where('ID','>',0)->get();
+        return $sus;
+    }
 }
