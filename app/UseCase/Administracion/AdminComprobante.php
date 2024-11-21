@@ -39,4 +39,14 @@ class AdminComprobante{
 
         $comp->save();
     }
+
+    public function GetAllObj(){
+        $comp =  Comprobante::where('ID', '>',0)->get();
+        return $comp;
+    }
+
+    public function GetObjByID($id){
+        $comp = Comprobante::where('ID', $id)->first();
+        return $comp;
+    }
 }

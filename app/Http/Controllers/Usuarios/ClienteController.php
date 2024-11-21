@@ -3,12 +3,9 @@
 namespace App\Http\Controllers\Usuarios;
 
 use App\Http\Controllers\Controller;
-use App\Models\Antecedentes;
-use App\Models\Comprobante;
-use App\Models\Usuario;
-use App\Models\Pago;
+use App\Models\{Antecedentes, Comprobante, Pago};
+use App\UseCase\Administracion\AdminPago;
 use App\UseCase\Usuarios\AdminUsuario;
-//use Illuminate\Container\Attributes\Log;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Log;
@@ -36,70 +33,81 @@ class ClienteController extends Controller
     public function clientepost(Request $request)
     {
         $datos = $request->all();
-        $ci = $datos['ID'];
-        $peticion = $datos['Peticion'];
-
-        $adminusuario = new AdminUsuario();
-        $id = $adminusuario->GetIdByCI($ci);
-        switch ($peticion) {
+        switch ($datos['Peticion']){
             case 'P':
-                $this->clientepago($id);
+                $this->clientepago($request);
                 break;
             case 'A':
-                $this->clienteantecedente($id);
+                $this->clienteantecedente($request);
                 break;
             case 'C':
-                $this->clientecomprobante($id);
+                $this->clientecomprobante($request);
                 break;
         }
     }
 
-    public function clientepago($id)
+    public function clientepago(Request $request)
     {
-        $pagos = Pago::where('ClienteID', $id)->get();
+        $datos = $request->all();
+        $adminusuario = new AdminUsuario();
+        $id = $adminusuario->GetIdByCI($datos['ID']);
+        $pagos = Pago::where('ClienteID', $id)->where('ID','>',0)->get();
         Log::info('Mostrando los pagos del cliente');
-        if ($pagos->isNotEmpty()) {
-            echo json_encode($pagos);
-        }
+        $response = [
+            'ID' => $datos['ID'],
+            'Peticion' => $datos['Peticion'],
+            'info' => '',
+            'Pago' => $pagos,
+        ];
+        echo json_encode($response);
     }
 
 
-    public function mostrardatos($id)
+    public function mostrardatos($ci)
     {
-        $bd = Usuario::find($id);
+        $adminusuario = new AdminUsuario();
+        $bd = $adminusuario->GetUserByCI($ci);
         $nombre = $bd->Nombre;
         $telefono = $bd->Telefono;
         $correo = $bd->Correo;
         $fecha = $bd->Fecha_nacimiento;
         $sexo = $bd->Sexo;
-        $ID = $id;
+        $ID = $ci;
         $info = '';
         Log::info('Mostrando los datos del cliente');
         return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
     }
 
-    public function clienteantecedente($id)
+    public function clienteantecedente(Request $request)
     {
-        $antecedente = Antecedentes::where('ClienteID', $id)->get();
+        $datos = $request->all();
+        $adminusuario = new AdminUsuario();
+        $id = $adminusuario->GetIdByCI($datos['ID']);
+        $antecedente = Antecedentes::where('ClienteID', $id)->where('ID','>',0)->get();
         Log::info('Mostrando los antecedentes del cliente');
-        if ($antecedente->isNotEmpty()) {
-            echo json_encode($antecedente);
-        }else{
-            echo json_encode(['ID'=> $id]);
-        }
+        $response = [
+            'ID' => $datos['ID'],
+            'Peticion' => $datos['Peticion'],
+            'info' => '',
+            'Antecedente' => $antecedente,
+        ];
+        echo json_encode($response);
     }
 
-    public function clientecomprobante($id)
+    public function clientecomprobante(Request $request)
     {
-        $comprobante = Comprobante::where('ClienteID', $id)->get();
+        $datos = $request->all();
+        $adminusuario = new AdminUsuario();
+        $id = $adminusuario->GetIdByCI($datos['ID']);
+        $comprobante = Comprobante::where('ClienteID', $id)->where('ID','>',0)->get();
         Log::info('Mostrando los comprobantes del cliente');
-        if ($comprobante->isNotEmpty()) {
-            echo json_encode($comprobante);
-        }
-        /* else{
-            echo json_encode(['ID'=>$id]);
-        } */
-
+        $response = [
+            'ID' => $datos['ID'],
+            'Peticion' => $datos['Peticion'],
+            'info' => '',
+            'Comprobante' => $comprobante,
+        ];
+        echo json_encode($response);
     }
 
 }
