@@ -44,5 +44,6 @@ Route::get('/perfiladmin/disciplinas', [DisciplinaController::class, 'disget']);
 Route::post('/perfiladmin/disciplinas', [DisciplinaController::class, 'dispost']);
 
 Route::get('/perfilcliente/reservas', [ReservaController::class, 'reservasget']);
+Route::post('/perfilcliente/reservas', [ReservaController::class, 'reservaspost']);
 
 //Route::get('/login/{rol}', [RolController::class, 'index']);

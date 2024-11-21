@@ -28,8 +28,6 @@
         </div>
     </div>
 
-    <!-- hacer una opcion para que se vea por roles, por ejemplo solo los administrativos, solo clientes, etc
-          o que se vea una opcion para buscar perfiles por nombre de usuario-->
     <div class="vistas">
         <div id="vistascontainer">
             <h1>INFORMACION</h1>
@@ -80,7 +78,7 @@
                         <input type="text" id="Grupo" name="Grupo" placeholder="Grupo" required>
                         <label for="Sala">Sala:</label>
                         <input type="text" id="SalaID" name="Sala" placeholder="Sala" required>
-                        <button type="button" onclick="enviar('Anadir')">AÑADIR</button> 
+                        <button type="button" onclick="enviar('AnadirGet')">AÑADIR</button> 
                     </form> `;
     }
 
@@ -88,17 +86,21 @@
         const container = document.getElementById('vistascontainer');
         container.innerHTML = ` 
                             <div class="table-container">
-                                <h2>LISTA DISCIPLINAS</h2>
+                                <h2>LISTA DE RESERVAS</h2>
                                 
                                 <table>
                                     <p id='info'>{{ $info }}</p>
                                     <thead>
                                         <tr>
                                             <th>ID</th>
-                                            <th>Nombre</th>
+                                            <th>Fecha</th>
+                                            <th>Estado</th>
+                                            <th>Disciplina</th>
                                             <th>Grupo</th>
                                             <th>Cupo</th>
-                                            <th>SalaID</th>
+                                            <th>Hora de inicio</th>
+                                            <th>Hora final</th>
+                                            <th>CANCELAR</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tbodycontent">
@@ -107,7 +109,7 @@
                                 </table>
                           </div>
         `;
-        enviar('Listar');
+        enviar('ListarGet');
     }
 
     function enviar(peticion) {
@@ -125,28 +127,16 @@
                 data['SalaID'] = document.getElementById('SalaID').value;
                 break;
 
-            case 'Listar':
+            case 'ListarGet':
                 break;
-
-            case 'EditarGet':
-                data['DisciID'] = document.getElementById('ID').value;
-                break;
-
-            case 'EditarPost':
-                data['DisciID'] = document.getElementById('ID').value;
-                data['Nombre'] = document.getElementById('Nombre').value;
-                data['Grupo'] = document.getElementById('Grupo').value;
-                data['Cupo'] = document.getElementById('Cupo').value;
-                data['SalaID'] = document.getElementById('SalaID').value;
-                break;
-
-            case 'Eliminar':
-                data['DisciID'] = document.getElementById('ID').value;
+            
+            case 'Cancelar':
+                data['botonid'] = document.getElementById('botonid').value;
                 break;
         }
         console.log(data);
         $.ajax({
-            url: '/perfiladmin/disciplinas',
+            url: '/perfilcliente/reservas',
             type: 'post',
             contentType: 'application/json',
             data: JSON.stringify(data),
@@ -158,34 +148,12 @@
                 let datos = JSON.parse(response);
 
                 switch (datos['Peticion']) {
-                    case 'Listar':
-                        listar(datos['Disciplinas']);
+                    case 'ListarGet':
+                        listarget(datos['Reservas'],datos['Disciplinas']);
                         break;
 
-                    case 'Anadir':
-                        anadir();
-                        infoparrafo = document.getElementById('info');
-                        infoparrafo.innerText = datos['info'];
-                        break;
-                    case 'EditarGet':
-                        if (datos['Disciplina']) {
-                            editarget(datos['Disciplina']);
-                        } else {
-                            infoparrafo = document.getElementById('info');
-                            infoparrafo.innerText = datos['info'];
-                        }
-                        break;
-
-                    case 'EditarPost':
-                        editar();
-                        infoparrafo = document.getElementById('info');
-                        infoparrafo.innerText = datos['info'];
-                        break;
-
-                    case 'Eliminar':
-                        eliminar();
-                        infoparrafo = document.getElementById('info');
-                        infoparrafo.innerText = datos['info'];
+                    case 'Cancelar':
+                        verreservas();
                         break;
                 }
             },
@@ -195,19 +163,29 @@
         });
     }
 
-    function listar(disciplinas) {
+    function listarget(reservas,disciplinas) {
         const container = document.getElementById('tbodycontent');
         cuerpo = '';
-        if (Array.isArray(disciplinas)) {
-            for (i = 0; i < disciplinas.length; i++) {
-                disciplina = disciplinas[i];
+        if (Array.isArray(reservas)) {
+            for (i = 0; i < reservas.length; i++) {
+                reserva = reservas[i];
+                for(i = 0; i < disciplinas.length; i++){
+                    disciplina = disciplinas[i];
+                    if(reserva['DisciplinaID']==disciplina['ID']){
+                        disci = disciplina;
+                    }
+                }
                 cuerpo += ` 
                     <tr>
-                        <td>${disciplina['ID']}</td>
-                        <td>${disciplina['Nombre']}</td>
-                        <td>${disciplina['Grupo']}</td>
-                        <td>${disciplina['Cupo']}</td>
-                        <td>${disciplina['SalaID']}</td>
+                        <td>${reserva['ID']}</td>
+                        <td>${reserva['Fecha']}</td>
+                        <td>${reserva['Estado']}</td>
+                        <td>${disci['Nombre']}</td>
+                        <td>${disci['Grupo']}</td>
+                        <td>${disci['Cupo']}</td>
+                        <td>${disci['Hora_Inicial']}</td>
+                        <td>${disci['Hora_Final']}</td>
+                        <td><button id='botonid' value="${reserva['ID']}" onclick="enviar('Cancelar')">Cancelar</button></td>
                     </tr>
                 `;
             }
