@@ -34,16 +34,16 @@ class DisciplinaController extends Controller
         $peticion = $datos['Peticion'];
         info($peticion);
         switch ($datos['Peticion']) {
-            case 'Anadir': //Registrar Perfil
+            case 'Anadir': 
                 $this->anadir($request);
                 break;
-            case 'EditarGet':  //Actualizar Perfil
+            case 'EditarGet': 
                 $this->editar($request);
                 break;
-            case 'EditarPost':  //Actualizar Perfil
+            case 'EditarPost': 
                 $this->editar($request);
                 break;
-            case 'Eliminar':  //Eliminar Perfil
+            case 'Eliminar':  
                 $this->eliminar($request);
                 break;
             case 'Listar':
@@ -57,12 +57,12 @@ class DisciplinaController extends Controller
         $datos = $request->all();
         $admindis = new AdminDisciplina();
         $adminsala = new AdminSala();
-        $sala = $adminsala->GetSalaByID($datos['IDSala']);
-        $admindis->CrearDisciplina($datos['Nombre'], $datos['Grupo'], $sala['Capacidad'], $datos['SalaID']);
+        $sala = $adminsala->GetSalaByID($datos['SalaID']);
+        $admindis->CrearDisciplina($datos['Nombre'], $datos['Grupo'], $sala['Capacidad'], $datos['Horaini'], $datos['Horafin'], $datos['SalaID']);
         $response = [
             'ID' => $datos['ID'],
             'Peticion' => $datos['Peticion'],
-            'info' => 'Anadido exitosamente',
+            'info' => 'Añadido exitosamente',
         ];
         echo json_encode($response);
     }
@@ -95,6 +95,8 @@ class DisciplinaController extends Controller
                     $datos['Nombre'],
                     $datos['Grupo'],
                     $datos['Cupo'],
+                    $datos['Horaini'],
+                    $datos['Horafin'],
                     $datos['SalaID']
                 );
 

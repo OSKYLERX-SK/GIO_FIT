@@ -23,10 +23,8 @@
 
         <div class="botones">
             <button onclick="showform(1)">INFORMACION</button>
-            <button onclick="showform(2)">AÑADIR DISCIPLINA</button>
-            <button onclick="showform(3)">EDITAR DISCIPLINA</button>
-            <button onclick="showform(4)">ELIMINAR DISCIPLINA</button>
-            <button onclick="showform(5)">VER DISCIPLINAS</button>
+            <button onclick="showform(2)">AÑADIR RESERVA</button>
+            <button onclick="showform(3)">VER RESERVAS</button>
         </div>
     </div>
 
@@ -53,16 +51,10 @@
                 informacion();
                 break;
             case 2:
-                anadir();
+                anadirreserva();
                 break;
             case 3:
-                editar();
-                break;
-            case 4:
-                eliminar();
-                break;
-            case 5:
-                ver();
+                verreservas();
                 break;
         }
     }
@@ -77,11 +69,10 @@
                                     ID: {{ $ID }}<br>`;
     }
 
-    function anadir() {
+    function anadirreserva() {
         const container = document.getElementById('vistascontainer');
-        container.innerHTML = `   <h>AÑADIR DISCIPLINA</h1> <br>
+        container.innerHTML = `   <h>AÑADIR RESERVA</h1> <br>
                     <form id="formulario">
-
                         <p id="info">{{ $info }}</p> 
                         <label for="Nombre">Nombre:</label>
                         <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" required>
@@ -90,40 +81,10 @@
                         <label for="Sala">Sala:</label>
                         <input type="text" id="SalaID" name="Sala" placeholder="Sala" required>
                         <button type="button" onclick="enviar('Anadir')">AÑADIR</button> 
-
                     </form> `;
     }
 
-    function editar() {
-        const container = document.getElementById("vistascontainer");
-
-        container.innerHTML = ` <h1>EDITAR DISCIPLINA</h1> <br>
-                <form  id="formulario">
-                    
-        			<p id="info">{{ $info }}</p> 
-                    <label for="ID">ID:</label>
-                    <input type="text" id="ID" name="ID" placeholder="DisciplinaID" required>
-                    <button type="button" onclick="enviar('EditarGet')">BUSCAR</button>
-                
-                </form>
-                    `;
-    }
-
-    function eliminar() {
-        const container = document.getElementById('vistascontainer');
-        container.innerHTML = ` <h1>ELIMINAR DISCPLINA</h1>
-                                <form  id=formulario>
-                                    <p id='info'> {{ $info }} </p>
-
-                                    <label for='ID'>ID:
-                                        <input id='ID' name='ID' placeholder='DisciplinaID' required>
-                                    </label>
-
-                                    <button type='button' onclick="enviar('Eliminar')">ELIMINAR</button>
-                                </form>`;
-    }
-
-    function ver() {
+    function verreservas() {
         const container = document.getElementById('vistascontainer');
         container.innerHTML = ` 
                             <div class="table-container">
@@ -232,35 +193,6 @@
                 console.error('Error:', error, xhr, status);
             }
         });
-    }
-
-    function editarget(disciplina) {
-        const container = document.getElementById("vistascontainer");
-        container.innerHTML = `
-                <h1>EDITAR DISCIPLINA</h1> <br>
-                <form action="/perfiladmin/disciplinas" method="post" id="formulario">
-                    
-        			<p id="info">{{ $info }}</p> 
-                    <label for="ID">ID:</label>
-                    <input type="text" id="ID" name="ID" placeholder="ID" value="${disciplina['ID']}" required readonly>
-
-                    <label for="Nombre">Nombre:</label>
-                    <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" value="${disciplina['Nombre']}" required>
-                    
-                    <label for="Grupo">Grupo:</label>
-                    <input type="text" id="Grupo" name="Grupo" placeholder="Grupo" value="${disciplina['Grupo']}" required>
-                    
-                    <label for="Cupo">Cupo:</label>
-                    <input type="text" id="Cupo" name="Cupo" placeholder="Cupo" value="${disciplina['Cupo']}" required>
-                    
-                    <label for="SalaID">Sala:</label>
-                    <input type="text" id="SalaID" name="SalaID" placeholder="Sala" value="${disciplina['SalaID']}" required>
-
-                    <button type="button" onclick="enviar('EditarPost')">EDITAR</button> 
-                
-                </form>
-
-        `;
     }
 
     function listar(disciplinas) {

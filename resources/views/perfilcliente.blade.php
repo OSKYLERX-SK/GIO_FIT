@@ -25,7 +25,11 @@
             <button onclick="showform(3)">COMPROBANTE</button>
             <!--<button onclick="showform(4)">SEGUIMIENTO</button>-->
             <button onclick="showform(5)">ANTECEDENTES</button>
-            <button onclick="showform(6)">RESERVA</button>
+            <form action="/perfilcliente" method="POST">
+                @csrf
+                <input type="hidden" name="ID" value="{{ $ID }}">
+                <button type="submit" name="Peticion" value="ClienteReserva">RESERVAR</button>
+            </form>
         </div>
     </div>
 
@@ -67,17 +71,9 @@
                 antecedentecliente();
                 break;
 
-            case 6:
-                reservacliente();
-                break;
-
             default:
                 break;
         }
-    }
-
-    function reservacliente() {
-        enviar('ClienteReserva');
     }
 
     function info() {
@@ -200,7 +196,6 @@
             success: function(response) {
                 console.log(response);
                 let datos = JSON.parse(response);
-
                 switch (datos['Peticion']) {
                     case 'ListarPagos':
                         listarpagos(datos['Pagos']);

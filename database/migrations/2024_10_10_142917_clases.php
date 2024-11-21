@@ -70,19 +70,20 @@ return new class extends Migration
             $table->string('Nombre',20);
             $table->integer('Grupo');
             $table->integer('Cupo');
+            $table->text('Hora_Inicial');
+            $table->text('Hora_Final');
             $table->bigInteger('SalaID');
             $table->foreign('SalaID')->references('ID')->on('SALA')->onUpdate('cascade');
         });
 
         Schema::create('HORARIO', function (Blueprint $table){
-            $table->bigInteger('ID', true)->startingValue(15000);
+            $table->bigInteger('ID', true)->primary()->startingValue(15000);
             $table->string('Dia', 9);
             $table->time('Hora_Inicial');
             $table->time('Hora_Final');
             
             $table->bigInteger('DisciplinaID');
 
-            $table->primary(['ID','DisciplinaID']);
             $table->foreign('DisciplinaID')->references('ID')->on('DISCIPLINA')->onUpdate('cascade');
         });
 

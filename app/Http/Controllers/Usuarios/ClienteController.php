@@ -10,7 +10,6 @@ use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Redis;
 
 class ClienteController extends Controller
 {
@@ -48,21 +47,10 @@ class ClienteController extends Controller
                 $this->clientecomprobante($request);
                 break;
             case 'ClienteReserva':
-                $this->clientereserva($request);
+                //$this->clientereserva($request);
+                return redirect('/perfilcliente/reservas')->with('ID', $ci);
                 break;
         }
-    }
-
-    public function clientereserva(Request $request){
-        $datos = $request->all();
-        $ci = $datos['ID'];
-        return redirect('/perfilcliente/reservas')->with('ID', $ci);
-        $response = [
-            'ID' => $datos['ID'],
-            'Peticion' => $datos['Peticion'],
-        ];
-        echo json_encode($response);
-        return redirect('/perfilcliente/reservas')->with('ID', $ci);
     }
 
     public function clientepago(Request $request)
