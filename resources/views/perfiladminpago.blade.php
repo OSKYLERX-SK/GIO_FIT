@@ -160,9 +160,12 @@
                 break;
 
             case 'GenerarPost': 
-                data['SuscripcionID'] = document.getElementById('Suscripcion').value;
-                data['PromocionID'] = document.getElementById('Promocion').value;
-                break;
+                let sus = document.getElementsByName('Suscripcion');
+                let promo = document.getElementsByName('Promocion');
+                checkedpromo = promo.querySelectorAll('input[type="radio"]:checked');
+                checkedsus = sus.querySelectorAll('input[type="radio"]:checked');
+                data['SuscripcionID'] = checkedsus? checkedsus.value : 'Vacio';
+                data['PromocionID'] = checkedpromo? checkedpromo.value : 'Vacio';
 
             case 'Eliminar': 
                 data['PagoID'] = document.getElementById('ID').value;
@@ -190,7 +193,7 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             },
             success: function(response) {
-                console.log(response);
+                console.log(JSON.parse(response));
                 datos = JSON.parse(response);
 
                 switch (datos['Peticion']){
@@ -320,40 +323,42 @@
         const suscontainer = document.getElementById('vistasus');
         const promocontainer = document.getElementById('vistapromo');
         const buttoncontainer = document.getElementById('vistabutton');
-        cuerposus ='';
-        cuerpopromo = '';
-        suscripciones.foreach(suscripcion => {
+        cuerposus ='<h4>SUSCRIPCIONES</h4><br>';
+        cuerpopromo = '<h4>PROMOCIONES</h4><br>';
+        for (let i=0; i<suscripciones.length; i++){
+            let suscripcion = suscripciones[i]; 
             cuerposus += `
                     <div id='card'>
                         <p>ID: ${suscripcion['ID']}</p>
-                        <p>ID: ${suscripcion['Membresia']}</p>
-                        <p>ID: ${suscripcion['Plan']}</p>
-                        <p>ID: ${suscripcion['Descripcion']}</p>
-                        <p>ID: ${suscripcion['Precio']}</p>
+                        <p>Membresia: ${suscripcion['Membresia']}</p>
+                        <p>Plan: ${suscripcion['Plan']}</p>
+                        <p>Descripcion: ${suscripcion['Descripcion']}</p>
+                        <p>Precio: ${suscripcion['Precio']}</p>
 
                         <label for='Suscripcion'>Seleccionar:
-                            <input type='radio' name='Suscripcion' id='Suscripcion' value='${suscripcion['ID']}'>
+                            <input type='radio' name='Suscripcion' value='${suscripcion['ID']}'>
                         </label>
                     </div>
             `;
-        });
-        promociones.foreach(promocion => {
+        }
+        for (let i=0; i<promociones.length; i++) {
+            let promocion = promociones[i];
             if (promocion['Estado']=='A'){
                 cuerpopromo += `
                         <div id='card'>
                             <p>ID: ${promocion['ID']}</p>
-                            <p>ID: ${promocion['Nombre']}</p>
-                            <p>ID: ${promocion['Tipo']}</p>
-                            <p>ID: ${promocion['Valor']}</p>
-                            <p>ID: ${promocion['Descripcion']}</p>
+                            <p>Nombre: ${promocion['Nombre']}</p>
+                            <p>Tipo: ${promocion['Tipo']}</p>
+                            <p>Valor: ${promocion['Valor']}</p>
+                            <p>Descripcion: ${promocion['Descripcion']}</p>
 
                             <label for='Promocion'>Seleccionar:
-                                <input type='radio' name='Promocion' id='Promocion' value='${promocion['ID']}'>
+                                <input type='radio' name='Promocion' value='${promocion['ID']}'>
                             </label>
                         </div>
                 `;
             }
-        });
+        }
         suscontainer.innerHTML = cuerposus;
         promocontainer.innerHTML = cuerpopromo;
         buttoncontainer.innerHTML = `<button type="button" onclick='enviar("GenerarPost")'>GENERAR</button>`;

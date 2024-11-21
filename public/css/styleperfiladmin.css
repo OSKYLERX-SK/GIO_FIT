@@ -145,6 +145,31 @@
     position: relative;
 }
 
+#vistasus{
+    position:absolute;
+    width: 45%;
+    left:0%;
+    top:0%;
+}
+
+#vistapromo{
+    position: absolute;
+    width: 50%;
+    top:0%;
+    left:55%;
+}
+
+#card{
+    text-align: ;
+    border-radius: 3%;
+    background-color: #ffd700;
+    color:black;
+    width: 100%;
+    margin-top: 2%;
+    margin-bottom: 2%;
+    font-size: 1.2vw;
+    text-align:center;
+}
 
 
 
