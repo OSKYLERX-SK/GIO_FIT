@@ -85,10 +85,19 @@
                         <p id="info">{{ $info }}</p> 
                         <label for="Nombre">Nombre:</label>
                         <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" required>
+
                         <label for="Grupo">Grupo:</label>
                         <input type="text" id="Grupo" name="Grupo" placeholder="Grupo" required>
+
+                        <label for="Horaini">Hora inicial:</label>
+                        <input type="text" id="Horaini" name="Horaini" placeholder="Hora inicial" required>
+
+                        <label for="Horafin">Hora final:</label>
+                        <input type="text" id="Horafin" name="Horafin" placeholder="Hora final" required>
+
                         <label for="Sala">Sala:</label>
                         <input type="text" id="SalaID" name="Sala" placeholder="Sala" required>
+
                         <button type="button" onclick="enviar('Anadir')">AÑADIR</button> 
 
                     </form> `;
@@ -161,6 +170,8 @@
             case 'Anadir':
                 data['Nombre'] = document.getElementById('Nombre').value;
                 data['Grupo'] = document.getElementById('Grupo').value;
+                data['Horaini'] = document.getElementById('Horaini').value;
+                data['Horafin'] = document.getElementById('Horafin').value;
                 data['SalaID'] = document.getElementById('SalaID').value;
                 break;
 
@@ -176,6 +187,8 @@
                 data['Nombre'] = document.getElementById('Nombre').value;
                 data['Grupo'] = document.getElementById('Grupo').value;
                 data['Cupo'] = document.getElementById('Cupo').value;
+                data['Horaini'] = document.getElementById('Horaini').value;
+                data['Horafin'] = document.getElementById('Horafin').value;
                 data['SalaID'] = document.getElementById('SalaID').value;
                 break;
 
@@ -252,6 +265,12 @@
                     
                     <label for="Cupo">Cupo:</label>
                     <input type="text" id="Cupo" name="Cupo" placeholder="Cupo" value="${disciplina['Cupo']}" required>
+
+                    <label for="HoraIni">Hora inicial:</label>
+                    <input type="text" id="HoraIni" name="HoraIni" placeholder="Cupo" value="${disciplina['Hora_Inicial']}" required>
+
+                    <label for="HoraFin">Hora final:</label>
+                    <input type="text" id="HoraFin" name="HoraFin" placeholder="Cupo" value="${disciplina['Hora_Final']}" required>
                     
                     <label for="SalaID">Sala:</label>
                     <input type="text" id="SalaID" name="SalaID" placeholder="Sala" value="${disciplina['SalaID']}" required>

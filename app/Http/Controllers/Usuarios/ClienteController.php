@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Usuarios;
 
 use App\Http\Controllers\Controller;
+
 use App\Models\{Antecedentes, Comprobante, Pago};
 use App\UseCase\Administracion\AdminPago;
 use App\UseCase\Usuarios\AdminUsuario;
@@ -17,7 +18,7 @@ class ClienteController extends Controller
     {
         $ID = session('ID');
         if ($ID) {
-            Log::info('Acceso a la vista del cliente',['ID'=>$ID]);
+            Log::info('Acceso a la vista del cliente', ['ID' => $ID]);
             return $this->mostrardatos($ID);
         }
         $ID = '';
@@ -33,15 +34,21 @@ class ClienteController extends Controller
     public function clientepost(Request $request)
     {
         $datos = $request->all();
-        switch ($datos['Peticion']){
-            case 'P':
+        $ci = $datos['ID'];
+        $peticion = $datos['Peticion'];
+        switch ($peticion) {
+            case 'ListarPagos':
                 $this->clientepago($request);
                 break;
-            case 'A':
+            case 'ListarAntecedentes':
                 $this->clienteantecedente($request);
                 break;
-            case 'C':
+            case 'ListarComprobantes':
                 $this->clientecomprobante($request);
+                break;
+            case 'ClienteReserva':
+                //$this->clientereserva($request);
+                return redirect('/perfilcliente/reservas')->with('ID', $ci);
                 break;
         }
     }
@@ -50,14 +57,20 @@ class ClienteController extends Controller
     {
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
-        $id = $adminusuario->GetIdByCI($datos['ID']);
-        $pagos = Pago::where('ClienteID', $id)->where('ID','>',0)->get();
-        Log::info('Mostrando los pagos del cliente');
+
+        $clienteid = $adminusuario->GetIdByCI($datos['ID']);
+        $pago = Pago::where('ClienteID', $clienteid)->get();
+        info($pago);
+        if (sizeof($pago) == 0) {
+            $info = 'Error-no existen pagos';
+        } else {
+            $info = '';
+        }
         $response = [
             'ID' => $datos['ID'],
             'Peticion' => $datos['Peticion'],
-            'info' => '',
-            'Pago' => $pagos,
+            'info' => $info,
+            'Pagos' => $pago,
         ];
         echo json_encode($response);
     }
@@ -66,6 +79,7 @@ class ClienteController extends Controller
     public function mostrardatos($ci)
     {
         $adminusuario = new AdminUsuario();
+
         $bd = $adminusuario->GetUserByCI($ci);
         $nombre = $bd->Nombre;
         $telefono = $bd->Telefono;
@@ -82,6 +96,7 @@ class ClienteController extends Controller
     {
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
+
         $id = $adminusuario->GetIdByCI($datos['ID']);
         $antecedente = Antecedentes::where('ClienteID', $id)->where('ID','>',0)->get();
         Log::info('Mostrando los antecedentes del cliente');
@@ -109,5 +124,4 @@ class ClienteController extends Controller
         ];
         echo json_encode($response);
     }
-
 }

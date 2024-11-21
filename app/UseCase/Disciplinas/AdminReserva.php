@@ -3,6 +3,7 @@
 namespace App\UseCase\Disciplinas;
 
 use App\Models\Reserva;
+use App\UseCase\Usuarios\AdminUsuario;
 
 class AdminReserva{
 
@@ -33,5 +34,17 @@ class AdminReserva{
         $reser->DisciplinaID = $disciid;
         $reser->ComprobanteMemID = $comproid;
         $reser->save();
+    }
+
+    public function GetReservasByCiCliente($ci){
+        $adminusuario = new AdminUsuario();
+        $id = $adminusuario->GetIdByCI($ci);
+        $reserva = Reserva::where('ClienteID', $id)->where('ID','>',0)->get();
+        return $reserva;
+    }
+
+    public function GetReservaByID($id){
+        $reserva = Reserva::where('ID', $id)->where('ID','>',0)->first();
+        return $reserva;
     }
 }

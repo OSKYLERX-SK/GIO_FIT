@@ -17,6 +17,8 @@ class Disciplina extends Model
         'Nombre',
         'Grupo',
         'Cupo',
+        'Hora_Inicial',
+        'Hora_Final',
         'SalaID',
     ];
 }
