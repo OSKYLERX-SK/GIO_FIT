@@ -9,8 +9,6 @@ use App\UseCase\Disciplinas\AdminSala;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
-use Illuminate\Support\Facades\Log;
-
 class DisciplinaController extends Controller
 {
 

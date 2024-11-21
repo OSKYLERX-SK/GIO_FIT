@@ -5,13 +5,12 @@ namespace App\Http\Controllers\Usuarios;
 use App\Http\Controllers\Controller;
 use App\Models\Antecedentes;
 use App\Models\Comprobante;
-use App\Models\Usuario;
 use App\Models\Pago;
 use App\UseCase\Usuarios\AdminUsuario;
-//use Illuminate\Container\Attributes\Log;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Redis;
 
 class ClienteController extends Controller
 {
@@ -20,7 +19,7 @@ class ClienteController extends Controller
     {
         $ID = session('ID');
         if ($ID) {
-            Log::info('Acceso a la vista del cliente',['ID'=>$ID]);
+            Log::info('Acceso a la vista del cliente', ['ID' => $ID]);
             return $this->mostrardatos($ID);
         }
         $ID = '';
@@ -38,29 +37,53 @@ class ClienteController extends Controller
         $datos = $request->all();
         $ci = $datos['ID'];
         $peticion = $datos['Peticion'];
-
-        $adminusuario = new AdminUsuario();
-        $id = $adminusuario->GetIdByCI($ci);
         switch ($peticion) {
-            case 'P':
-                $this->clientepago($id);
+            case 'ListarPagos':
+                $this->clientepago($request);
                 break;
-            case 'A':
-                $this->clienteantecedente($id);
+            case 'ListarAntecedentes':
+                $this->clienteantecedente($request);
                 break;
-            case 'C':
-                $this->clientecomprobante($id);
+            case 'ListarComprobantes':
+                $this->clientecomprobante($request);
+                break;
+            case 'ClienteReserva':
+                $this->clientereserva($request);
                 break;
         }
     }
 
-    public function clientepago($id)
+    public function clientereserva(Request $request){
+        $datos = $request->all();
+        $ci = $datos['ID'];
+        return redirect('/perfilcliente/reservas')->with('ID', $ci);
+        $response = [
+            'ID' => $datos['ID'],
+            'Peticion' => $datos['Peticion'],
+        ];
+        echo json_encode($response);
+        return redirect('/perfilcliente/reservas')->with('ID', $ci);
+    }
+
+    public function clientepago(Request $request)
     {
-        $pagos = Pago::where('ClienteID', $id)->get();
-        Log::info('Mostrando los pagos del cliente');
-        if ($pagos->isNotEmpty()) {
-            echo json_encode($pagos);
+        $datos = $request->all();
+        $adminusuario = new AdminUsuario();
+        $clienteid = $adminusuario->GetIdByCI($datos['ID']);
+        $pago = Pago::where('ClienteID', $clienteid)->get();
+        info($pago);
+        if (sizeof($pago) == 0) {
+            $info = 'Error-no existen pagos';
+        } else {
+            $info = '';
         }
+        $response = [
+            'ID' => $datos['ID'],
+            'Peticion' => $datos['Peticion'],
+            'info' => $info,
+            'Pagos' => $pago,
+        ];
+        echo json_encode($response);
     }
 
 
@@ -79,28 +102,45 @@ class ClienteController extends Controller
         return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
     }
 
-    public function clienteantecedente($id)
+    public function clienteantecedente(Request $request)
     {
-        $antecedente = Antecedentes::where('ClienteID', $id)->get();
-        Log::info('Mostrando los antecedentes del cliente');
-        if ($antecedente->isNotEmpty()) {
-            echo json_encode($antecedente);
-        }else{
-            echo json_encode(['ID'=> $id]);
+        $datos = $request->all();
+        $adminusuario = new AdminUsuario();
+        $clienteid = $adminusuario->GetIdByCI($datos['ID']);
+        $antecedente = Antecedentes::where('ClienteID', $clienteid)->get();
+        info($antecedente);
+        if (sizeof($antecedente) == 0) {
+            $info = 'Error-no existen antecedentes';
+        } else {
+            $info = '';
         }
+        $response = [
+            'ID' => $datos['ID'],
+            'Peticion' => $datos['Peticion'],
+            'info' => $info,
+            'Antecedentes' => $antecedente,
+        ];
+        echo json_encode($response);
     }
 
-    public function clientecomprobante($id)
+    public function clientecomprobante(Request $request)
     {
-        $comprobante = Comprobante::where('ClienteID', $id)->get();
-        Log::info('Mostrando los comprobantes del cliente');
-        if ($comprobante->isNotEmpty()) {
-            echo json_encode($comprobante);
+        $datos = $request->all();
+        $adminusuario = new AdminUsuario();
+        $clienteid = $adminusuario->GetIdByCI($datos['ID']);
+        $comprobante = Comprobante::where('ClienteID', $clienteid)->get();
+        info($comprobante);
+        if (sizeof($comprobante) == 0) {
+            $info = 'Error-no existen comprobantes';
+        } else {
+            $info = '';
         }
-        /* else{
-            echo json_encode(['ID'=>$id]);
-        } */
-
+        $response = [
+            'ID' => $datos['ID'],
+            'Peticion' => $datos['Peticion'],
+            'info' => $info,
+            'Comprobantes' => $comprobante,
+        ];
+        echo json_encode($response);
     }
-
 }
