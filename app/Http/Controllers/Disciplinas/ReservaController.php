@@ -89,7 +89,7 @@ class ReservaController extends Controller
                 }
                 $response = [
                     'info' => $info,
-                    'Peticion' => 'ListarPost',
+                    'Peticion' => $datos['Peticion'],
                     'ID' => $datos['ID'],
                 ];
                 echo json_encode($response);
