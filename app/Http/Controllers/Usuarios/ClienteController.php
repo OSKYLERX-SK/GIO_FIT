@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Usuarios;
 
 use App\Http\Controllers\Controller;
-use App\Models\Antecedentes;
-use App\Models\Comprobante;
-use App\Models\Pago;
+
+use App\Models\{Antecedentes, Comprobante, Pago};
+use App\UseCase\Administracion\AdminPago;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
@@ -57,6 +57,7 @@ class ClienteController extends Controller
     {
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
+
         $clienteid = $adminusuario->GetIdByCI($datos['ID']);
         $pago = Pago::where('ClienteID', $clienteid)->get();
         info($pago);
@@ -75,16 +76,17 @@ class ClienteController extends Controller
     }
 
 
-    public function mostrardatos($id)
+    public function mostrardatos($ci)
     {
         $adminusuario = new AdminUsuario();
-        $bd = $adminusuario->GetUserByCI($id);
+
+        $bd = $adminusuario->GetUserByCI($ci);
         $nombre = $bd->Nombre;
         $telefono = $bd->Telefono;
         $correo = $bd->Correo;
         $fecha = $bd->Fecha_nacimiento;
         $sexo = $bd->Sexo;
-        $ID = $id;
+        $ID = $ci;
         $info = '';
         Log::info('Mostrando los datos del cliente');
         return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
@@ -94,19 +96,15 @@ class ClienteController extends Controller
     {
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
-        $clienteid = $adminusuario->GetIdByCI($datos['ID']);
-        $antecedente = Antecedentes::where('ClienteID', $clienteid)->get();
-        info($antecedente);
-        if (sizeof($antecedente) == 0) {
-            $info = 'Error-no existen antecedentes';
-        } else {
-            $info = '';
-        }
+
+        $id = $adminusuario->GetIdByCI($datos['ID']);
+        $antecedente = Antecedentes::where('ClienteID', $id)->where('ID','>',0)->get();
+        Log::info('Mostrando los antecedentes del cliente');
         $response = [
             'ID' => $datos['ID'],
             'Peticion' => $datos['Peticion'],
-            'info' => $info,
-            'Antecedentes' => $antecedente,
+            'info' => '',
+            'Antecedente' => $antecedente,
         ];
         echo json_encode($response);
     }
@@ -115,19 +113,14 @@ class ClienteController extends Controller
     {
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
-        $clienteid = $adminusuario->GetIdByCI($datos['ID']);
-        $comprobante = Comprobante::where('ClienteID', $clienteid)->get();
-        info($comprobante);
-        if (sizeof($comprobante) == 0) {
-            $info = 'Error-no existen comprobantes';
-        } else {
-            $info = '';
-        }
+        $id = $adminusuario->GetIdByCI($datos['ID']);
+        $comprobante = Comprobante::where('ClienteID', $id)->where('ID','>',0)->get();
+        Log::info('Mostrando los comprobantes del cliente');
         $response = [
             'ID' => $datos['ID'],
             'Peticion' => $datos['Peticion'],
-            'info' => $info,
-            'Comprobantes' => $comprobante,
+            'info' => '',
+            'Comprobante' => $comprobante,
         ];
         echo json_encode($response);
     }

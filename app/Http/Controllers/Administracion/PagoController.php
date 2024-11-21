@@ -1,21 +1,25 @@
 <?php
+
 namespace App\Http\Controllers\Administracion;
 
 use App\Http\Controllers\Controller;
-use App\Models\Pago;
-use App\Models\Promociones;
-use App\Models\Suscripcion;
 use App\UseCase\Administracion\AdminComprobante;
 use App\UseCase\Administracion\AdminPago;
+use App\UseCase\Administracion\AdminPromociones;
+use App\UseCase\Administracion\AdminSuscripcion;
 use App\UseCase\Usuarios\AdminUsuario;
-use DateTime;
 use Illuminate\Http\Request;
+use Stripe\Stripe;
+
+use function Illuminate\Log\log;
 
 //use function PHPUnit\Framework\isNull;
 
-class PagoController extends Controller{
-    
-    public function pagoget(){
+class PagoController extends Controller
+{
+
+    public function pagoget()
+    {
         $ci = session('ID');
         $adminusuario = new AdminUsuario();
         $usuario = $adminusuario->GetUserByCI($ci);
@@ -25,103 +29,209 @@ class PagoController extends Controller{
         $sexo = $usuario->Sexo;
         $info = '';
         $ID = $ci;
-        return view('perfiladminpago', compact('nombre','correo','sexo','telefono','ID','info'));
+        return view('perfiladminpago', compact('nombre', 'correo', 'sexo', 'telefono', 'ID', 'info'));
     }
 
-    public function pagopost(Request $request){
+    public function pagopost(Request $request)
+    {
+        //Stripe::setApiKey(config('service.stripe.secret'));
         $datos = $request->all();
         $peticion = $datos['Peticion'];
-        $id = $datos['ID'];
-        switch($peticion){
-            case 'R':
+        switch ($peticion) {
+            case 'GenerarGet':
                 $this->registrar($request);
                 break;
-            
-            case 'U':
+
+            case 'GenerarPost':
+                $this->registrar($request);
+                break;
+
+            case 'EditarGet':
                 $this->editar($request);
                 break;
 
-            case 'D':
+            case 'EditarPost':
+                $this->editar($request);
+                break;
+
+            case 'Eliminar':
                 $this->eliminar($request);
                 break;
-            
-            case 'S':
+
+            case 'Listar':
                 $this->listar($request);
                 break;
         }
     }
 
-    public function registrar(Request $request){
+    public function registrar(Request $request)
+    {
+        $datos=$request->all();
+        $adminsus = new AdminSuscripcion();
+        $adminprom = new AdminPromociones();
         $adminpago = new AdminPago();
-        $admincomprobante = new AdminComprobante();
+        $adminusuario = new AdminUsuario();
+
+        switch ($datos['Peticion']){
+            case 'GenerarGet': 
+                $suscripciones = $adminsus->GetAllObj();
+                $promociones = $adminprom->GetAllObj();
+                if ($suscripciones && $promociones){
+                    $info = '';
+                }else{
+                    $info = 'Error- Suscripcion/Promocion faltante';
+                }
+                $response = [
+                    'ID' => $datos['ID'],
+                    'Peticion' => $datos['Peticion'], 
+                    'info' => $info,
+                    'Suscripciones' => $suscripciones,
+                    'Promociones' => $promociones,
+                ];
+                echo json_encode($response);
+                break; 
+
+            case 'GenerarPost': 
+                if ($datos['PromocionID']){
+                    $promo = $adminprom->GetObjByID($datos['PromocionID']);
+                }else{
+                    $promo = null;
+                }
+                $suscripcion = $adminsus->getObjByID($datos['SuscripcionID']);
+                $date = date('Y-m-d');
+                if ($promo){
+                    switch ($promo->Tipo){
+                        case 'Porcentual': 
+                            $monto = $suscripcion->Precio - ($suscripcion->Precio*($promo->Valor/100));
+                            break;
+
+                        case 'Entero': 
+                            $monto = $suscripcion->Precio - $promo->Valor;
+                            //evitando numeros negativos en los montos
+                            if ($monto<0){
+                                //establezo un valor minimo para evitar pagos por cero
+                                $monto = 10;
+                            }
+                            break;
+                    }
+                }else{
+                    $monto = $suscripcion->Precio;
+                }
+                $clienteid = $adminusuario->GetIdByCI($datos['ClienteID']);
+                $adminid = $adminusuario->GetIdByCI($datos['ID']);
+                $adminpago->CrearPago(
+                    $datos['Metodo_de_pago'],
+                    $date,
+                    $monto,
+                    $clienteid,
+                    $adminid,
+                    $suscripcion->ID,
+                    $datos['Estado'],
+                    $promo
+                );
+                $response = [
+                    'ID' => $datos['ID'],
+                    'Peticion' => $datos['Peticion'],
+                    'info' => 'Generado con exito',
+                ];
+                echo json_encode($response);
+                break;
+        }
+    }
+
+    public function editar(Request $request) {
         $datos = $request->all();
-        $susid = $datos['SuscripcionID'];
-        $metodopago = $datos['Metodo_de_pago'];
-        $clienteid = $datos['ClienteID'];
-        $adminid = $datos['ID'];
-        $fecha_ini = $datos['Fecha_ini'];
-        $suscripcion = Suscripcion::findOrFail($susid);
+        $adminpago = new AdminPago();
 
-        //definiendo monto dependiendo si existe promocion o no
-        if(!$datos['PromocionesID']){ //promoid existe
-            $monto = $suscripcion->Precio;
+        switch ($datos['Peticion']){
+            case 'EditarGet': 
+                $pago = $adminpago->GetObjByID($datos['PagoID']);
+                if ($pago){
+                    $info = '';
+                }else{
+                    $info = 'Error-ID invalido';
+                }
+                $response = [
+                    'ID' => $datos['ID'],
+                    'Peticion' => $datos['Peticion'],
+                    'info' => $info,
+                ];
+                echo json_encode($response);
+                break;
+
+            case 'EditarPost': 
+                $adminpago->ActualizarPago(
+                    $datos['PagoID'],
+                    $datos['Metodo_de_pago'],
+                    $datos['Fecha'],
+                    $datos['Monto'],
+                    $datos['ClienteID'],
+                    $datos['AdminID'],
+                    $datos['SuscripcionID'],
+                    $datos['Estado'],
+                    $datos['PromocionID']
+                );
+                $response = [
+                    'ID' => $datos['ID'],
+                    'Peticion' => $datos['Peticion'],
+                    'info' => 'Editado exitosamente',
+                ];
+                echo json_encode($response);
+                break;
+        }
+
+    }
+
+    public function eliminar(Request $request) {
+        $datos= $request->all();
+        $adminpago = new AdminPago();
+        $pago = $adminpago->GetObjByID($datos['PagoID']);
+        if ($pago){
+            $pago->ID = -($pago->ID);
+            $pago->save();
+            $info ='Eliminado exitosamente';
         }else{
-            $promoid = $datos['PromocionesID'];
-            $promo = Promociones::findOrFail($promoid);
-            switch ($promo->Tipo){
-                case 'Porcentual':
-                    $monto = $suscripcion->Precio - ($suscripcion->Precio * ($promo->Valor/100));
-                
-                case 'Decimal':
-                    $monto = $suscripcion->Precio - $promo->Valor;
-            }
+            $info = 'Error-ID invalido';
         }
-        //creando pago y comprobante
-        $adminpago->CrearPago($metodopago, date('Y-m-d'), $monto, 
-                              $clienteid, $adminid, $promoid, $susid);
-        $pago = Pago::where('Fecha', date('Y-m-d'))->where('ClienteID',$clienteid)->first();
-        $pagoid = $pago->ID;
-        //verificando cantidad de dias contiene el plan
-        switch ($suscripcion->Plan){
-            case 'Diario':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+1 days');
+        $response = [
+            'ID' => $datos['ID'],
+            'Peticion' => $datos['Peticion'],
+            'info' => $info,
+        ];
+        echo json_encode($response);
+    }
+
+    public function listar(Request $request)
+    {
+        $datos = $request->all();
+        $PC = $datos['PagoComp'];
+        switch ($PC) {
+            case 'Pago':
+                $adminpago = new AdminPago();
+                $objetos =  $adminpago->GetAllObj();
+                if (sizeof($objetos) != 0) {
+                    $info = '';
+                } else {
+                    $info = 'Error-No existen pagos';
+                }
                 break;
 
-            case 'Semanal':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+7 days');
-                break;
-
-            case 'Mensual':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+31 days');
-                break;
-
-            case 'Semestral':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+178 days');
-                break;
-
-            case 'Anual':
-                $fecha_fin = new DateTime($fecha_ini);
-                $fecha_fin->modify('+356 days');
+            case 'Comprobante':
+                $admincomprobante = new AdminComprobante();
+                $objetos = $admincomprobante->GetAllObj();
+                if (sizeof($objetos) != 0) {
+                    $info = '';
+                } else {
+                    $info = 'Error-No existen comprobantes';
+                }
                 break;
         }
-        $admincomprobante->CrearComprobante($monto, $fecha_ini, 
-                                            $fecha_fin, $susid, $pagoid, $clienteid, $promoid);
+        $response = [
+            'ID' => $datos['ID'],
+            'Peticion' => $datos['Peticion'],
+            'info' => $info,
+            'Objetos' => $objetos,
+        ];
+        echo json_encode($response);
     }
-
-    public function editar(Request $request){
-        
-    }
-
-    public function eliminar(Request $request){
-        
-    }
-
-    public function listar(Request $request){
-        
-    }
-    
 }
