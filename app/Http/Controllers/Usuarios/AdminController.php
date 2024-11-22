@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Usuarios;
 
 use App\Http\Controllers\Controller;
+use App\UseCase\Administracion\AdminPerfil;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
@@ -28,22 +29,29 @@ class AdminController extends Controller
         $fecha = '';
         $sexo = '';
         $info = '';
-        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
+        $contrasena = '';
+        $perfilid = '';
+        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info', 'contrasena', 'perfilid'));
     }
 
     public function mostrardatos($ci)
     {
         $adminusuario = new AdminUsuario();
-        $usuario = $adminusuario->GetUserByCI($ci);
-        $nombre = $usuario->Nombre;
-        $telefono = $usuario->Telefono;
-        $correo = $usuario->Correo;
-        $fecha = $usuario->Fecha_nacimiento;
-        $sexo = $usuario->Sexo;
-        $ID = $usuario->CI;
+
+        $bd = $adminusuario->GetUserByCI($ci);
+        $adminperfil = new AdminPerfil();
+        $nombre = $bd->Nombre;
+        $telefono = $bd->Telefono;
+        $correo = $bd->Correo;
+        $fecha = $bd->Fecha_Nacimiento;
+        $sexo = $bd->Sexo;
+        $ID = $ci;
         $info = '';
-        Log::info('Mostrando datos del administrador');
-        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
+        $perfil = $adminperfil->GetPerfilByCI($ID);
+        $contrasena = $perfil->Contrasena;
+        $perfilid = $perfil->ID;
+        Log::info('Mostrando los datos del cliente');
+        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info', 'contrasena', 'perfilid'));
     }
 
     public function adminpost(Request $request)
@@ -72,7 +80,34 @@ class AdminController extends Controller
             case 'Disciplinas':
                 return redirect('/perfiladmin/disciplinas')->with('ID', $ci);
                 break;
+            case 'Salas':
+                return redirect('/perfiladmin/sala')->with('ID', $ci);
+                break;
+            case 'InfoPost':
+                $this->editarinfo($request);
+                break;
         }
-        return $this->adminget($ci);
     }
+
+    public function editarinfo(Request $request){
+        $datos = $request->all();
+        $adminusuario = new AdminUsuario();
+        $adminperfil = new AdminPerfil();
+        $adminusuario->ActualizarUsuario2(
+            $datos['UsuarioID'], 
+            $datos['Nombre'], 
+            $datos['Telefono'], 
+            $datos['Correo'], 
+            $datos['Fecha'],
+            $datos['Sexo'],
+        );
+        $adminperfil->ActualizarContrasena($datos['PerfilID'],$datos['Contrasena']);
+        $response = [
+            'ID' => $datos['ID'],
+            'info' => 'Editado exitosamente',
+            'Peticion' => $datos['Peticion'],
+        ];
+        echo json_encode($response);
+    }
+
 }

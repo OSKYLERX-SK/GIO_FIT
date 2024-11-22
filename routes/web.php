@@ -5,7 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Administracion\{UsuarioController, PagoController, PerfilController, PromocionesController, SuscripcionController};
 use App\Http\Controllers\Disciplinas\DisciplinaController;
 use App\Http\Controllers\Disciplinas\ReservaController;
-use App\Http\Controllers\Usuarios\{LoginController, BeforeLoginController, ClienteController, NutricionistaController, AdminController, ClientePagoController};
+
+use App\Http\Controllers\Disciplinas\SalaController;
+use App\Http\Controllers\Usuarios\{LoginController, BeforeLoginController, ClienteController, NutricionistaController, AdminController};
+
 
 Route::get('/', [HomeController::class, 'index']);
 
@@ -33,7 +36,6 @@ Route::post('/perfiladmin/suscripciones', [SuscripcionController::class, 'suscri
 Route::get('/perfiladmin/promociones', [PromocionesController::class, 'promocionesget']);
 Route::post('/perfiladmin/promociones', [PromocionesController::class, 'promocionespost']);
 
-
 Route::get('/perfilcliente',[ClienteController::class,'clienteget']);
 Route::post('/perfilcliente',[ClienteController::class,'clientepost']);
 
@@ -47,5 +49,8 @@ Route::post('/perfiladmin/disciplinas', [DisciplinaController::class, 'dispost']
 
 Route::get('/perfilcliente/reservas', [ReservaController::class, 'reservasget']);
 Route::post('/perfilcliente/reservas', [ReservaController::class, 'reservaspost']);
+
+Route::get('/perfiladmin/sala', [SalaController::class, 'salasget']);
+Route::post('/perfiladmin/sala', [SalaController::class, 'salaspost']);
 
 //Route::get('/login/{rol}', [RolController::class, 'index']);
