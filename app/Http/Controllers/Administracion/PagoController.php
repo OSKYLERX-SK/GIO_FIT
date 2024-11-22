@@ -11,7 +11,6 @@ use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 use Stripe\Stripe;
 
-use function Illuminate\Log\log;
 
 //use function PHPUnit\Framework\isNull;
 
@@ -127,7 +126,7 @@ class PagoController extends Controller
                     $adminid,
                     $suscripcion->ID,
                     $datos['Estado'],
-                    $promo
+                    $promo->ID
                 );
                 $response = [
                     'ID' => $datos['ID'],
@@ -165,11 +164,11 @@ class PagoController extends Controller
                     $datos['PagoID'],
                     $datos['Metodo_de_pago'],
                     $datos['Fecha'],
-                    $datos['Monto'],
+                    $datos['Monto_total'],
                     $datos['ClienteID'],
-                    $datos['AdminID'],
+                    $datos['AdministradorID'],
                     $datos['SuscripcionID'],
-                    $datos['Estado'],
+                    $datos['Estado_pago'],
                     $datos['PromocionID']
                 );
                 $response = [
@@ -232,6 +231,7 @@ class PagoController extends Controller
             'Peticion' => $datos['Peticion'],
             'info' => $info,
             'Objetos' => $objetos,
+            'PagoComp' => $datos['PagoComp'],
         ];
         echo json_encode($response);
     }

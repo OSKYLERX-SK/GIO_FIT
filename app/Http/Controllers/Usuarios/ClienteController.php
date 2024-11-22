@@ -59,7 +59,7 @@ class ClienteController extends Controller
         $adminusuario = new AdminUsuario();
 
         $clienteid = $adminusuario->GetIdByCI($datos['ID']);
-        $pago = Pago::where('ClienteID', $clienteid)->get();
+        $pago = Pago::where('ClienteID', $clienteid)->where('ID','>',0)->get();
         info($pago);
         if (sizeof($pago) == 0) {
             $info = 'Error-no existen pagos';
