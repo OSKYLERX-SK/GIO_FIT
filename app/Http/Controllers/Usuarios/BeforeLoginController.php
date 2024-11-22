@@ -12,8 +12,9 @@ class BeforeLoginController extends Controller
 {
     
     public function beforeget()
-    {
-        Log::info('beforelogin');
+    {   
+        $ip = $_SERVER['REMOTE_ADDR'];
+        info("Seleccionar rol $ip");
         return view('beforeLogin');
     }
 
@@ -22,8 +23,8 @@ class BeforeLoginController extends Controller
     {
         $datos = $request->all();
         $Rol = $datos['Rol'];
-
-        Log::info('beforelogin - rol obtenido: ', ['Rol' => $Rol]);
+        $ip = $_SERVER['REMOTE_ADDR'];
+        Log::info("Rol obtenido $ip");
         return redirect('/login')->with('Rol',$Rol);
     }
 }

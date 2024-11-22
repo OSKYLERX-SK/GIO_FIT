@@ -18,7 +18,6 @@ class UsuarioController extends Controller
         if (!$ci){
             $ci = session('ID');
         }
-        //ID en realidad es el CI
         $adminusuario = new AdminUsuario();
         $usuario = $adminusuario->GetUserByCI($ci);
         $nombre = $usuario->Nombre;
@@ -31,8 +30,10 @@ class UsuarioController extends Controller
 
     public function usuariopost(Request $request){
         $datos = $request->all();
+        $ci = $datos['ID'];
         $peticion = $datos['Peticion'];
-
+        $ip = $_SERVER['REMOTE_ADDR'];
+        info("Peticion que hara sobre los usuarios:$peticion CI:$ci IP:$ip");
         switch ($peticion){
             case 'Registrar':
                 $this->registrar($request);
@@ -127,7 +128,6 @@ class UsuarioController extends Controller
             echo json_encode($response);
             return view('perfiladminusuario',compact('ID','info'));
         }
-
         //creacion de perfiles
         $adminusuario->CrearUsuario($ci,$nombre, $telefono, $correo, $rola,
                                 $rolc, $roli, $roln, $fecha_nac, $sexo);

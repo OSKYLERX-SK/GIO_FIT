@@ -19,7 +19,6 @@
         <h1>Perfil Cliente</h1>
         <div class="base">
             <button>Cerrar Sesion</button>
-            <button>HOME</button>
         </div>
 
         <div class="botones">

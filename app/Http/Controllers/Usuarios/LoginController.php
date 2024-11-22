@@ -8,8 +8,6 @@ use App\Models\Usuario;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
-use Illuminate\Support\Facades\Log;
-
 
 class LoginController extends Controller
 {
@@ -18,7 +16,8 @@ class LoginController extends Controller
         if (!$Rol) {
             $Rol = session('Rol');
         }
-        Log::info('Login - rol: ',['Rol'=>$Rol]);
+        $ip = $_SERVER['REMOTE_ADDR'];
+        info("Login-Rol:$Rol IP=$ip");
         return view('login', compact('Rol', 'error'));
     }
 
@@ -38,10 +37,10 @@ class LoginController extends Controller
             $error = "Usuario Null";
             return $this->loginget($rol, $error);
         }
-
+        $ip = $_SERVER['REMOTE_ADDR'];
         //obtencion del perfil correspondiente
         $perfil = Perfil::where('Tipo', $rol)->where('UsuarioID', $usuario->ID)->where('ID','>',0)->orderBy('ID','desc')->first();
-        info("perfil: $perfil \n usuario: $usuario");
+        info("perfil: $perfil \n usuario: $usuario IP:$ip");
         //validacion
         if (!$perfil){
             $error = "Perfil Null";
@@ -67,7 +66,7 @@ class LoginController extends Controller
 
         if ($contrasena == $perfil->Contrasena && $bool && $perfil->Estado=='A') {
             $rolcontroller = new RolController();
-            Log::info('Inicio de sesion exitoso del perfil',['ID'=>$perfil->UsuarioID]);
+            info("Inicio de sesion exitoso del perfil id:$perfil->UsuarioID IP:$ip");
             return $rolcontroller->index($rol, $ci);
         }
         $error = "Contraseña/Rol Incorrecto";

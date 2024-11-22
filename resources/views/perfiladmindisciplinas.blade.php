@@ -18,7 +18,6 @@
         </div>
         <div class="base">
             <button>Cerrar Sesion</button>
-            <button>HOME</button>
         </div>
 
         <div class="botones">
@@ -187,8 +186,8 @@
                 data['Nombre'] = document.getElementById('Nombre').value;
                 data['Grupo'] = document.getElementById('Grupo').value;
                 data['Cupo'] = document.getElementById('Cupo').value;
-                data['Horaini'] = document.getElementById('Horaini').value;
-                data['Horafin'] = document.getElementById('Horafin').value;
+                data['Horaini'] = document.getElementById('HoraIni').value;
+                data['Horafin'] = document.getElementById('HoraFin').value;
                 data['SalaID'] = document.getElementById('SalaID').value;
                 break;
 
