@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Usuarios;
 use App\Http\Controllers\Controller;
 
 use App\Models\{Antecedentes, Comprobante, Pago};
-use App\UseCase\Administracion\AdminPago;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
@@ -37,6 +36,9 @@ class ClienteController extends Controller
         $ci = $datos['ID'];
         $peticion = $datos['Peticion'];
         switch ($peticion) {
+            case 'InfoPost':
+                $this->editarinfo($request);
+                break;
             case 'ListarPagos':
                 $this->clientepago($request);
                 break;
@@ -51,6 +53,25 @@ class ClienteController extends Controller
                 return redirect('/perfilcliente/reservas')->with('ID', $ci);
                 break;
         }
+    }
+
+    public function editarinfo(Request $request){
+        $datos = $request->all();
+        $adminusuario = new AdminUsuario();
+        $adminusuario->ActualizarUsuario2(
+            $datos['ClienteID'], 
+            $datos['Nombre'], 
+            $datos['Telefono'], 
+            $datos['Correo'], 
+            $datos['Fecha'],
+            $datos['Sexo'],
+        );
+        $response = [
+            'ID' => $datos['ID'],
+            'info' => 'Editado exitosamente',
+            'Peticion' => $datos['Peticion'],
+        ];
+        echo json_encode($response);
     }
 
     public function clientepago(Request $request)
@@ -84,7 +105,7 @@ class ClienteController extends Controller
         $nombre = $bd->Nombre;
         $telefono = $bd->Telefono;
         $correo = $bd->Correo;
-        $fecha = $bd->Fecha_nacimiento;
+        $fecha = $bd->Fecha_Nacimiento;
         $sexo = $bd->Sexo;
         $ID = $ci;
         $info = '';

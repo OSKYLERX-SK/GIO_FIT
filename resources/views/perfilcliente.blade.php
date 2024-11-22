@@ -42,6 +42,7 @@
             Correo: {{ $correo }}<br>
             Telefono: {{ $telefono }}<br>
             Sexo: {{ $sexo }}<br>
+            Fecha: {{ $fecha }}<br>
             ID: {{ $ID }}<br>
         </div>
     </div>
@@ -79,11 +80,35 @@
     function info() {
         const container = document.getElementById('vistascontainer');
         container.innerHTML = ` <h1>INFORMACION</h1><br>
-                                    Nombre: {{ $nombre }}<br>
-                                    Correo: {{ $correo }}<br>
-                                    Telefono: {{ $telefono }}<br>
-                                    Sexo: {{ $sexo }}<br>
-                                    ID: {{ $ID }}<br>`;
+            <br>
+                <form id='formulario'>
+                    <p id='info'>{{$info}}</p>
+                    <label for='ID'>ID:
+                        <input type='text' name='ID' id='ID' placeholder='ID' value="{{$ID}}" required readonly>
+                    </label>
+
+                     <label for='Nombre'>Nombre:
+                        <input type='text' name='Nombre' id='Nombre' placeholder='Nombre' value="{{$nombre}}" required>
+                    </label>
+
+                     <label for='Telefono'>Telefono:
+                        <input type='text' name='Telefono' id='Telefono' placeholder='Telefono' value="{{$telefono}}" required>
+                    </label>
+
+                     <label for='Correo'>Correo:
+                        <input type='email' name='Correo' id='Correo' placeholder='Correo' value="{{$correo}}" required>
+                    </label>
+
+                     <label for='Sexo'>Sexo:
+                        <input type='Text' name='Sexo' id='Sexo' placeholder='Sexo' value="{{$sexo}}" required>
+                    </label>
+
+                    <label for='Fecha'>Fecha:
+                        <input type='date' name='Fecha' id='Fecha' placeholder='Fecha' value="{{$fecha}}" required>
+                    </label>
+                
+                    <button type='button' onclick='enviar("InfoPost")'>EDITAR</button>
+                </form>`;
     }
 
     function pagocliente() {
@@ -177,6 +202,14 @@
         };
 
         switch (peticion) {
+            case 'InfoPost':
+                data['ClienteID']=document.getElementById('ID').value;
+                data['Nombre']=document.getElementById('Nombre').value;
+                data['Correo']=document.getElementById('Correo').value;
+                data['Telefono']=document.getElementById('Telefono').value;
+                data['Sexo']=document.getElementById('Sexo').value;
+                data['Fecha']=document.getElementById('Fecha').value;
+                break;
             case 'ListarPagos':
                 break;
             case 'ListarComprobantes':
