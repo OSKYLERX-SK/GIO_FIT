@@ -9,16 +9,15 @@ use App\UseCase\Administracion\AdminPerfil;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
-use Illuminate\Support\Facades\Log;
-
 class ClienteController extends Controller
 {
 
     public function clienteget()
-    {
+    { 
+        $ip = $_SERVER['REMOTE_ADDR'];
         $ID = session('ID');
         if ($ID) {
-            Log::info('Acceso a la vista del cliente', ['ID' => $ID]);
+            info("Acceso al perfil del cliente ID:$ID IP:$ip");
             return $this->mostrardatos($ID);
         }
         $ID = '';
@@ -35,9 +34,11 @@ class ClienteController extends Controller
 
     public function clientepost(Request $request)
     {
+        $ip = $_SERVER['REMOTE_ADDR'];
         $datos = $request->all();
         $ci = $datos['ID'];
         $peticion = $datos['Peticion'];
+        info("Peticion que realiza el cliente:$peticion ID:$ci IP:$ip");
         switch ($peticion) {
             case 'InfoPost':
                 $this->editarinfo($request);
@@ -53,6 +54,7 @@ class ClienteController extends Controller
                 break;
             case 'ClienteReserva':
                 //$this->clientereserva($request);
+                info("Mostrando las opciones sobre reserva CI:$ci IP:$ip");
                 return redirect('/perfilcliente/reservas')->with('ID', $ci);
                 break;
         }
@@ -60,6 +62,9 @@ class ClienteController extends Controller
 
     public function editarinfo(Request $request){
         $datos = $request->all();
+        $ci = $datos['ID'];
+        $ip = $_SERVER['REMOTE_ADDR'];
+        info("Editando la informacion del cliente: $ci IP:$ip");
         $adminusuario = new AdminUsuario();
         $adminperfil = new AdminPerfil();
         $adminusuario->ActualizarUsuario2(
@@ -84,10 +89,11 @@ class ClienteController extends Controller
     {
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
-
+        $ci = $datos['ID']; 
+        $ip = $_SERVER['REMOTE_ADDR'];
+        info("Mostrando los pagos del cliente: $ci IP:$ip");
         $clienteid = $adminusuario->GetIdByCI($datos['ID']);
         $pago = Pago::where('ClienteID', $clienteid)->get();
-        info($pago);
         if (sizeof($pago) == 0) {
             $info = 'Error-no existen pagos';
         } else {
@@ -120,7 +126,8 @@ class ClienteController extends Controller
         $perfil = $adminperfil->GetPerfilByCI($ID);
         $contrasena = $perfil->Contrasena;
         $perfilid = $perfil->ID;
-        Log::info('Mostrando los datos del cliente');
+        $ip = $_SERVER['REMOTE_ADDR'];
+        info("Mostrando los datos del cliente: $ci IP:$ip");
         return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info', 'contrasena', 'perfilid'));
     }
 
@@ -129,9 +136,11 @@ class ClienteController extends Controller
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
 
+        $ip = $_SERVER['REMOTE_ADDR'];
         $id = $adminusuario->GetIdByCI($datos['ID']);
+        $ci = $datos['ID'];
         $antecedente = Antecedentes::where('ClienteID', $id)->where('ID','>',0)->get();
-        Log::info('Mostrando los antecedentes del cliente');
+        info("Mostrando los antecedentes del cliente: $ci IP:$ip");
         $response = [
             'ID' => $datos['ID'],
             'Peticion' => $datos['Peticion'],
@@ -145,9 +154,11 @@ class ClienteController extends Controller
     {
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
+        $ci = $datos['ID'];
         $id = $adminusuario->GetIdByCI($datos['ID']);
+        $ip = $_SERVER['REMOTE_ADDR'];
         $comprobante = Comprobante::where('ClienteID', $id)->where('ID','>',0)->get();
-        Log::info('Mostrando los comprobantes del cliente');
+        info("Mostrando los comprobantes del cliente: $ci IP: $ip");
         $response = [
             'ID' => $datos['ID'],
             'Peticion' => $datos['Peticion'],

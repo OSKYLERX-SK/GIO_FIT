@@ -7,15 +7,13 @@ use App\UseCase\Administracion\AdminPerfil;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
-use Illuminate\Support\Facades\Log;
-
-
 class AdminController extends Controller
 {
     public function adminget($ci = null)
     {
+        $ip = $_SERVER['REMOTE_ADDR'];
         if (!$ci) {
-            Log::info('Acceso administrador', ['ID' => $ci]);
+            info("Acceso administrador:$ci IP:$ip");
             $ci = session('ID');
         }
         //si exite CI envio los datos de admin
@@ -50,16 +48,18 @@ class AdminController extends Controller
         $perfil = $adminperfil->GetPerfilByCI($ID);
         $contrasena = $perfil->Contrasena;
         $perfilid = $perfil->ID;
-        Log::info('Mostrando los datos del cliente');
+        $ip = $_SERVER['REMOTE_ADDR'];
+        info("Mostrando los datos del administrador:$ID IP:$ip");
         return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info', 'contrasena', 'perfilid'));
     }
 
     public function adminpost(Request $request)
     {
+        $ip = $_SERVER['REMOTE_ADDR'];
         $datos = $request->all();
         $peticion = $datos['Peticion'];
         $ci = $datos['ID'];
-
+        info("Peticion de lo que quiere gestionar el admin:$ci Petiocion:$peticion IP:$ip");
         //con la peticion del post hago la accion correspondiente
         switch ($peticion) {
             case 'Usuario':
@@ -93,6 +93,9 @@ class AdminController extends Controller
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
         $adminperfil = new AdminPerfil();
+        $ci = $datos['ID'];
+        $ip = $_SERVER['REMOTE_ADDR'];
+        info("Editando la informacion del administrador: $ci IP:$ip");
         $adminusuario->ActualizarUsuario2(
             $datos['UsuarioID'], 
             $datos['Nombre'], 

@@ -32,8 +32,11 @@ class ReservaController extends Controller
 
     public function reservaspost(Request $request)
     {
+        $ip = $_SERVER['REMOTE_ADDR']; 
         $datos = $request->all();
         $peticion = $datos['Peticion'];
+        $ci = $datos['ID'];
+        info("Peticion sobre reserva: $peticion CI:$ci IP:$ip");
         switch ($peticion) {
             case 'AnadirGet':
                 $this->anadir($request);
@@ -55,12 +58,14 @@ class ReservaController extends Controller
 
     public function listar(Request $request)
     {
+        $ip = $_SERVER['REMOTE_ADDR'];
         $datos = $request->all();
         switch ($datos['Peticion']) {
             case 'ListarGet':
                 $adminreserva = new AdminReserva();
                 $disciplinas = Disciplina::where('ID', '>', 0)->get();
                 $reservas = $adminreserva->GetReservasByCiCliente($datos['ID']);
+                info("Mostrando las reservas:$reservas IP:$ip");
                 if (!$reservas) {
                     $info = 'Error - No existen reservas';
                 } else {
@@ -79,6 +84,7 @@ class ReservaController extends Controller
                 $reservaid = $datos['ReservaID'];
                 $adminreserva = new AdminReserva();
                 $reserva = $adminreserva->GetReservaByID($reservaid);
+                info("Cancelar reserva: $reserva IP:$ip");
                 if ($reserva) {
                     $reserva->ID = -($reserva->ID);
                     $reserva->save();
@@ -97,11 +103,13 @@ class ReservaController extends Controller
     }
 
     public function anadir(Request $request)
-    {
+    {   
+        $ip = $_SERVER['REMOTE_ADDR'];
         $datos = $request->all();
         switch ($datos['Peticion']) {
             case 'AnadirGet':
                 $disciplinas = Disciplina::where('ID', '>', 0)->get();
+                info("Mostrando las disciplinas que se puede reservar:$disciplinas IP:$ip");
                 $response = [
                     'info' => "",
                     'Peticion' => $datos['Peticion'],
@@ -118,6 +126,7 @@ class ReservaController extends Controller
                 $disci = $admindisci->GetDisciplinaByID($datos['DisciplinaID']);
                 $estado = "I";
                 if($disci->Cupo>0){
+                    info("Reservando disciplina:$disci IP:$ip");
                     $estado = "A";
                 }
                 //verificar bien los comprobantes suscripcion, fechafin
