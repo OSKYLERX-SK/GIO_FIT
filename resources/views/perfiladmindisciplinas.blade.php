@@ -196,7 +196,7 @@
                 data['DisciID'] = document.getElementById('ID').value;
                 break;
         }
-        console.log(data);
+        //console.log(data);
         $.ajax({
             url: '/perfiladmin/disciplinas',
             type: 'post',
@@ -206,7 +206,7 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             },
             success: function(response) {
-                console.log(response);
+                //console.log(response);
                 let datos = JSON.parse(response);
 
                 switch (datos['Peticion']) {

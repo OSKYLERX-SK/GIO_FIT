@@ -70,16 +70,25 @@
     function anadirreserva() {
         const container = document.getElementById('vistascontainer');
         container.innerHTML = `   <h>AÑADIR RESERVA</h1> <br>
-                    <form id="formulario">
-                        <p id="info">{{ $info }}</p> 
-                        <label for="Nombre">Nombre:</label>
-                        <input type="text" id="Nombre" name="Nombre" placeholder="Nombre" required>
-                        <label for="Grupo">Grupo:</label>
-                        <input type="text" id="Grupo" name="Grupo" placeholder="Grupo" required>
-                        <label for="Sala">Sala:</label>
-                        <input type="text" id="SalaID" name="Sala" placeholder="Sala" required>
-                        <button type="button" onclick="enviar('AnadirGet')">AÑADIR</button> 
-                    </form> `;
+                    <div class="table-container">                  
+                                <table>
+                                    <p id='info'>{{ $info }}</p>
+                                    <thead>
+                                        <tr>
+                                            <th>Disciplina</th>
+                                            <th>Grupo</th>
+                                            <th>Cupo</th>
+                                            <th>Hora de inicio</th>
+                                            <th>Hora final</th>
+                                            <th>Añadir</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbodycontent">
+
+                                    </tbody>
+                                </table>
+                          </div> `;
+        enviar('AnadirGet');
     }
 
     function verreservas() {
@@ -121,17 +130,18 @@
             'Peticion': peticion,
         };
         switch (peticion) {
-            case 'Anadir':
-                data['Nombre'] = document.getElementById('Nombre').value;
-                data['Grupo'] = document.getElementById('Grupo').value;
-                data['SalaID'] = document.getElementById('SalaID').value;
+            case 'AnadirGet':
                 break;
 
             case 'ListarGet':
                 break;
-            
+
             case 'Cancelar':
-                data['botonid'] = document.getElementById('botonid').value;
+                data['ReservaID'] = document.getElementById('ReservaID').value;
+                break;
+
+            case 'Reservar':
+                data['DisciplinaID'] = document.getElementById('DisciID').value;
                 break;
         }
         console.log(data);
@@ -149,11 +159,19 @@
 
                 switch (datos['Peticion']) {
                     case 'ListarGet':
-                        listarget(datos['Reservas'],datos['Disciplinas']);
+                        listarget(datos['Reservas'], datos['Disciplinas']);
+                        break;
+
+                    case 'AnadirGet':
+                        anadirget(datos['Disciplinas']);
                         break;
 
                     case 'Cancelar':
                         verreservas();
+                        break;
+
+                    case 'Reservar':
+                        anadirreserva();
                         break;
                 }
             },
@@ -163,15 +181,15 @@
         });
     }
 
-    function listarget(reservas,disciplinas) {
+    function listarget(reservas, disciplinas) {
         const container = document.getElementById('tbodycontent');
         cuerpo = '';
         if (Array.isArray(reservas)) {
             for (i = 0; i < reservas.length; i++) {
                 reserva = reservas[i];
-                for(i = 0; i < disciplinas.length; i++){
+                for (i = 0; i < disciplinas.length; i++) {
                     disciplina = disciplinas[i];
-                    if(reserva['DisciplinaID']==disciplina['ID']){
+                    if (reserva['DisciplinaID'] == disciplina['ID']) {
                         disci = disciplina;
                     }
                 }
@@ -185,12 +203,50 @@
                         <td>${disci['Cupo']}</td>
                         <td>${disci['Hora_Inicial']}</td>
                         <td>${disci['Hora_Final']}</td>
-                        <td><button id='botonid' value="${reserva['ID']}" onclick="enviar('Cancelar')">Cancelar</button></td>
+                        <td><button onclick="obtenerreserva(${reserva['ID']})">Cancelar</button></td>
                     </tr>
                 `;
             }
         }
+        cuerpo += `<input type='hidden' id="ReservaID">`;
         container.innerHTML = cuerpo;
+    }
+
+    function obtenerreserva(ReservaID) {
+        const container = document.getElementById('ReservaID');
+        container.value = ReservaID;
+        enviar('Cancelar');
+    }
+
+    function anadirget(disciplinas) {
+        const container = document.getElementById('tbodycontent');
+        cuerpo = '';
+        if (Array.isArray(disciplinas)) {
+            for (i = 0; i < disciplinas.length; i++) {
+                disci = disciplinas[i];
+                console.log(disci['ID']);
+                if (disci['Cupo'] > 0) {
+                    cuerpo += ` 
+                    <tr>
+                        <td>${disci['Nombre']}</td>
+                        <td>${disci['Grupo']}</td>
+                        <td>${disci['Cupo']}</td>
+                        <td>${disci['Hora_Inicial']}</td>
+                        <td>${disci['Hora_Final']}</td>
+                        <td><button onclick="obtenerdisci(${disci['ID']})">Reservar</button></td>
+                    </tr>
+                `;
+                }
+            }
+        }
+        cuerpo += `<input type='hidden' id="DisciID">`;
+        container.innerHTML = cuerpo;
+    }
+
+    function obtenerdisci(DisciID) {
+        const container = document.getElementById('DisciID');
+        container.value = DisciID;
+        enviar('Reservar');
     }
 </script>
 

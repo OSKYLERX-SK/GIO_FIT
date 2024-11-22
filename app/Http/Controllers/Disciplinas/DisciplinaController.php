@@ -32,7 +32,7 @@ class DisciplinaController extends Controller
     {
         $datos = $request->all();
         $peticion = $datos['Peticion'];
-        info($peticion);
+        //info($peticion);
         switch ($datos['Peticion']) {
             case 'Anadir': 
                 $this->anadir($request);
@@ -72,7 +72,7 @@ class DisciplinaController extends Controller
     {
         $datos = $request->all();
         $admindis = new AdminDisciplina();
-        info($datos);
+        //info($datos);
         switch ($datos['Peticion']) {
             case 'EditarGet':
                 $disci = $admindis->GetDisciplinaByID($datos['DisciID']);
@@ -135,7 +135,7 @@ class DisciplinaController extends Controller
     {
         $datos = $request->all();
         $disciplina = Disciplina::where('ID', '>=', 0)->get();
-        info($disciplina);
+        //info($disciplina);
         if (sizeof($disciplina) == 0) {
             $info = 'Error-no existe disciplina';
         } else {

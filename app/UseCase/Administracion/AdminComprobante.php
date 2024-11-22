@@ -3,6 +3,7 @@
 namespace App\UseCase\Administracion;
 
 use App\Models\Comprobante;
+use Psy\CodeCleaner\FunctionReturnInWriteContextPass;
 
 class AdminComprobante{
 
@@ -49,4 +50,5 @@ class AdminComprobante{
         $comp = Comprobante::where('ID', $id)->first();
         return $comp;
     }
+
 }
