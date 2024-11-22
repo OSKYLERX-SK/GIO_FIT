@@ -122,7 +122,7 @@
                     <input name='ID' id='ID' placeholder='ID Pago' required>
                 </label>
 
-                <button type='button' onclick='enviar["EditarGet"]'>BUSCAR</button>
+                <button type='button' onclick='enviar("EditarGet")'>BUSCAR</button>
             </form> 
         `;
     }
@@ -139,7 +139,7 @@
                     <input name='ID' id='ID' placeholder='ID Pago' required>
                 </label>
 
-                <button type='button' onclick='enviar["Eliminar"]'>ELIMINAR</button>
+                <button type='button' onclick='enviar("Eliminar")'>ELIMINAR</button>
             </form> 
         `;
     }
@@ -195,6 +195,7 @@
 
             case 'Eliminar': 
                 data['PagoID'] = document.getElementById('ID').value;
+                console.log('algo');
                 break;
 
             case 'EditarGet': 
@@ -203,6 +204,14 @@
 
             case 'EditarPost': 
                 data['PagoID'] = document.getElementById('ID').value;
+                data['Metodo_de_pago'] = document.getElementById('Metodo').value;
+                data['Fecha'] = document.getElementById('Fecha').value;
+                data['Monto_total'] = document.getElementById('Monto').value;
+                data['ClienteID'] = document.getElementById('ClienteID').value;
+                data['AdministradorID'] = document.getElementById('AdministradorID').value;
+                data['SuscripcionID'] = document.getElementById('SuscripcionID').value;
+                data['PromocionID'] = document.getElementById('PromocionID').value;
+                data['Estado_pago'] = document.getElementById('Estado').value;
                 break;
 
             case 'Listar': 
@@ -234,6 +243,12 @@
                         break;
 
                     case 'EditarGet': 
+                        if (datos['Pago']){
+                            editarget(datos['Pago']);
+                        }else{
+                            pinfo = document.getElementById('info');
+                            pinfo.innerHTML = datos['info'];
+                        }
                         break;
 
                     case 'EditarPost':
@@ -249,7 +264,7 @@
                         break; 
 
                     case 'Listar': 
-                        if (Array.isArray()){
+                        if (Array.isArray(datos['Objetos'])){
                             listar(datos['Objetos'], datos['PagoComp']);
                         }else{
                             pinfo = document.getElementById('info');
@@ -270,7 +285,8 @@
         switch (pagocomp){
             case 'Pago': 
                 contenido = '';
-                objetos.foreach(objeto => {
+                for (let i=0; i<objetos.length; i++){
+                    let objeto = objetos[i];
                     contenido+=` <tr>
                                     <td>${objeto['ID']}</td>
                                     <td>${objeto['Metodo_de_pago']}</td>
@@ -283,7 +299,7 @@
                                     <td>${objeto['Estado_pago']}</td>
                                 </tr>                
                     `;
-                });
+                }
                 cuerpo = `
                     <h1>LISTAR PAGOS</h1>
                     <table> 
@@ -309,7 +325,8 @@
 
             case 'Comprobante': 
                 contenido = '';
-                objetos.foreach(objeto => {
+                for (let i=0; i<objetos.length; i++) {
+                    let objeto = objetos[i];
                     contenido+=` <tr>
                                     <td>${objeto['ID']}</td>
                                     <td>${objeto['Monto']}</td>
@@ -319,7 +336,7 @@
                                     <td>${objeto['ClienteID']}</td>
                                 </tr>                
                     `;
-                });
+                }
                 cuerpo = `
                     <h1>LISTAR PAGOS</h1>
                     <table> 
@@ -406,6 +423,60 @@
         }
         let Estado = document.getElementById('Estado');
         Estado.value = estado;
+    }
+
+    function editarget(pago){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>EDITAR PAGO</h1>
+            <form id='formulario'>
+                <label for='ID'>ID: 
+                    <input type='number' name='ID' id='ID' placeholder='ID' value='${pago["ID"]}' required readonly>
+                </label>
+
+                <label for='Metodo'>Metodo de pago: 
+                    <select id='Metodo' value="${pago['Metodo_de_pago']}">
+                        <option value='T'>Tarjeta</option>
+                        <option value='E'>Efectivo</option>
+                    </select>
+                </label>
+
+                <label for='Fecha'>Fecha:  
+                    <input type='date' name='Fecha' id='Fecha' placeholder='Fecha' value="${pago['Fecha']}" required>
+                </label>
+
+                <label for='Monto'>Monto total: 
+                    <input type='number' step='0.01' name='Monto' id='Monto' placeholder='Monto' value='${pago["Monto_total"]}' required>
+                </label>
+
+                <label for='ClienteID'>ID Cliente: 
+                    <input type='number' name='ClienteID' id='ClienteID' placeholder='Cliente ID' value='${pago["ClienteID"]}' required>
+                </label>
+
+                <label for='AdministradorID'>ID Administrador: 
+                    <input type='number' name='AdministradorID' id='AdministradorID' placeholder='AdministradorID' value='${pago["AdministradorID"]}' required>      
+                </label>
+
+                <label for='PromocionID'>ID Promocion:  
+                    <input type='number' name='PromocionID' id='PromocionID' placeholder='PromocionID' value='${pago["PromocionID"]}'>
+                </label>
+
+                <label for='SuscripcionID'>ID Suscripcion: 
+                    <input type='number' name='SuscripcionID' id='SuscripcionID' placeholder='SuscripcionID' value='${pago["SuscripcionID"]}' required>
+                                    
+                </label>
+
+                <label for='Estado'>Estado:
+                    <select id='Estado' value="${pago['Estado_pago']}">
+                        <option value='Realizado'>Realizado</option>
+                        <option value='Pendiente'>Pendiente</option>
+                        <option value='Fallido'>Fallido</option>
+                    </select>
+                </label>
+
+                <button type='button' onclick='enviar("EditarPost")'>EDITAR</button>
+            </form>
+        `;
     }
 </script>
 

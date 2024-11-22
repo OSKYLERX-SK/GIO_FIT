@@ -8,9 +8,12 @@
     <link rel="stylesheet" href="{{ asset('css/styleperfiladmin.css') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+
 </head>
 
 <body>
+    <form id='payment-form'><div id='card-element'></div><button type='submit'>PAGAR</button></form>
     <div class="dashboard">
 
         <h1>Perfil Cliente</h1>
@@ -41,14 +44,60 @@
             Correo: {{ $correo }}<br>
             Telefono: {{ $telefono }}<br>
             Sexo: {{ $sexo }}<br>
-            Fecha: {{ $fecha }}<br>
             ID: {{ $ID }}<br>
         </div>
     </div>
-
 </body>
 
+
 <script>
+    var stripe = Stripe('env("STRIPE_KEY")'); // Tu clave pública de Stripe
+    var elements = stripe.elements();
+    var card = elements.create('card'); // Creamos el elemento de tarjeta
+
+    // Montamos el elemento en el DOM
+    card.mount('#card-element');
+
+    // Manejar el envío del formulario
+    function prepararPago() {
+        $('#payment-form').on('submit', function(event) {
+            event.preventDefault();
+
+            stripe.createToken(card).then(function(result) {
+                if (result.error) {
+                    // Muestra el error si lo hay
+                    $('#error-message').text(result.error.message);
+                } else {
+                    // Enviar el token a tu servidor para completar el pago
+                    var token = result.token.id;
+                    makePayment(token);
+                }
+            });
+        });
+    }
+
+    // Función para hacer el pago con AJAX
+    function makePayment(token) {
+        $.ajax({
+            url: '/perfilcliente', // La ruta que procesará el pago
+            type: 'POST',
+            data: {
+                token: token,
+                _token: '{{ csrf_token() }}', // CSRF token para Laravel
+                ID: '{{$ID}}',
+                Peticion: 'Pagar',
+                PagoID: document.getElementById('PagoID').value,
+            },
+            success: function(response) {
+                if (response.info === 'Pago exitoso') {
+                    alert('Pago realizado con éxito');
+                } else {
+                    alert('Hubo un problema con el pago');
+                }
+            }
+        });
+    }
+
     function showform($num) {
         switch ($num) {
             case 1:
@@ -132,6 +181,7 @@
                                         <th>Promoción</th>
                                         <th>Monto Total</th>
                                         <th>Metodo de Pago</th>
+                                        <th>Pagar</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tbodycontent">
@@ -208,23 +258,24 @@
 
         switch (peticion) {
             case 'InfoPost':
-                data['ClienteID']=document.getElementById('ID').value;
-                data['Nombre']=document.getElementById('Nombre').value;
-                data['Correo']=document.getElementById('Correo').value;
-                data['Telefono']=document.getElementById('Telefono').value;
-                data['Sexo']=document.getElementById('Sexo').value;
-                data['Fecha']=document.getElementById('Fecha').value;
-                data['Contrasena']=document.getElementById('Contrasena').value;
-                data['PerfilID']=document.getElementById('perfilid').value;
+                data['ClienteID'] = document.getElementById('ID').value;
+                data['Nombre'] = document.getElementById('Nombre').value;
+                data['Correo'] = document.getElementById('Correo').value;
+                data['Telefono'] = document.getElementById('Telefono').value;
+                data['Sexo'] = document.getElementById('Sexo').value;
+                data['Fecha'] = document.getElementById('Fecha').value;
+                data['Contrasena'] = document.getElementById('Contrasena').value;
+                data['PerfilID'] = document.getElementById('perfilid').value;
                 break;
             case 'ListarPagos':
                 break;
+
             case 'ListarComprobantes':
                 break;
+
             case 'ListarAntecedentes':
                 break;
         }
-        console.log(data);
         $.ajax({
             url: '/perfilcliente', // Cambia esto por la URL a la que deseas enviar los datos
             type: 'POST',
@@ -234,18 +285,21 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             },
             success: function(response) {
-                console.log(response);
                 let datos = JSON.parse(response);
+
                 switch (datos['Peticion']) {
                     case 'ListarPagos':
                         listarpagos(datos['Pagos']);
                         break;
+
                     case 'ListarComprobantes':
                         listarcomprobantes(datos['Comprobantes']);
                         break;
+
                     case 'ListarAntecedentes':
                         listarantecedentes(datos['Antecedentes']);
                         break;
+
                 }
             },
             error: function(xhr, status, error) {
@@ -262,8 +316,10 @@
                 pago = pagos[i];
                 if (pago['Metodo_de_pago'] == "T") {
                     metodo = "Tarjeta";
+                    botonpagar = `<button type='button' onclick="boton(${pago['ID']})">PAGAR</button>`;
                 } else if (pago['Metodo_de_pago'] == "E") {
                     metodo = "Efectivo";
+                    botonpagar = ' ';
                 }
                 cuerpo += ` 
                     <tr>
@@ -273,10 +329,12 @@
                         <td>${pago['PromocionesID']}</td>
                         <td>${pago['Monto_total']}</td>
                         <td>${metodo}</td>
+                        <td>${botonpagar}</td>
                     </tr>
                 `;
             }
         }
+        cuerpo += `<input type='hidden' id='PagoID'>`;
         container.innerHTML = cuerpo;
     }
 
@@ -321,6 +379,12 @@
             }
         }
         container.innerHTML = cuerpo;
+    }
+
+    function boton(PagoID) {
+        let container = document.getElementById('PagoID');
+        container.value = PagoID;
+        prepararPago();
     }
 </script>
 

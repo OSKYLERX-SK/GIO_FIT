@@ -5,8 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Administracion\{UsuarioController, PagoController, PerfilController, PromocionesController, SuscripcionController};
 use App\Http\Controllers\Disciplinas\DisciplinaController;
 use App\Http\Controllers\Disciplinas\ReservaController;
+
 use App\Http\Controllers\Disciplinas\SalaController;
-use App\Http\Controllers\Usuarios\{LoginController, BeforeLoginController, ClienteController, NutricionistaController, AdminController};
+use App\Http\Controllers\Usuarios\{LoginController, BeforeLoginController, ClienteController, NutricionistaController, AdminController, ClientePagoController};
+
 
 Route::get('/', [HomeController::class, 'index']);
 
