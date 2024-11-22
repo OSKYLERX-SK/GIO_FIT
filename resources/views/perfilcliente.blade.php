@@ -13,6 +13,7 @@
 </head>
 
 <body>
+    <form id='payment-form'><div id='card-element'></div><button type='submit'>PAGAR</button></form>
     <div class="dashboard">
 
         <h1>Perfil Cliente</h1>
@@ -37,26 +38,66 @@
 
     <!-- Contenido principal -->
     <div class="vistas">
-            <div id="vistascontainer">
-                <h1>INFORMACION</h1>
-                <br>
-                Nombre: {{ $nombre }}<br>
-                Correo: {{ $correo }}<br>
-                Telefono: {{ $telefono }}<br>
-                Sexo: {{ $sexo }}<br>
-                ID: {{ $ID }}<br>
-            </div>
-            <div id='general'></div>
+        <div id="vistascontainer">
+            <h1>INFORMACION</h1>
+            <br>
+            Nombre: {{ $nombre }}<br>
+            Correo: {{ $correo }}<br>
+            Telefono: {{ $telefono }}<br>
+            Sexo: {{ $sexo }}<br>
+            ID: {{ $ID }}<br>
+        </div>
     </div>
-
 </body>
 
-<script>
 
-    const stripe = Stripe("{{env('STRIPE_KEY')}}"); // Asegúrate de usar tu clave pública de Stripe
-    const elements = stripe.elements();
-    const cardElement = elements.create('card'); // Crear el elemento de la tarjeta
-    cardElement.mount('#general'); // '#card-element' es el ID del contenedor
+<script>
+    var stripe = Stripe('env("STRIPE_KEY")'); // Tu clave pública de Stripe
+    var elements = stripe.elements();
+    var card = elements.create('card'); // Creamos el elemento de tarjeta
+
+    // Montamos el elemento en el DOM
+    card.mount('#card-element');
+
+    // Manejar el envío del formulario
+    function prepararPago() {
+        $('#payment-form').on('submit', function(event) {
+            event.preventDefault();
+
+            stripe.createToken(card).then(function(result) {
+                if (result.error) {
+                    // Muestra el error si lo hay
+                    $('#error-message').text(result.error.message);
+                } else {
+                    // Enviar el token a tu servidor para completar el pago
+                    var token = result.token.id;
+                    makePayment(token);
+                }
+            });
+        });
+    }
+
+    // Función para hacer el pago con AJAX
+    function makePayment(token) {
+        $.ajax({
+            url: '/perfilcliente', // La ruta que procesará el pago
+            type: 'POST',
+            data: {
+                token: token,
+                _token: '{{ csrf_token() }}', // CSRF token para Laravel
+                ID: '{{$ID}}',
+                Peticion: 'Pagar',
+                PagoID: document.getElementById('PagoID').value,
+            },
+            success: function(response) {
+                if (response.info === 'Pago exitoso') {
+                    alert('Pago realizado con éxito');
+                } else {
+                    alert('Hubo un problema con el pago');
+                }
+            }
+        });
+    }
 
     function showform($num) {
         switch ($num) {
@@ -218,14 +259,14 @@
 
         switch (peticion) {
             case 'InfoPost':
-                data['ClienteID']=document.getElementById('ID').value;
-                data['Nombre']=document.getElementById('Nombre').value;
-                data['Correo']=document.getElementById('Correo').value;
-                data['Telefono']=document.getElementById('Telefono').value;
-                data['Sexo']=document.getElementById('Sexo').value;
-                data['Fecha']=document.getElementById('Fecha').value;
-                data['Contrasena']=document.getElementById('Contrasena').value;
-                data['PerfilID']=document.getElementById('perfilid').value;
+                data['ClienteID'] = document.getElementById('ID').value;
+                data['Nombre'] = document.getElementById('Nombre').value;
+                data['Correo'] = document.getElementById('Correo').value;
+                data['Telefono'] = document.getElementById('Telefono').value;
+                data['Sexo'] = document.getElementById('Sexo').value;
+                data['Fecha'] = document.getElementById('Fecha').value;
+                data['Contrasena'] = document.getElementById('Contrasena').value;
+                data['PerfilID'] = document.getElementById('perfilid').value;
                 break;
             case 'ListarPagos':
                 break;
@@ -235,12 +276,7 @@
 
             case 'ListarAntecedentes':
                 break;
-
-            case 'Pagar':
-                data['PagoID'] = document.getElementById('PagoID').value;
-                break;
         }
-        console.log(data);
         $.ajax({
             url: '/perfilcliente', // Cambia esto por la URL a la que deseas enviar los datos
             type: 'POST',
@@ -265,14 +301,6 @@
                         listarantecedentes(datos['Antecedentes']);
                         break;
 
-                    case 'Pagar':
-                        const clientSecret = datos['clientSecret'];
-                        if (clientSecret) {
-                            confirmarPago(clientSecret, datos); // Usar el clientSecret para confirmar el pago
-                        } else {
-                            alert('Error al procesar el pago');
-                        }
-                        break;
                 }
             },
             error: function(xhr, status, error) {
@@ -354,37 +382,10 @@
         container.innerHTML = cuerpo;
     }
 
-    function confirmarPago(clientSecret, datos) {
-        // Montar el Card Element en un contenedor HTML de tu página
-
-        // Asumimos que el clientSecret fue obtenido desde el servidor
-        stripe.confirmCardPayment(clientSecret, {
-            payment_method: {
-                card: cardElement, // El elemento de tarjeta (Stripe.js Element)
-                billing_details: {
-                    name: 'Nombre del cliente',
-                    // Otros detalles de facturación opcionales
-                },
-            },
-        }).then(function(result) {
-            if (result.error) {
-                // Manejar errores si el pago no se pudo confirmar
-                console.log(result.error.message);
-                alert('Error: ' + result.error.message);
-            } else {
-                // El pago fue confirmado correctamente
-                if (result.paymentIntent.status === 'succeeded') {
-                    alert('Pago realizado con éxito');
-                }
-            }
-        });
-    }
-
-    function boton(PagoID){
+    function boton(PagoID) {
         let container = document.getElementById('PagoID');
         container.value = PagoID;
-        //enviar('Pagar');
-        window.location.href = '/perfilcliente/pago';
+        prepararPago();
     }
 </script>
 
