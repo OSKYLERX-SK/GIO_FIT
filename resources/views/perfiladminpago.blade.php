@@ -235,6 +235,12 @@
                         break;
 
                     case 'EditarGet': 
+                        if ($datos['Pago']){
+                            editarget($datos['Pago']);
+                        }else{
+                            pinfo = document.getElementById('info');
+                            pinfo.innerHTML = datos['info'];
+                        }
                         break;
 
                     case 'EditarPost':
@@ -407,6 +413,53 @@
         }
         let Estado = document.getElementById('Estado');
         Estado.value = estado;
+    }
+
+    function editarget(pago){
+        const container = document.getElementById('vistascontainer');
+        container.innerHTML = `
+            <h1>EDITAR PAGO</h1>
+            <form id='formulario'>
+                <label for='ID'>ID: 
+                    <input type='number' name='ID' id='ID' placeholder='ID' required readonly>
+                </label>
+
+                <label for='Metodo'>Metodo de pago: 
+                    
+                </label>
+
+                <label for='Fecha'>Fecha:  
+                    <input type='date' name='Fecha' id='Fecha' placeholder='Fecha' required>
+                </label>
+
+                <label for='Monto'>Monto total: 
+                    <input type='number' step='0.01' name='Monto' id='Monto' placeholder='Monto' required>
+                </label>
+
+                <label for='ClienteID'>ID Cliente: 
+                    <input type='number' name='ClienteID' id='ClienteID' placeholder='Cliente ID' required readonly>
+                </label>
+
+                <label for='AdministradorID'>ID Administrador: 
+                    <input type='number' name='ID' id='ID' placeholder='ID' required readonly>
+                                    
+                </label>
+
+                <label for='PromocionID'>ID Promocion:  
+                    <input type='number' name='ID' id='ID' placeholder='ID' required readonly>
+                                    
+                </label>
+
+                <label for='SuscripcionID'>ID Suscripcion: 
+                    <input type='number' name='ID' id='ID' placeholder='ID' required readonly>
+                                    
+                </label>
+
+                <label for='Estado'>Estado:
+                    
+                </label>
+            </form>
+        `;
     }
 </script>
 
