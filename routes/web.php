@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Administracion\{UsuarioController, PagoController, PerfilController, PromocionesController, SuscripcionController};
 use App\Http\Controllers\Disciplinas\DisciplinaController;
 use App\Http\Controllers\Disciplinas\ReservaController;
-use App\Http\Controllers\Usuarios\{LoginController, BeforeLoginController, ClienteController, NutricionistaController, AdminController};
+use App\Http\Controllers\Usuarios\{LoginController, BeforeLoginController, ClienteController, NutricionistaController, AdminController, ClientePagoController};
 
 Route::get('/', [HomeController::class, 'index']);
 
@@ -36,6 +36,8 @@ Route::post('/perfiladmin/promociones', [PromocionesController::class, 'promocio
 
 Route::get('/perfilcliente',[ClienteController::class,'clienteget']);
 Route::post('/perfilcliente',[ClienteController::class,'clientepost']);
+
+Route::get('/perfilcliente/pago',[ClientePagoController::class],'index')->name('Pago');
 
 Route::get('/perfilnutricionista',[NutricionistaController::class,'nutricionistaget']);
 Route::post('/perfilnutricionista',[NutricionistaController::class,'nutricionistapost']);

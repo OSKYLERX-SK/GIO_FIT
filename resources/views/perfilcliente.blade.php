@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="{{ asset('css/styleperfiladmin.css') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+
 </head>
 
 <body>
@@ -35,20 +37,27 @@
 
     <!-- Contenido principal -->
     <div class="vistas">
-        <div id="vistascontainer">
-            <h1>INFORMACION</h1>
-            <br>
-            Nombre: {{ $nombre }}<br>
-            Correo: {{ $correo }}<br>
-            Telefono: {{ $telefono }}<br>
-            Sexo: {{ $sexo }}<br>
-            ID: {{ $ID }}<br>
-        </div>
+            <div id="vistascontainer">
+                <h1>INFORMACION</h1>
+                <br>
+                Nombre: {{ $nombre }}<br>
+                Correo: {{ $correo }}<br>
+                Telefono: {{ $telefono }}<br>
+                Sexo: {{ $sexo }}<br>
+                ID: {{ $ID }}<br>
+            </div>
+            <div id='general'></div>
     </div>
 
 </body>
 
 <script>
+
+    const stripe = Stripe("{{env('STRIPE_KEY')}}"); // Asegúrate de usar tu clave pública de Stripe
+    const elements = stripe.elements();
+    const cardElement = elements.create('card'); // Crear el elemento de la tarjeta
+    cardElement.mount('#general'); // '#card-element' es el ID del contenedor
+
     function showform($num) {
         switch ($num) {
             case 1:
@@ -102,6 +111,7 @@
                                         <th>Promoción</th>
                                         <th>Monto Total</th>
                                         <th>Metodo de Pago</th>
+                                        <th>Pagar</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tbodycontent">
@@ -179,9 +189,15 @@
         switch (peticion) {
             case 'ListarPagos':
                 break;
+
             case 'ListarComprobantes':
                 break;
+
             case 'ListarAntecedentes':
+                break;
+
+            case 'Pagar':
+                data['PagoID'] = document.getElementById('PagoID').value;
                 break;
         }
         console.log(data);
@@ -194,17 +210,28 @@
                 'X-CSRF-TOKEN': token // Incluir el token CSRF en los encabezados
             },
             success: function(response) {
-                console.log(response);
                 let datos = JSON.parse(response);
+
                 switch (datos['Peticion']) {
                     case 'ListarPagos':
                         listarpagos(datos['Pagos']);
                         break;
+
                     case 'ListarComprobantes':
                         listarcomprobantes(datos['Comprobantes']);
                         break;
+
                     case 'ListarAntecedentes':
                         listarantecedentes(datos['Antecedentes']);
+                        break;
+
+                    case 'Pagar':
+                        const clientSecret = datos['clientSecret'];
+                        if (clientSecret) {
+                            confirmarPago(clientSecret, datos); // Usar el clientSecret para confirmar el pago
+                        } else {
+                            alert('Error al procesar el pago');
+                        }
                         break;
                 }
             },
@@ -222,8 +249,10 @@
                 pago = pagos[i];
                 if (pago['Metodo_de_pago'] == "T") {
                     metodo = "Tarjeta";
+                    botonpagar = `<button type='button' onclick="boton(${pago['ID']})">PAGAR</button>`;
                 } else if (pago['Metodo_de_pago'] == "E") {
                     metodo = "Efectivo";
+                    botonpagar = ' ';
                 }
                 cuerpo += ` 
                     <tr>
@@ -233,10 +262,12 @@
                         <td>${pago['PromocionesID']}</td>
                         <td>${pago['Monto_total']}</td>
                         <td>${metodo}</td>
+                        <td>${botonpagar}</td>
                     </tr>
                 `;
             }
         }
+        cuerpo += `<input type='hidden' id='PagoID'>`;
         container.innerHTML = cuerpo;
     }
 
@@ -281,6 +312,39 @@
             }
         }
         container.innerHTML = cuerpo;
+    }
+
+    function confirmarPago(clientSecret, datos) {
+        // Montar el Card Element en un contenedor HTML de tu página
+
+        // Asumimos que el clientSecret fue obtenido desde el servidor
+        stripe.confirmCardPayment(clientSecret, {
+            payment_method: {
+                card: cardElement, // El elemento de tarjeta (Stripe.js Element)
+                billing_details: {
+                    name: 'Nombre del cliente',
+                    // Otros detalles de facturación opcionales
+                },
+            },
+        }).then(function(result) {
+            if (result.error) {
+                // Manejar errores si el pago no se pudo confirmar
+                console.log(result.error.message);
+                alert('Error: ' + result.error.message);
+            } else {
+                // El pago fue confirmado correctamente
+                if (result.paymentIntent.status === 'succeeded') {
+                    alert('Pago realizado con éxito');
+                }
+            }
+        });
+    }
+
+    function boton(PagoID){
+        let container = document.getElementById('PagoID');
+        container.value = PagoID;
+        //enviar('Pagar');
+        window.location.href = '/perfilcliente/pago';
     }
 </script>
 

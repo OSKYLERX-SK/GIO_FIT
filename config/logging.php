@@ -67,8 +67,8 @@ return [
 
         'daily' => [
             'driver' => 'daily',
-            'path' => storage_path('logs/laravel.log'),
-            'level' => env('LOG_LEVEL', 'debug'),
+            'path' => storage_path('logs/laravel.log'), //bitacora
+            'level' => env('LOG_LEVEL', 'debug'), //info
             'days' => env('LOG_DAILY_DAYS', 14),
             'replace_placeholders' => true,
         ],

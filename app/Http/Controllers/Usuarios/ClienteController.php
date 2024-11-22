@@ -10,12 +10,14 @@ use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Log;
+use Stripe\Stripe;
 
 class ClienteController extends Controller
 {
 
     public function clienteget()
     {
+        //Log::info(IP, ID, date('Y-m-d H:i:s'), 'C', 'Ingreso Cliente');
         $ID = session('ID');
         if ($ID) {
             Log::info('Acceso a la vista del cliente', ['ID' => $ID]);
@@ -40,6 +42,9 @@ class ClienteController extends Controller
             case 'ListarPagos':
                 $this->clientepago($request);
                 break;
+            case 'Pagar': 
+                $this->checkout($request);
+                break;            
             case 'ListarAntecedentes':
                 $this->clienteantecedente($request);
                 break;
@@ -124,4 +129,53 @@ class ClienteController extends Controller
         ];
         echo json_encode($response);
     }
+
+    public function checkout(Request $request)
+    {
+        $datos = $request->all();
+        $adminpago = new AdminPago();
+        $pago = $adminpago->GetObjByID($datos['PagoID']);
+
+        if ($pago->Metodo_de_pago == 'T') {
+            Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+
+            try {
+                // Crear un cargo
+                $paymentIntent = \Stripe\PaymentIntent::create([
+                    'amount' => $pago->Monto_total * 100, // Monto en centavos ejm 8000 = 80.00
+                    'currency' => 'bob', // Cambiar según la moneda bob usd eur
+                    'payment_method_types' => ['card'],
+                ]);
+
+                $response = [
+                    'ID' => $datos['ID'],
+                    'Peticion' => $datos['Peticion'],
+                    'info' => 'success',
+                    'clientSecret' => $paymentIntent->client_secret,
+                    'STRIPE_KEY' => env('STRIPE_KEY'),
+                ];
+
+                echo json_encode($response);
+
+                /*return response()->json([
+                    'clientSecret' => $paymentIntent->client_secret,
+                ]); */
+            } catch (\Exception $e) {
+
+
+                $response = [
+                    'ID' => $datos['ID'],
+                    'Peticion' => $datos['Peticion'],
+                    'info' => 'error',
+                ];
+
+                echo json_encode($response);
+
+                /* return response()->json([
+                    'error' => $e->getMessage(),
+                ], 500); */
+            }
+        }
+    }
+
 }
