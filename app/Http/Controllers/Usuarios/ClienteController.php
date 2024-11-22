@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Usuarios;
 use App\Http\Controllers\Controller;
 
 use App\Models\{Antecedentes, Comprobante, Pago};
+use App\UseCase\Administracion\AdminPago;
 use App\UseCase\Administracion\AdminPerfil;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Log;
+use Stripe\PaymentIntent;
 use Stripe\Stripe;
 
 class ClienteController extends Controller
@@ -32,7 +34,7 @@ class ClienteController extends Controller
         $contrasena = '';
         $info = '';
         $perfil = '';
-        return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info','contrasena', 'perfilid'));
+        return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info', 'contrasena', 'perfilid'));
     }
 
     public function clientepost(Request $request)
@@ -47,9 +49,6 @@ class ClienteController extends Controller
             case 'ListarPagos':
                 $this->clientepago($request);
                 break;
-            case 'Pagar': 
-                $this->checkout($request);
-                break;            
             case 'ListarAntecedentes':
                 $this->clienteantecedente($request);
                 break;
@@ -60,23 +59,27 @@ class ClienteController extends Controller
                 //$this->clientereserva($request);
                 return redirect('/perfilcliente/reservas')->with('ID', $ci);
                 break;
+            case 'Pagar':
+                $this->Pagar($request);
+                break;
         }
     }
 
-    public function editarinfo(Request $request){
+    public function editarinfo(Request $request)
+    {
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
         $adminperfil = new AdminPerfil();
         $adminusuario->ActualizarUsuario2(
-            $datos['ClienteID'], 
-            $datos['Nombre'], 
-            $datos['Telefono'], 
-            $datos['Correo'], 
+            $datos['ClienteID'],
+            $datos['Nombre'],
+            $datos['Telefono'],
+            $datos['Correo'],
             $datos['Fecha'],
             $datos['Sexo'],
         );
 
-        $adminperfil->ActualizarContrasena($datos['PerfilID'],$datos['Contrasena']);
+        $adminperfil->ActualizarContrasena($datos['PerfilID'], $datos['Contrasena']);
         $response = [
             'ID' => $datos['ID'],
             'info' => 'Editado exitosamente',
@@ -91,7 +94,7 @@ class ClienteController extends Controller
         $adminusuario = new AdminUsuario();
 
         $clienteid = $adminusuario->GetIdByCI($datos['ID']);
-        $pago = Pago::where('ClienteID', $clienteid)->where('ID','>',0)->get();
+        $pago = Pago::where('ClienteID', $clienteid)->where('ID', '>', 0)->get();
         info($pago);
         if (sizeof($pago) == 0) {
             $info = 'Error-no existen pagos';
@@ -135,7 +138,7 @@ class ClienteController extends Controller
         $adminusuario = new AdminUsuario();
 
         $id = $adminusuario->GetIdByCI($datos['ID']);
-        $antecedente = Antecedentes::where('ClienteID', $id)->where('ID','>',0)->get();
+        $antecedente = Antecedentes::where('ClienteID', $id)->where('ID', '>', 0)->get();
         Log::info('Mostrando los antecedentes del cliente');
         $response = [
             'ID' => $datos['ID'],
@@ -151,7 +154,7 @@ class ClienteController extends Controller
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
         $id = $adminusuario->GetIdByCI($datos['ID']);
-        $comprobante = Comprobante::where('ClienteID', $id)->where('ID','>',0)->get();
+        $comprobante = Comprobante::where('ClienteID', $id)->where('ID', '>', 0)->get();
         Log::info('Mostrando los comprobantes del cliente');
         $response = [
             'ID' => $datos['ID'],
@@ -162,52 +165,34 @@ class ClienteController extends Controller
         echo json_encode($response);
     }
 
-    public function checkout(Request $request)
+    public function Pagar(Request $request)
     {
         $datos = $request->all();
         $adminpago = new AdminPago();
         $pago = $adminpago->GetObjByID($datos['PagoID']);
+        Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
 
-        if ($pago->Metodo_de_pago == 'T') {
-            Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
-
-            try {
-                // Crear un cargo
-                $paymentIntent = \Stripe\PaymentIntent::create([
-                    'amount' => $pago->Monto_total * 100, // Monto en centavos ejm 8000 = 80.00
-                    'currency' => 'bob', // Cambiar según la moneda bob usd eur
-                    'payment_method_types' => ['card'],
-                ]);
-
-                $response = [
-                    'ID' => $datos['ID'],
-                    'Peticion' => $datos['Peticion'],
-                    'info' => 'success',
-                    'clientSecret' => $paymentIntent->client_secret,
-                    'STRIPE_KEY' => env('STRIPE_KEY'),
-                ];
-
-                echo json_encode($response);
-
-                /*return response()->json([
-                    'clientSecret' => $paymentIntent->client_secret,
-                ]); */
-            } catch (\Exception $e) {
-
-
-                $response = [
-                    'ID' => $datos['ID'],
-                    'Peticion' => $datos['Peticion'],
-                    'info' => 'error',
-                ];
-
-                echo json_encode($response);
-
-                /* return response()->json([
-                    'error' => $e->getMessage(),
-                ], 500); */
-            }
+        try {
+            $paymentIntent = PaymentIntent::create([
+                'amount' => $pago->Monto_total * 100, // Monto en centavos (1000 = 10.00 USD)
+                'currency' => 'bob',
+                'payment_method' => $datos['token'],
+                'confirm' => true,
+            ]);
+            $response = [
+                'ID' => $datos['ID'],
+                'Peticion' => $datos['Peticion'],
+                'info' => 'Pago exitoso',
+                'payment_intent' => $paymentIntent,
+            ];
+            echo json_encode($response);
+        } catch (\Exception $e) {
+            $response = [
+                'ID' => $datos['ID'],
+                'Peticion' => $datos['Peticion'],
+                'info' => 'Pago fallido',
+            ];
+            echo json_encode($response);
         }
     }
-
 }
