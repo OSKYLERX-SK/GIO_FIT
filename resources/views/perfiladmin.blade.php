@@ -28,6 +28,7 @@
                 <button type="submit" name="Peticion" value="Suscripcion">SUSCRIPCION</button>
                 <button type="submit" name="Peticion" value="Promociones">PROMOCIONES</button>
                 <button type="submit" name="Peticion" value="Disciplinas">DISCIPLINAS</button>
+                <button type="submit" name="Peticion" value="Salas">SALAS</button>
                 <input type="hidden" name="ID" value={{$ID}}>
             </form>
         </div>

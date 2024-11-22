@@ -72,6 +72,9 @@ class AdminController extends Controller
             case 'Disciplinas':
                 return redirect('/perfiladmin/disciplinas')->with('ID', $ci);
                 break;
+            case 'Salas':
+                return redirect('/perfiladmin/sala')->with('ID', $ci);
+                break;
         }
         return $this->adminget($ci);
     }
