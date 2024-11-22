@@ -3,14 +3,13 @@
 namespace App\Http\Controllers\Disciplinas;
 
 use App\Http\Controllers\Controller;
+use App\Models\Comprobante;
 use App\Models\Disciplina;
 use App\Models\Reserva;
 use App\UseCase\Disciplinas\AdminDisciplina;
 use App\UseCase\Disciplinas\AdminReserva;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
-
-use Illuminate\Support\Facades\Log;
 
 class ReservaController extends Controller
 {
@@ -36,11 +35,11 @@ class ReservaController extends Controller
         $datos = $request->all();
         $peticion = $datos['Peticion'];
         switch ($peticion) {
-            case 'AnadirPost': //Registrar Perfil
+            case 'AnadirGet':
                 $this->anadir($request);
                 break;
 
-            case 'AnadirGet': //Registrar Perfil
+            case 'Reservar': 
                 $this->anadir($request);
                 break;
 
@@ -77,7 +76,7 @@ class ReservaController extends Controller
                 echo json_encode($response);
                 break;
             case 'Cancelar':
-                $reservaid = $datos['botonid'];
+                $reservaid = $datos['ReservaID'];
                 $adminreserva = new AdminReserva();
                 $reserva = $adminreserva->GetReservaByID($reservaid);
                 if ($reserva) {
@@ -89,7 +88,7 @@ class ReservaController extends Controller
                 }
                 $response = [
                     'info' => $info,
-                    'Peticion' => 'ListarPost',
+                    'Peticion' => $datos['Peticion'],
                     'ID' => $datos['ID'],
                 ];
                 echo json_encode($response);
@@ -100,14 +99,44 @@ class ReservaController extends Controller
     public function anadir(Request $request)
     {
         $datos = $request->all();
-        $peticion = $datos['Peticion'];
-        $adminusuario = new AdminUsuario();
-        $ID = $adminusuario->GetIdByCI($datos['ClienteID']);
-
-        switch ($peticion) {
+        switch ($datos['Peticion']) {
             case 'AnadirGet':
+                $disciplinas = Disciplina::where('ID', '>', 0)->get();
+                $response = [
+                    'info' => "",
+                    'Peticion' => $datos['Peticion'],
+                    'ID' => $datos['ID'],
+                    'Disciplinas' => $disciplinas,
+                ];
+                echo json_encode($response);
                 break;
-            case 'AnadirPost':
+
+            case 'Reservar':
+                $admindisci = new AdminDisciplina();
+                $adminreserva = new AdminReserva();
+                $adminusuario = new AdminUsuario();
+                $disci = $admindisci->GetDisciplinaByID($datos['DisciplinaID']);
+                $estado = "I";
+                if($disci->Cupo>0){
+                    $estado = "A";
+                }
+                //verificar bien los comprobantes suscripcion, fechafin
+                $idusuario = $adminusuario->GetIdByCI($datos['ID']);
+                $compro = Comprobante::where('ID','>',0)->where('ClienteID',$idusuario)->orderBy('ID','desc')->first();
+                $adminreserva->CrearReserva(
+                    date("Y-m-d"),
+                    $estado,
+                    $idusuario,
+                    $disci->ID,
+                    $compro->ID
+                );
+                
+                $response = [
+                    'info' => '',
+                    'Peticion' => $datos['Peticion'],
+                    'ID' => $datos['ID'],
+                ];
+                echo json_encode($response);
                 break;
         }
     }

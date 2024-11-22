@@ -104,7 +104,7 @@ class ClienteController extends Controller
             'ID' => $datos['ID'],
             'Peticion' => $datos['Peticion'],
             'info' => '',
-            'Antecedente' => $antecedente,
+            'Antecedentes' => $antecedente,
         ];
         echo json_encode($response);
     }
@@ -120,7 +120,7 @@ class ClienteController extends Controller
             'ID' => $datos['ID'],
             'Peticion' => $datos['Peticion'],
             'info' => '',
-            'Comprobante' => $comprobante,
+            'Comprobantes' => $comprobante,
         ];
         echo json_encode($response);
     }

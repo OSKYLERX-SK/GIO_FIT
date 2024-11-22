@@ -18,7 +18,7 @@ class Reserva extends Model
         'Estado',
         'ClienteID',
         'DisciplinaID',
-        'ComprobanteMemID',
+        'ComprobanteID',
     ];
 
 }
