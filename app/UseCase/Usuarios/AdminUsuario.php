@@ -49,6 +49,16 @@ class AdminUsuario{
         $usuario->save();
     }
 
+    public function ActualizarUsuario2($ci, $nombre, $telefono, $correo, $fechanac, $sexo){
+        $usuario = $this->GetUserByCI($ci);
+        $usuario->Nombre = $nombre;
+        $usuario->Telefono = $telefono;
+        $usuario->Correo = $correo;
+        $usuario->Fecha_nacimiento = $fechanac;
+        $usuario->Sexo = $sexo;
+        $usuario->save();
+    }
+
     public function GetIdByCI($CI){
         $usuario = Usuario::where('CI', $CI)->where('ID','>',0)->orderBy('ID', 'desc')->first();
         if ($usuario){
