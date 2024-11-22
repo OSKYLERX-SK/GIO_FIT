@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Usuarios;
 use App\Http\Controllers\Controller;
 
 use App\Models\{Antecedentes, Comprobante, Pago};
+use App\UseCase\Administracion\AdminPerfil;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
@@ -26,8 +27,10 @@ class ClienteController extends Controller
         $correo = '';
         $fecha = '';
         $sexo = '';
+        $contrasena = '';
         $info = '';
-        return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
+        $perfil = '';
+        return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info','contrasena', 'perfilid'));
     }
 
     public function clientepost(Request $request)
@@ -58,6 +61,7 @@ class ClienteController extends Controller
     public function editarinfo(Request $request){
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
+        $adminperfil = new AdminPerfil();
         $adminusuario->ActualizarUsuario2(
             $datos['ClienteID'], 
             $datos['Nombre'], 
@@ -66,6 +70,8 @@ class ClienteController extends Controller
             $datos['Fecha'],
             $datos['Sexo'],
         );
+
+        $adminperfil->ActualizarContrasena($datos['PerfilID'],$datos['Contrasena']);
         $response = [
             'ID' => $datos['ID'],
             'info' => 'Editado exitosamente',
@@ -100,6 +106,7 @@ class ClienteController extends Controller
     public function mostrardatos($ci)
     {
         $adminusuario = new AdminUsuario();
+        $adminperfil = new AdminPerfil();
 
         $bd = $adminusuario->GetUserByCI($ci);
         $nombre = $bd->Nombre;
@@ -109,8 +116,12 @@ class ClienteController extends Controller
         $sexo = $bd->Sexo;
         $ID = $ci;
         $info = '';
+
+        $perfil = $adminperfil->GetPerfilByCI($ID);
+        $contrasena = $perfil->Contrasena;
+        $perfilid = $perfil->ID;
         Log::info('Mostrando los datos del cliente');
-        return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
+        return view('perfilcliente', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info', 'contrasena', 'perfilid'));
     }
 
     public function clienteantecedente(Request $request)

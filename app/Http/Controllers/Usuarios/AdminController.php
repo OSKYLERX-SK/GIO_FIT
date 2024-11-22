@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Usuarios;
 
 use App\Http\Controllers\Controller;
+use App\UseCase\Administracion\AdminPerfil;
 use App\UseCase\Usuarios\AdminUsuario;
 use Illuminate\Http\Request;
 
@@ -28,7 +29,9 @@ class AdminController extends Controller
         $fecha = '';
         $sexo = '';
         $info = '';
-        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
+        $contrasena = '';
+        $perfilid = '';
+        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info', 'contrasena', 'perfilid'));
     }
 
     public function mostrardatos($ci)
@@ -36,6 +39,7 @@ class AdminController extends Controller
         $adminusuario = new AdminUsuario();
 
         $bd = $adminusuario->GetUserByCI($ci);
+        $adminperfil = new AdminPerfil();
         $nombre = $bd->Nombre;
         $telefono = $bd->Telefono;
         $correo = $bd->Correo;
@@ -43,8 +47,11 @@ class AdminController extends Controller
         $sexo = $bd->Sexo;
         $ID = $ci;
         $info = '';
+        $perfil = $adminperfil->GetPerfilByCI($ID);
+        $contrasena = $perfil->Contrasena;
+        $perfilid = $perfil->ID;
         Log::info('Mostrando los datos del cliente');
-        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info'));
+        return view('perfiladmin', compact('ID', 'nombre', 'telefono', 'correo', 'sexo', 'fecha', 'info', 'contrasena', 'perfilid'));
     }
 
     public function adminpost(Request $request)
@@ -85,6 +92,7 @@ class AdminController extends Controller
     public function editarinfo(Request $request){
         $datos = $request->all();
         $adminusuario = new AdminUsuario();
+        $adminperfil = new AdminPerfil();
         $adminusuario->ActualizarUsuario2(
             $datos['UsuarioID'], 
             $datos['Nombre'], 
@@ -93,6 +101,7 @@ class AdminController extends Controller
             $datos['Fecha'],
             $datos['Sexo'],
         );
+        $adminperfil->ActualizarContrasena($datos['PerfilID'],$datos['Contrasena']);
         $response = [
             'ID' => $datos['ID'],
             'info' => 'Editado exitosamente',

@@ -106,7 +106,13 @@
                     <label for='Fecha'>Fecha:
                         <input type='date' name='Fecha' id='Fecha' placeholder='Fecha' value="{{$fecha}}" required>
                     </label>
-                
+
+                    <label for='Contrasena'>Contraseña:
+                        <input type='text' name='Contrasena' id='Contrasena' placeholder='Contrasena' value="{{$contrasena}}" required>
+                    </label>
+                    
+                    <input type="hidden" id="perfilid" value={{$perfilid}}>
+
                     <button type='button' onclick='enviar("InfoPost")'>EDITAR</button>
                 </form>`;
     }
@@ -209,6 +215,8 @@
                 data['Telefono']=document.getElementById('Telefono').value;
                 data['Sexo']=document.getElementById('Sexo').value;
                 data['Fecha']=document.getElementById('Fecha').value;
+                data['Contrasena']=document.getElementById('Contrasena').value;
+                data['PerfilID']=document.getElementById('perfilid').value;
                 break;
             case 'ListarPagos':
                 break;
