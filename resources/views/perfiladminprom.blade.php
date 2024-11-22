@@ -18,7 +18,6 @@
         </div>
         <div class="base">
             <button>Cerrar Sesion</button>
-            <button>HOME</button>
         </div>
 
         <div class="botones">
