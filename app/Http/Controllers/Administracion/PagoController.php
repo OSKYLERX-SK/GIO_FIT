@@ -155,6 +155,7 @@ class PagoController extends Controller
                     'ID' => $datos['ID'],
                     'Peticion' => $datos['Peticion'],
                     'info' => $info,
+                    'Pago' => $pago,
                 ];
                 echo json_encode($response);
                 break;
