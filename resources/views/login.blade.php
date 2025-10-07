@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión - NOVA FIT</title>
+    <title>Iniciar Sesión - GIO FIT</title>
     <link rel="stylesheet" href="{{asset('css/stylelogin.css')}}"> <!-- Enlace a tu archivo CSS -->
 </head>
 
 
 <body>
     <div class="sidebar">
-        <h1>N<br>
+        <h1>G<br>
+            I<br>
             O<br>
-            V<br>
-            A<br>
+            -<br>
             F<br>
             I<br>
             T

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVAFIT</title>
+    <title>GIO FIT</title>
     <link rel="stylesheet" href="{{ asset('css/stylebeforelogin.css') }}">
 </head>
 
@@ -12,10 +12,10 @@
     <div class="sidebar">
         <div class="titulo">
             <h1>
-                N<br>
+                G<br>
+                I<br>
                 O<br>
-                V<br>
-                A<br>
+                -<br>
                 F<br>
                 I<br>
                 T<br>

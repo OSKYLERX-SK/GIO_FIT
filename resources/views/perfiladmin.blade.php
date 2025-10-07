@@ -16,20 +16,16 @@
             <h1>Perfil Administrativo</h1>
         </div>
         <div class="base">
-            <button>Cerrar Sesion</button>
+            <a href="{{ route('logout') }}" class="btn">Cerrar Sesión</a>
         </div>
 
         <div class="botones">
-            <button onclick="info()">INFORMACION</button>
+            <button onclick="">INFORMACION</button>
             <form action="/perfiladmin" method='post'>
                 @csrf
                 <button type="submit" name="Peticion" value="Usuario">USUARIO</button>
                 <button type="submit" name="Peticion" value="Perfil">PERFIL</button>
-                <button type="submit" name="Peticion" value="Pago">PAGO</button>
-                <button type="submit" name="Peticion" value="Suscripcion">SUSCRIPCION</button>
-                <button type="submit" name="Peticion" value="Promociones">PROMOCIONES</button>
-                <button type="submit" name="Peticion" value="Disciplinas">DISCIPLINAS</button>
-                <button type="submit" name="Peticion" value="Salas">SALAS</button>
+                
                 <input type="hidden" name="ID" value={{$ID}}>
             </form>
         </div>

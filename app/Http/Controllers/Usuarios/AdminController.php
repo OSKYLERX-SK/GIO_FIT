@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Usuarios;
 use App\Http\Controllers\Controller;
 use App\UseCase\Administracion\AdminPerfil;
 use App\UseCase\Usuarios\AdminUsuario;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -46,7 +47,8 @@ class AdminController extends Controller
         $ID = $ci;
         $info = '';
         $perfil = $adminperfil->GetPerfilByCI($ID);
-        $contrasena = $perfil->Contrasena;
+    // No mostrar la contraseña encriptada en la vista
+    $contrasena = '';
         $perfilid = $perfil->ID;
         $ip = $_SERVER['REMOTE_ADDR'];
         info("Mostrando los datos del administrador:$ID IP:$ip");
@@ -104,7 +106,9 @@ class AdminController extends Controller
             $datos['Fecha'],
             $datos['Sexo'],
         );
-        $adminperfil->ActualizarContrasena($datos['PerfilID'],$datos['Contrasena']);
+    // Encriptar la contraseña antes de actualizarla
+    $contrasenaHash = Hash::make($datos['Contrasena']);
+    $adminperfil->ActualizarContrasena($datos['PerfilID'], $contrasenaHash);
         $response = [
             'ID' => $datos['ID'],
             'info' => 'Editado exitosamente',

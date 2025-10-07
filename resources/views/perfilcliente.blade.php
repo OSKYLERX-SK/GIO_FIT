@@ -18,15 +18,15 @@
 
         <h1>Perfil Cliente</h1>
         <div class="base">
-            <button>Cerrar Sesion</button>
+            <a href="/logout" class="btn">Cerrar Sesión</a>
         </div>
 
         <div class="botones">
-            <button onclick="showform(1)">INFORMACION</button>
-            <button onclick="showform(2)">HISTORIAL DE PAGOS</button>
-            <button onclick="showform(3)">COMPROBANTE</button>
+            <button onclick="">INFORMACION</button>
+            <button onclick="">HISTORIAL DE PAGOS</button>
+            <button onclick="">COMPROBANTE</button>
             <!--<button onclick="showform(4)">SEGUIMIENTO</button>-->
-            <button onclick="showform(5)">ANTECEDENTES</button>
+            <button onclick="">ANTECEDENTES</button>
             <form action="/perfilcliente" method="POST">
                 @csrf
                 <input type="hidden" name="ID" value="{{ $ID }}">

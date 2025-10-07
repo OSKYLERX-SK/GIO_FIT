@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVA FIT</title>
+    <title>GIO FIT</title>
     <link rel="stylesheet" href="{{asset('css/styleindex.css')}}">
 </head>
 
 <body>
     <header class="navbar">
         <div class="logo">
-            <h1>NOVA FIT</h1>
+            <h1>GIO FIT</h1>
         </div>
         <div class="menu">
             <button class="btn" onclick="irAbeforeLogin()">INICIAR SESIÓN</button>
@@ -20,7 +20,7 @@
 
     <div class="container">
         <section class="banner">
-            <img src="{{asset('images/banner.jpg.png')}}" alt="Banner NOVA FIT">
+            <img src="{{asset('image/baner.jpg.png')}}" alt="Banner GIO FIT">
 
     </div>
     </section>

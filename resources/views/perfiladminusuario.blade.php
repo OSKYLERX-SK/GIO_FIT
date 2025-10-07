@@ -16,7 +16,7 @@
             <h1>Perfil Administrativo</h1>
         </div>
         <div class="base">
-            <button>Cerrar Sesion</button>
+            <a href="/logout" class="btn">Cerrar Sesión</a>
         </div>
 
         <div class="botones">
